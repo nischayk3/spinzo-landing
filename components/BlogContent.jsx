@@ -43,24 +43,30 @@ export function BlogContent({ blocks }) {
 
           case 'price-table':
             return (
-              <div key={i} className="my-8 rounded-2xl border border-zinc-100 overflow-hidden shadow-sm">
-                <div className="grid grid-cols-3 bg-zinc-50 px-5 py-3 text-xs font-bold uppercase tracking-wider text-zinc-500 border-b border-zinc-100">
-                  <span>Service</span>
-                  <span className="text-right">Price</span>
-                  <span className="text-right">Turnaround</span>
-                </div>
-                {block.rows.map((row, j) => (
-                  <div
-                    key={j}
-                    className="grid grid-cols-3 px-5 py-3.5 border-b border-zinc-50 last:border-b-0 hover:bg-purple-50/30 transition-colors"
-                  >
-                    <span className={`font-semibold text-sm ${row.highlight ? 'text-[#8B5CF6]' : 'text-zinc-800'}`}>
-                      {row.name}
-                    </span>
-                    <span className="text-right text-sm font-bold text-zinc-900">{row.price}</span>
-                    <span className="text-right text-sm text-zinc-500">{row.time}</span>
-                  </div>
-                ))}
+              <div key={i} className="my-8 rounded-2xl border border-zinc-200/80 overflow-x-auto shadow-sm">
+                <table className="w-full text-left border-collapse">
+                  <thead>
+                    <tr className="bg-zinc-50 text-xs font-bold uppercase tracking-wider text-zinc-500 border-b border-zinc-200/80">
+                      <th className="px-5 py-3">Service</th>
+                      <th className="px-5 py-3 text-right">Price</th>
+                      <th className="px-5 py-3 text-right">Turnaround</th>
+                    </tr>
+                  </thead>
+                  <tbody>
+                    {block.rows.map((row, j) => (
+                      <tr
+                        key={j}
+                        className="border-b border-zinc-100 last:border-b-0 hover:bg-purple-50/30 transition-colors"
+                      >
+                        <td className={`px-5 py-3.5 font-semibold text-sm ${row.highlight ? 'text-[#994BFF]' : 'text-zinc-800'}`}>
+                          {row.name}
+                        </td>
+                        <td className="px-5 py-3.5 text-right text-sm font-bold text-zinc-900 whitespace-nowrap">{row.price}</td>
+                        <td className="px-5 py-3.5 text-right text-sm text-zinc-500 whitespace-nowrap">{row.time}</td>
+                      </tr>
+                    ))}
+                  </tbody>
+                </table>
               </div>
             );
 

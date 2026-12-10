@@ -2,11 +2,12 @@ import { Navbar } from "@/components/Navbar";
 import { Footer } from "@/components/Footer";
 import { FinalCTA } from "@/components/FinalCTA";
 import { PricingSection } from "@/components/PricingSection";
+import { LaundryCalculator } from "@/components/LaundryCalculator";
 import { Check, Clock, ShieldCheck, Sparkles, Truck } from "lucide-react";
 
 export const metadata = {
-  title: 'Laundry Prices Bangalore | Spinzo Pricing Guide',
-  description: 'Transparent Bangalore laundry pricing: Wash & Fold ₹85/kg, Steam Ironing ₹18/pc, Dry Cleaning from ₹79/pc. Free 30-min pickup across South Bangalore.',
+  title: 'Laundry Prices Bangalore | Wash & Fold ₹85/kg, Iron ₹10/pc | Spinzo',
+  description: 'Transparent Bangalore laundry pricing: Wash & Fold ₹85/kg, Wash & Iron ₹140/kg, Steam Ironing ₹10/pc, Shoe Clean ₹150+, Blanket Wash ₹299. Free 30-min pickup.',
   keywords: [
     'laundry cost Bangalore',
     'laundry charges per kg Bangalore',
@@ -46,28 +47,20 @@ export const metadata = {
 
 const detailedItemRates = [
   { category: 'Daily Laundry (Per Kg)', items: [
-    { name: 'Wash & Fold (Daily Casuals, Gym Wear, Towels)', rate: '₹85 / kg', turnaround: '6–12 Hours' },
-    { name: 'Wash & Iron (Formals, Office Shirts, Kurtas)', rate: '₹140 / kg', turnaround: '24–48 Hours' },
-    { name: 'Premium Fabric Laundry (Silks, Linens, Delicates)', rate: '₹119 / kg', turnaround: '24–48 Hours' },
+    { name: 'Wash & Fold (Daily Casuals, Gym Wear, Towels — min 5 kg)', rate: '₹85 / kg', turnaround: '24 Working Hrs (Express 6–8 Hrs)' },
+    { name: 'Wash & Iron (Formals, Office Shirts, Kurtas — min 5 kg)', rate: '₹140 / kg', turnaround: '24 Working Hrs' },
+    { name: 'Premium Care (Whites, Silks, Linens, Delicates — min 5 kg)', rate: '₹200 / kg', turnaround: '24–48 Working Hrs' },
   ]},
-  { category: 'Steam Ironing / Pressing (Per Piece)', items: [
-    { name: 'Shirts & T-Shirts', rate: '₹18 / piece', turnaround: '12–24 Hours' },
-    { name: 'Trousers, Jeans & Chinos', rate: '₹18 / piece', turnaround: '12–24 Hours' },
-    { name: 'Kurtas & Kurtis', rate: '₹22 / piece', turnaround: '12–24 Hours' },
-    { name: 'Sarees (Steam Press)', rate: '₹49 / piece', turnaround: '24 Hours' },
-  ]},
-  { category: 'Eco Dry Cleaning (Per Piece)', items: [
-    { name: 'Men’s / Women’s Blazer', rate: '₹149 / piece', turnaround: '24–48 Hours' },
-    { name: '2-Piece Suit (Coat + Trouser)', rate: '₹249 / set', turnaround: '48 Hours' },
-    { name: 'Silk / Designer Saree', rate: '₹199 / piece', turnaround: '48 Hours' },
-    { name: 'Winter Jacket / Overcoat', rate: '₹199 / piece', turnaround: '48 Hours' },
-    { name: 'Sherwani / Heavy Lehenga', rate: '₹349 / set', turnaround: '48 Hours' },
+  { category: 'Steam Ironing / Pressing (Per Piece · Min 10 Pcs)', items: [
+    { name: 'Shirts, T-Shirts, Trousers & Jeans', rate: '₹10 / piece', turnaround: '24 Working Hrs' },
+    { name: 'Long Kurtis & Ethnic Wear', rate: '₹30 / piece', turnaround: '24 Working Hrs' },
+    { name: 'Sarees & Blazers (Steam Press)', rate: '₹50 / piece', turnaround: '24 Working Hrs' },
   ]},
   { category: 'Home Linens & Footwear', items: [
-    { name: 'Single Blanket / Comforter Deep Clean', rate: '₹299 / piece', turnaround: '24–48 Hours' },
-    { name: 'Double Quilt / Comforter Deep Clean', rate: '₹399 / piece', turnaround: '24–48 Hours' },
-    { name: 'Sneakers / Canvas Shoe Revival', rate: '₹199 / pair', turnaround: '24–48 Hours' },
-    { name: 'Leather & Suede Shoe Restoration', rate: '₹249 / pair', turnaround: '48 Hours' },
+    { name: 'Single Blanket / Comforter Deep Clean', rate: '₹299 / piece', turnaround: '24–48 Working Hrs' },
+    { name: 'Double Quilt / Heavy Blanket Deep Clean', rate: '₹399 / piece', turnaround: '24–48 Working Hrs' },
+    { name: 'Crocs, Sandals, Slippers & Slides Clean', rate: '₹150 / pair', turnaround: '24–48 Working Hrs' },
+    { name: 'Canvas & Sports Sneakers Revival', rate: '₹300 / pair', turnaround: '24–48 Working Hrs' },
   ]},
 ];
 
@@ -157,6 +150,7 @@ export default function PricingPage() {
         </section>
 
         {/* Pricing Cards */}
+        <LaundryCalculator />
         <PricingSection />
 
         {/* Detailed Price Rate Card */}

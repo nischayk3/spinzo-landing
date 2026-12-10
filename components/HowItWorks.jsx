@@ -1,133 +1,164 @@
 "use client";
-import { motion } from "framer-motion";
-import { Smartphone, Calendar, PackageCheck } from "lucide-react";
-import Image from 'next/image';
+import { useState, useEffect, useRef } from "react";
+import { motion, AnimatePresence, useInView } from "framer-motion";
+import { Smartphone, Scale, PackageCheck } from "lucide-react";
+import Image from "next/image";
 import step1 from "../assets/Step 1.webp";
 import step2 from "../assets/Step 2.webp";
 import step3 from "../assets/Step 3.webp";
 
 const steps = [
   {
+    num: "01",
     icon: Smartphone,
-    title: "1. App-based Booking",
-    description: "Use our seamless app-based booking to select from Wash & Fold, Wash & Iron, or Steam Ironing in seconds.",
+    title: "Tap & Book in 30 Seconds",
+    description:
+      "Pick Wash & Fold, Wash & Iron, Steam Press, or Shoe Care on the SpinZo app or web. No calls, no negotiation.",
     image: step1,
+    caption: "Choose service & instant pickup slot",
   },
   {
-    icon: Calendar,
-    title: "2. Schedule Pickup",
-    description: "Pin your location, and a Spinzo pilot will be there in as little as 30 minutes.",
+    num: "02",
+    icon: Scale,
+    title: "30-Min Pickup & Live Door Weighing",
+    description:
+      "A SpinZo rider arrives at your doorstep within 30 minutes and weighs your bag on a digital scale right in front of you.",
     image: step2,
+    caption: "Verified weight before your bag leaves",
   },
   {
+    num: "03",
     icon: PackageCheck,
-    title: "3. Fresh Clothes Delivered",
-    description: "Use live order tracking to follow your clothes in real-time and get them delivered back in hours.",
+    title: "Solo RO Wash & Tracked Delivery",
+    description:
+      "Washed separately in RO-softened water, tracked live at every stage, and delivered crisp & folded to your doorstep.",
     image: step3,
+    caption: "Express 6–8 hrs · Standard 12–24 working hrs",
   },
 ];
 
-const lineVariants = {
-  offscreen: {
-    height: 0
-  },
-  onscreen: {
-    height: "100%",
-    transition: {
-      duration: 2,
-      ease: "easeInOut"
-    }
-  }
-};
-
-const cardVariants = {
-  offscreen: {
-    x: (i) => i % 2 === 0 ? -50 : 50,
-    opacity: 0
-  },
-  onscreen: {
-    x: 0,
-    opacity: 1,
-    transition: {
-      type: "spring",
-      bounce: 0.3,
-      duration: 0.8
-    }
-  }
-};
-
 export const HowItWorks = () => {
+  const [active, setActive] = useState(0);
+  const [paused, setPaused] = useState(false);
+  const sectionRef = useRef(null);
+  const inView = useInView(sectionRef, { amount: 0.25 });
+
+  useEffect(() => {
+    if (!inView || paused) return;
+    const id = setInterval(() => {
+      setActive((prev) => (prev + 1) % steps.length);
+    }, 4200);
+    return () => clearInterval(id);
+  }, [inView, paused]);
+
+  const current = steps[active];
+
   return (
-    <section id="how-it-works" className="py-20 lg:py-28 bg-white overflow-hidden">
-      <div className="max-w-7xl mx-auto px-6 md:px-8">
-        <motion.div
-          initial={{ opacity: 0, y: 20 }}
-          whileInView={{ opacity: 1, y: 0 }}
-          viewport={{ once: true, amount: 0.5 }}
-          transition={{ duration: 0.6 }}
-          className="text-center mb-16 md:mb-20 max-w-3xl mx-auto"
-        >
-          <span className="text-sm font-bold uppercase tracking-widest text-[#994BFF] mb-3 block font-sans">
-            How It Works
+    <section
+      ref={sectionRef}
+      id="how-it-works"
+      className="py-16 lg:py-24 bg-[#FAF8FF] overflow-hidden"
+    >
+      <div className="max-w-6xl mx-auto px-5 md:px-8">
+        <div className="text-center mb-10 md:mb-14 max-w-2xl mx-auto">
+          <span className="text-[11px] font-bold uppercase tracking-[0.18em] text-[#994BFF] mb-2.5 block">
+            30-Second Walkthrough
           </span>
-          <h2 className="text-4xl md:text-5xl font-bold tracking-tighter text-zinc-900 mb-4 font-display">
-            Laundry Day, Reimagined
+          <h2 className="text-3xl sm:text-4xl md:text-[44px] font-bold tracking-[-0.02em] leading-[1.12] text-[#120624] font-display mb-3.5">
+            From Laundry Basket to Crisp Stack.
           </h2>
-          <p className="text-base md:text-lg text-zinc-700/80 leading-relaxed">
-            Experience a seamless laundry service from start to finish. In just three simple steps, your clothes are expertly cared for.
+          <p className="text-sm sm:text-base text-zinc-600 leading-relaxed">
+            Tap any step to preview the exact SpinZo app experience.
           </p>
-        </motion.div>
+        </div>
 
-        <div className="relative">
-          <motion.div
-            className="absolute left-1/2 -translate-x-1/2 top-0 w-1 bg-purple-100 rounded-full"
-            initial="offscreen"
-            whileInView="onscreen"
-            viewport={{ once: true, amount: 0.2 }}
-            variants={lineVariants}
-          />
-
-          {steps.map((step, i) => (
-            <div key={i} className="flex justify-center mb-12 last-of-type:mb-0">
-              <motion.div
-                className="w-full max-w-2xl"
-                custom={i}
-                initial="offscreen"
-                whileInView="onscreen"
-                viewport={{ once: true, amount: 0.5 }}
-                variants={cardVariants}
-              >
-                <div
-                  className={`flex items-center gap-8 flex-col ${i % 2 === 0 ? "md:flex-row" : "md:flex-row-reverse"}`}>
-                  <div className="w-full md:w-1/2 p-6 bg-white/70 backdrop-blur-sm border border-purple-100/60 rounded-3xl shadow-lg shadow-purple-500/5">
-                    <div className="flex items-center gap-4 mb-4">
-                      <div className="w-12 h-12 rounded-xl bg-gradient-to-br from-purple-50 to-purple-100 flex items-center justify-center border border-white/50 shadow-inner-soft">
-                        <step.icon className="w-6 h-6 text-[#994BFF]" />
-                      </div>
-                      <h3 className="text-xl font-bold text-zinc-900 font-display">
-                        {step.title}
-                      </h3>
+        <div
+          className="grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-12 items-center"
+          onMouseEnter={() => setPaused(true)}
+          onMouseLeave={() => setPaused(false)}
+        >
+          {/* Left: 3 Interactive Step Selectors */}
+          <div className="lg:col-span-7 space-y-3.5 order-2 lg:order-1">
+            {steps.map((step, i) => {
+              const isSelected = i === active;
+              const StepIcon = step.icon;
+              return (
+                <button
+                  key={step.num}
+                  type="button"
+                  onClick={() => {
+                    setActive(i);
+                    setPaused(true);
+                  }}
+                  className={`w-full text-left rounded-3xl p-5 sm:p-6 border transition-all duration-200 cursor-pointer relative overflow-hidden ${
+                    isSelected
+                      ? "bg-white border-[#994BFF] shadow-[0_14px_36px_-14px_rgba(153,75,255,0.28)]"
+                      : "bg-white/65 border-purple-100 hover:bg-white hover:border-purple-200"
+                  }`}
+                >
+                  <div className="flex items-start gap-4">
+                    <div
+                      className={`w-11 h-11 rounded-2xl flex items-center justify-center shrink-0 transition-colors ${
+                        isSelected
+                          ? "bg-[#994BFF] text-white"
+                          : "bg-purple-50 text-[#994BFF]"
+                      }`}
+                    >
+                      <StepIcon className="w-5 h-5" />
                     </div>
-                    <p className="text-zinc-700 text-sm leading-relaxed">
-                      {step.description}
-                    </p>
+                    <div className="flex-1 min-w-0">
+                      <div className="flex items-center gap-2 mb-1">
+                        <span className="text-xs font-extrabold text-[#994BFF] tabular-nums">
+                          {step.num}
+                        </span>
+                        <h3 className="text-base sm:text-lg font-bold text-[#120624] font-display">
+                          {step.title}
+                        </h3>
+                      </div>
+                      <p className="text-xs sm:text-sm text-zinc-600 leading-relaxed">
+                        {step.description}
+                      </p>
+                    </div>
                   </div>
-                  <div className="w-full md:w-1/2 relative h-64 md:h-auto md:aspect-square flex items-center justify-center">
-                     <div className="absolute z-0 inset-0 bg-purple-50/50 rounded-3xl transform-gpu rotate-6 scale-105" />
-                     <div className="w-48 md:w-56 h-auto relative z-10">
-                        <Image
-                            src={step.image}
-                            alt={step.title}
-                            width={220}
-                            height={440}
-                            className="object-contain drop-shadow-2xl"
-                        />
-                     </div>
-                  </div>
-                </div>
-              </motion.div>
+
+                  {isSelected && (
+                    <motion.div
+                      layoutId="how-active-bar"
+                      className="absolute bottom-0 left-0 right-0 h-1 bg-gradient-to-r from-[#994BFF] to-[#C89BFF]"
+                      transition={{ type: "spring", stiffness: 320, damping: 30 }}
+                    />
+                  )}
+                </button>
+              );
+            })}
+          </div>
+
+          {/* Right: Clean Native Phone Stage (uses Step 1/2/3 pre-bezeled iPhone directly, zero double bezel) */}
+          <div className="lg:col-span-5 flex flex-col items-center justify-center order-1 lg:order-2">
+            <div className="relative w-[240px] sm:w-[270px] aspect-[9/17] flex items-center justify-center">
+              <AnimatePresence mode="wait">
+                <motion.div
+                  key={current.num}
+                  initial={{ opacity: 0, y: 8 }}
+                  animate={{ opacity: 1, y: 0 }}
+                  exit={{ opacity: 0, y: -8 }}
+                  transition={{ duration: 0.25 }}
+                  className="absolute inset-0"
+                >
+                  <Image
+                    src={current.image}
+                    alt={current.title}
+                    fill
+                    sizes="270px"
+                    className="object-contain mix-blend-multiply drop-shadow-[0_24px_40px_rgba(18,6,36,0.18)]"
+                  />
+                </motion.div>
+              </AnimatePresence>
             </div>
-          ))}
+            <p className="mt-4 text-xs font-semibold text-[#994BFF] bg-purple-100/70 px-3.5 py-1.5 rounded-full">
+              {current.caption}
+            </p>
+          </div>
         </div>
       </div>
     </section>

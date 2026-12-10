@@ -7,7 +7,7 @@ import { getCompetitor } from "@/lib/competitors";
 
 // Only these competitors get alternative pages — the ones with the most
 // review complaints and switch-intent search volume.
-const ALTERNATIVE_SLUGS = ['bumbledry', 'tumbledry', 'laundrokart', 'washho', 'laundrymate', 'uclean'];
+const ALTERNATIVE_SLUGS = ['bumbledry', 'tumbledry', 'laundrokart', 'washho', 'laundrymate', 'uclean', 'dhobermans', 'the-laundry-basket'];
 
 export async function generateStaticParams() {
   return ALTERNATIVE_SLUGS.map((competitor) => ({ competitor }));
@@ -109,9 +109,9 @@ function renderAlternativeContent(comp, slug) {
     content.header = 'LaundryMate Taking Too Long?';
     content.intro = `LaundryMate is Bangalore's best-funded laundry startup (₹50Cr+ raised). They offer a 50,000 sq ft facility and a "Sprint" 4-hour express service. But their standard wash & fold is ₹140+/kg — 65% more expensive than Spinzo — and customer complaints on Reddit suggest inconsistent quality.`;
     content.commonComplaints = [
-      { text: '₹140/kg vs Spinzo\'s ₹85/kg', source: 'LaundryMate website', detail: 'LaundryMate charges ₹140+/kg for standard wash & fold. Spinzo is ₹85/kg — 39% cheaper.' },
-      { text: 'Slow website, 94% bounce rate', source: 'Traffic data', detail: 'LaundryMate\'s website has 32K monthly visits but a 94% bounce rate — visitors don\'t convert.' },
-      { text: 'Negative Reddit threads', source: 'Reddit r/bangalore', detail: 'Multiple Reddit threads about quality issues and delays. Conquest opportunity for Spinzo.' },
+      { text: '₹140/kg vs Spinzo\'s ₹85/kg', source: 'Public rate card', detail: 'LaundryMate charges ₹140+/kg for standard wash & fold. Spinzo is ₹85/kg — 39% cheaper for the same daily load.' },
+      { text: '24–48 hour standard delivery', source: 'Service terms', detail: 'Standard turnaround takes 1–2 days, whereas Spinzo delivers Wash & Fold in 6–12 hours.' },
+      { text: 'Inconsistent turnaround on busy weekends', source: 'Reddit r/bangalore', detail: 'Customers report weekend backlog delays and slower support resolution during peak rain and festive weeks.' },
     ];
     faqLd.mainEntity.push(
       { '@type': 'Question', name: 'Is LaundryMate or Spinzo cheaper?', acceptedAnswer: { '@type': 'Answer', text: 'Spinzo is significantly cheaper. Standard Wash & Fold is ₹85/kg at Spinzo vs ₹140+/kg at LaundryMate. For a typical 5kg weekly load: ₹425 vs ₹700+' } },
@@ -120,17 +120,43 @@ function renderAlternativeContent(comp, slug) {
     content.whySpinzoBetter = 'Spinzo is ₹85/kg vs LaundryMate\'s ₹140/kg — 39% cheaper for the same service. Both offer free pickup, but Spinzo delivers in 6–12 hours vs LaundryMate\'s 24 hours.';
   } else if (slug === 'uclean') {
     content.header = 'UClean Not Cutting It? Switch to Spinzo';
-    content.intro = 'UClean is a franchise-based laundry chain with 450+ stores across India. Their franchise model means quality varies by location, and their JavaScript-heavy website has almost no crawlable content — making it hard for customers to find pricing or availability online.';
+    content.intro = 'UClean is a franchise-based laundry chain with 450+ stores across India. Because each outlet is independently franchised, service quality and turnaround vary by store, and pricing is rarely upfront before pickup.';
     content.commonComplaints = [
       { text: 'Franchise quality inconsistency', source: 'User reports', detail: 'As a franchise chain, UClean quality depends on the individual franchise owner. Spinzo operates in-house with consistent quality control.' },
-      { text: 'No crawlable pricing online', source: 'UClean website', detail: 'UClean\'s site is 9KB and JS-rendered — no pricing, no service descriptions visible in search.' },
-      { text: 'Not Bangalore-specific', source: 'UClean website', detail: 'UClean is a national chain. Their Bangalore content is generic. Spinzo is hyper-local with 20 neighborhoods.' },
+      { text: 'Opaque pricing before booking', source: 'Customer feedback', detail: 'Per-piece and store-specific pricing can vary across outlets. Spinzo publishes flat ₹85/kg rates with live digital weighing at your doorstep.' },
+      { text: '24–48 hour turnaround', source: 'Service terms', detail: 'No 30-minute instant pickup or 6-hour same-day turnaround across South Bangalore.' },
     ];
     faqLd.mainEntity.push(
       { '@type': 'Question', name: 'Does UClean serve all of Bangalore?', acceptedAnswer: { '@type': 'Answer', text: 'UClean has select franchise stores in Bangalore but doesn\'t offer the hyper-local coverage Spinzo does across 20 South Bangalore neighborhoods.' } },
       { '@type': 'Question', name: 'Is UClean cheaper than Spinzo?', acceptedAnswer: { '@type': 'Answer', text: 'UClean\'s franchise pricing varies by location. Spinzo offers transparent ₹85/kg pricing with no hidden fees across all 20 service areas.' } },
     );
     content.whySpinzoBetter = 'Spinzo offers consistent quality (in-house operations, not franchises), transparent ₹85/kg pricing, hyper-local coverage across 20 Bangalore neighborhoods, and real-time app tracking. UClean can\'t match the local focus.';
+  } else if (slug === 'dhobermans') {
+    content.header = 'Need Faster Than 24-Hour Turnaround in HSR?';
+    content.intro = 'dhobermans is a local HSR Sector 1 laundry charging ₹100/kg bundled with ironing and 24-hour delivery within a 5 km radius. If you need 6-hour same-day delivery, live app tracking, or don\'t want to pay for ironing on everyday gym wear and towels, Spinzo is faster and cheaper.';
+    content.commonComplaints = [
+      { text: 'No 6-hour same-day turnaround', source: 'Service terms', detail: 'Standard delivery is 24 hours. Spinzo picks up in ~27 mins in HSR and delivers Wash & Fold in 6–12 hours.' },
+      { text: '₹100/kg bundled even when you only need Wash & Fold', source: 'Public rate card', detail: 'Spinzo lets you pay ₹85/kg for everyday Wash & Fold and only pay for ironing on office wear.' },
+      { text: 'Limited 5 km radius & WhatsApp-only booking', source: 'Public listing', detail: 'No dedicated mobile app with live rider tracking, and limited coverage outside HSR Sector 1.' },
+    ];
+    faqLd.mainEntity.push(
+      { '@type': 'Question', name: 'Is Spinzo faster than dhobermans in HSR Layout?', acceptedAnswer: { '@type': 'Answer', text: 'Yes. Spinzo picks up in ~27 minutes across all 7 sectors of HSR Layout and delivers Wash & Fold in 6–12 hours, vs 24 hours at dhobermans.' } },
+      { '@type': 'Question', name: 'Is Spinzo cheaper than dhobermans for everyday laundry?', acceptedAnswer: { '@type': 'Answer', text: 'For Wash & Fold (t-shirts, jeans, gym wear, towels), Spinzo is ₹85/kg vs ₹100/kg at dhobermans — saving ₹15/kg on every order.' } },
+    );
+    content.whySpinzoBetter = 'Spinzo delivers 2–4× faster (6–12 hours vs 24 hours), saves ₹15/kg on everyday Wash & Fold, covers 20 South Bangalore neighborhoods, and gives you live app tracking and digital doorstep weighing.';
+  } else if (slug === 'the-laundry-basket') {
+    content.header = 'Tired of 48-Hour Waits at The Laundry Basket?';
+    content.intro = 'The Laundry Basket is a long-standing Bangalore franchise chain across Jayanagar and JP Nagar. While established, franchise-based processing and 48-hour turnarounds can feel slow compared to Spinzo\'s 30-minute pickup and 6-hour delivery.';
+    content.commonComplaints = [
+      { text: '48-hour standard turnaround', source: 'Service terms', detail: 'Waiting two full days for everyday laundry is inconvenient when Spinzo returns Wash & Fold in 6–12 hours.' },
+      { text: 'Franchise-dependent consistency', source: 'Justdial / Magicpin reviews', detail: 'Quality and stain handling vary across outlets. Spinzo processes every order in-house at our South Bangalore hub.' },
+      { text: 'Variable per-piece pricing', source: 'Customer feedback', detail: 'Spinzo offers flat ₹85/kg Wash & Fold weighed live on a digital scale at your doorstep.' },
+    ];
+    faqLd.mainEntity.push(
+      { '@type': 'Question', name: 'Does Spinzo serve Jayanagar and JP Nagar?', acceptedAnswer: { '@type': 'Answer', text: 'Yes. Spinzo covers all blocks of Jayanagar (29 min avg pickup) and all phases of JP Nagar (32 min avg pickup) with free doorstep service.' } },
+      { '@type': 'Question', name: 'How much faster is Spinzo than The Laundry Basket?', acceptedAnswer: { '@type': 'Answer', text: 'Spinzo delivers Wash & Fold in 6–12 hours vs 48 hours standard turnaround at The Laundry Basket — 4–8× faster.' } },
+    );
+    content.whySpinzoBetter = 'Spinzo combines centralized in-house quality control with 30-minute pickup, 6–12 hour turnaround, and transparent ₹85/kg pricing across Jayanagar, JP Nagar, and 18 more South Bangalore neighborhoods.';
   }
 
   return { content, faqLd };
@@ -150,7 +176,7 @@ export default async function AlternativePage({ params }) {
     '@type': 'BreadcrumbList',
     itemListElement: [
       { '@type': 'ListItem', position: 1, name: 'Home', item: 'https://spinzonow.com' },
-      { '@type': 'ListItem', position: 2, name: 'Blog', item: 'https://spinzonow.com/blog' },
+      { '@type': 'ListItem', position: 2, name: 'Pricing & Comparisons', item: 'https://spinzonow.com/pricing' },
       { '@type': 'ListItem', position: 3, name: `${comp.name} Alternative`, item: `https://spinzonow.com/alternatives/${competitor}` }
     ]
   };

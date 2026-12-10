@@ -7,27 +7,29 @@ import "./globals.css";
 const jakartaSans = Plus_Jakarta_Sans({
   variable: "--font-sans",
   subsets: ["latin"],
+  display: "swap",
 });
 
 const outfit = Outfit({
   variable: "--font-display",
   subsets: ["latin"],
+  display: "swap",
 });
 
 export const metadata = {
   metadataBase: new URL('https://spinzonow.com'),
   title: {
     template: '%s',
-    default: "Spinzo - Premium Laundry & Dry Cleaning in Bangalore",
+    default: "Spinzo - Laundry Pickup in 30 Mins & Dry Cleaning in Bangalore",
   },
-  description: "Bangalore's fastest premium laundry: 30-min doorstep pickup, 6-hr delivery. Wash and Fold at ₹85/kg, Steam Ironing and Dry Cleaning in South Bangalore.",
+  description: "Bangalore's fastest premium laundry: 30-min doorstep pickup, 6-hr delivery. Wash & Fold ₹85/kg, Wash & Iron ₹140/kg, Steam Iron ₹18/pc & Dry Cleaning in South Bangalore.",
   keywords: ['laundry service Bangalore', 'laundry near me', 'cleaners for clothes near me', 'laundry shops near me', 'find laundry service near me', 'wash and fold Bangalore', 'dry cleaning Bangalore', 'laundry pickup', 'premium laundry Bangalore', '30 minute laundry pickup', 'laundry service BTM Layout', 'laundry service HSR Layout', 'laundry service Koramangala', 'laundry service Sarjapur Road', 'shoe cleaning Bangalore', 'steam ironing Bangalore', 'blanket wash Bangalore', 'ironing service near me'],
   alternates: {
     canonical: '/',
   },
   openGraph: {
-    title: 'Spinzo - Premium Laundry & Dry Cleaning Service in Bangalore',
-    description: "Bangalore's fastest premium laundry: 30-min doorstep pickup, 6-hr delivery. Wash & Fold at ₹85/kg, Steam Ironing & Dry Cleaning across South Bangalore.",
+    title: 'Spinzo - Laundry Pickup in 30 Mins & Dry Cleaning in Bangalore',
+    description: "Bangalore's fastest premium laundry: 30-min doorstep pickup, 6-hr delivery. Wash & Fold ₹85/kg, Steam Ironing ₹18/pc & Dry Cleaning across South Bangalore.",
     url: 'https://spinzonow.com',
     siteName: 'Spinzo',
     locale: 'en_IN',
@@ -37,19 +39,26 @@ export const metadata = {
         url: 'https://spinzonow.com/SpinZo.png',
         width: 512,
         height: 512,
-        alt: 'Spinzo - Premium Laundry Bangalore',
+        alt: 'Spinzo - Premium Laundry & Dry Cleaning Bangalore',
       },
     ],
   },
   twitter: {
     card: 'summary_large_image',
-    title: 'Spinzo - Premium Laundry & Dry Cleaning Service in Bangalore',
-    description: 'Bangalore\'s fastest premium laundry. 30-min pickup, delivery in hours.',
+    title: 'Spinzo - Laundry Pickup in 30 Mins & Dry Cleaning in Bangalore',
+    description: "Bangalore's fastest premium laundry. 30-min pickup, 6-hour delivery. Wash & Fold ₹85/kg.",
     images: ['/SpinZo.png'],
   },
   robots: {
     index: true,
     follow: true,
+    googleBot: {
+      index: true,
+      follow: true,
+      'max-video-preview': -1,
+      'max-image-preview': 'large',
+      'max-snippet': -1,
+    },
   },
   itunes: {
     appId: '6758751814',
@@ -60,6 +69,51 @@ export const metadata = {
   },
 };
 
+const siteGraphLd = {
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "Organization",
+      "@id": "https://spinzonow.com/#org",
+      "name": "Spinzo",
+      "alternateName": ["Spinzo Laundry", "SpinZo", "Spinzone Laundry", "Spinzo Laundry Bangalore"],
+      "url": "https://spinzonow.com",
+      "logo": {
+        "@type": "ImageObject",
+        "url": "https://spinzonow.com/SpinZo.png",
+        "width": 512,
+        "height": 512,
+      },
+      "image": "https://spinzonow.com/SpinZo.png",
+      "description": "Independent Bangalore-based on-demand laundry, steam ironing (istri), and eco dry cleaning service offering 30-minute doorstep pickup and 6-hour delivery across South Bangalore.",
+      "telephone": "+917676878832",
+      "contactPoint": {
+        "@type": "ContactPoint",
+        "telephone": "+917676878832",
+        "contactType": "customer service",
+        "areaServed": "IN",
+        "availableLanguage": ["English", "Hindi", "Kannada"],
+      },
+      "sameAs": [
+        "https://www.wikidata.org/wiki/Q141685782",
+        "https://spinzo.in",
+        "https://play.google.com/store/apps/details?id=com.nischayk3.Spinit",
+        "https://apps.apple.com/in/app/spinzo-get-laundry-in-hours/id6758751814",
+        "https://www.instagram.com/spinzolaundry/",
+        "https://www.facebook.com/spinzolaundry/",
+        "https://www.linkedin.com/company/spinzoofficial/",
+      ],
+    },
+    {
+      "@type": "WebSite",
+      "@id": "https://spinzonow.com/#website",
+      "url": "https://spinzonow.com",
+      "name": "Spinzo Laundry Bangalore",
+      "publisher": { "@id": "https://spinzonow.com/#org" },
+      "inLanguage": "en-IN",
+    },
+  ],
+};
 
 export default function RootLayout({ children }) {
   return (
@@ -79,86 +133,7 @@ export default function RootLayout({ children }) {
         <script
           type="application/ld+json"
           dangerouslySetInnerHTML={{
-            __html: JSON.stringify({
-              "@context": "https://schema.org",
-              "@type": "DryCleaningOrLaundry",
-              "name": "Spinzo",
-              "url": "https://spinzonow.com",
-              "logo": "https://spinzonow.com/SpinZo.png",
-              "image": "https://spinzonow.com/SpinZo.png",
-              "description": "Bangalore's fastest premium laundry service — doorstep pickup in 30 minutes, delivery within hours. Wash & Fold at ₹85/kg.",
-              "telephone": "+917676878832",
-              "priceRange": "₹₹",
-              "address": {
-                "@type": "PostalAddress",
-                "addressLocality": "Bangalore",
-                "addressRegion": "Karnataka",
-                "addressCountry": "IN"
-              },
-              "areaServed": [
-                "Koramangala", "HSR Layout", "BTM Layout", "Jayanagar", "JP Nagar", "Bellandur", "South Bangalore"
-              ],
-              "sameAs": [
-                "https://spinzo.in",
-                "https://play.google.com/store/apps/details?id=com.nischayk3.Spinit",
-                "https://apps.apple.com/in/app/spinzo-get-laundry-in-hours/id6758751814",
-                "https://www.instagram.com/spinzolaundry/",
-                "https://www.linkedin.com/company/spinzoofficial",
-                "https://www.facebook.com/spinzolaundry/"
-              ],
-              "aggregateRating": {
-                "@type": "AggregateRating",
-                "ratingValue": "4.8",
-                "bestRating": "5",
-                "ratingCount": "2000",
-                "reviewCount": "230"
-              },
-              "review": [
-                {
-                  "@type": "Review",
-                  "author": { "@type": "Person", "name": "Priya K." },
-                  "reviewBody": "Fast pickup near Ashoka Pillar. Great care with my silk sarees.",
-                  "reviewRating": { "@type": "Rating", "ratingValue": "5" }
-                },
-                {
-                  "@type": "Review",
-                  "author": { "@type": "Person", "name": "Ananya S." },
-                  "reviewBody": "Best laundry in BTM! They picked up in 20 minutes from 2nd Stage.",
-                  "reviewRating": { "@type": "Rating", "ratingValue": "5" }
-                },
-                {
-                  "@type": "Review",
-                  "author": { "@type": "Person", "name": "Vikram D." },
-                  "reviewBody": "Life saver for NGV residents. Steam ironing is crisp.",
-                  "reviewRating": { "@type": "Rating", "ratingValue": "5" }
-                },
-                {
-                  "@type": "Review",
-                  "author": { "@type": "Person", "name": "Karthik R." },
-                  "reviewBody": "They picked up from right outside Silk Board metro in 15 minutes and I had everything back the same evening.",
-                  "reviewRating": { "@type": "Rating", "ratingValue": "5" }
-                }
-              ],
-              "hasOfferCatalog": {
-                "@type": "OfferCatalog",
-                "name": "Laundry Services",
-                "itemListElement": [
-                  { "@type": "Offer", "itemOffered": { "@type": "Service", "name": "Wash & Fold" }, "price": "85", "priceCurrency": "INR" },
-                  { "@type": "Offer", "itemOffered": { "@type": "Service", "name": "Wash & Iron" }, "price": "140", "priceCurrency": "INR" },
-                  { "@type": "Offer", "itemOffered": { "@type": "Service", "name": "Steam Ironing" }, "price": "18", "priceCurrency": "INR" },
-                  { "@type": "Offer", "itemOffered": { "@type": "Service", "name": "Dry Cleaning" }, "price": "79", "priceCurrency": "INR" },
-                  { "@type": "Offer", "itemOffered": { "@type": "Service", "name": "Blanket Wash" }, "price": "299", "priceCurrency": "INR" }
-                ]
-              },
-              "paymentAccepted": ["Cash", "Credit Card", "UPI", "Online Payment"],
-              "currenciesAccepted": "INR",
-              "openingHoursSpecification": {
-                "@type": "OpeningHoursSpecification",
-                "dayOfWeek": ["Monday","Tuesday","Wednesday","Thursday","Friday","Saturday","Sunday"],
-                "opens": "09:00",
-                "closes": "22:00"
-              }
-            })
+            __html: JSON.stringify(siteGraphLd),
           }}
         />
       </head>

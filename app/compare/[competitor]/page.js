@@ -3,7 +3,7 @@ import { Navbar } from "@/components/Navbar";
 import { Services } from "@/components/Services";
 import { FinalCTA } from "@/components/FinalCTA";
 import { Footer } from "@/components/Footer";
-import { getCompetitor } from "@/lib/competitors";
+import { getCompetitor, COMPETITOR_SLUGS } from "@/lib/competitors";
 
 function TLDR({ comp }) {
   return (
@@ -178,8 +178,8 @@ function FAQSection({ comp }) {
 }
 
 export async function generateStaticParams() {
-  return ['spinzo-vs-tumbledry', 'spinzo-vs-uclean', 'spinzo-vs-washho', 'spinzo-vs-laundrymate', 'spinzo-vs-bumbledry', 'spinzo-vs-laundrokart', 'spinzo-vs-local-dhobi', 'spinzo-vs-iztri'].map((competitor) => ({
-    competitor
+  return COMPETITOR_SLUGS.map((slug) => ({
+    competitor: `spinzo-vs-${slug}`,
   }));
 }
 
@@ -238,7 +238,7 @@ export default async function ComparePage({ params }) {
     '@type': 'BreadcrumbList',
     itemListElement: [
       { '@type': 'ListItem', position: 1, name: 'Home', item: 'https://spinzonow.com' },
-      { '@type': 'ListItem', position: 2, name: 'Blog', item: 'https://spinzonow.com/blog' },
+      { '@type': 'ListItem', position: 2, name: 'Pricing & Comparisons', item: 'https://spinzonow.com/pricing' },
       { '@type': 'ListItem', position: 3, name: `Spinzo vs ${comp.name}`, item: `https://spinzonow.com/compare/${competitor}` }
     ]
   };

@@ -93,10 +93,18 @@ const SERVICE_CONTENT = {
     ],
   },
   'sofa-cleaning': {
-    seoParagraph: 'Sofas absorb years of dust, spills, pet dander, and body oils — even if they look clean on the surface. Professional sofa cleaning uses hot water extraction that forces cleaning solution deep into the fabric and vacuums out the dissolved dirt, bacteria, and allergens. Fabric sofas get a deep shampoo treatment; leather sofas receive a specialised clean and conditioning restore.Supported by trained partners.',
+    seoParagraph: 'Sofas absorb years of dust, spills, pet dander, and body oils — even if they look clean on the surface. Professional sofa cleaning uses hot water extraction that forces cleaning solution deep into the fabric and vacuums out the dissolved dirt, bacteria, and allergens. Fabric sofas get a deep shampoo treatment; leather sofas receive a specialised clean and conditioning restore. Supported by trained partners.',
     faq: [
       { q: 'How much does sofa cleaning cost in Bangalore?', a: 'Spinzo offers sofa cleaning from ₹499 per seat for fabric sofas. Pricing depends on size and fabric type. Leather sofa conditioning starts at ₹799 per seat. Free pickup and delivery.' },
       { q: 'Can you clean leather sofas?', a: 'Yes. Leather sofas receive a specialised clean with pH-balanced leather cleaner, followed by a conditioning treatment that restores suppleness and prevents cracking. We do not use water extraction on leather.' },
+    ],
+  },
+  'jacket-dry-cleaning': {
+    seoParagraph: 'Bangalore winters bring out puffer jackets, wool overcoats, hoodies, sweaters, and leather jackets that have sat in wardrobes all year. Machine-washing down or wool jackets ruins insulation loft and shrinks linings. Spinzo uses fabric-safe solvent cleaning, collar/cuff stain spotting, and controlled finishing starting at ₹199 — 35–45% lower than typical ₹280–₹400 Bangalore dry cleaners — with free 30-minute doorstep pickup across South Bangalore.',
+    faq: [
+      { q: 'How much does winter jacket dry cleaning cost in Bangalore?', a: 'Spinzo charges ₹199 for regular winter jackets and hoodies, ₹249 for heavy puffer/down jackets, ₹149 for formal blazers, and ₹299 for long wool overcoats — with free 30-minute doorstep pickup across South Bangalore.' },
+      { q: 'Will dry cleaning flatten my down or puffer jacket?', a: 'No. We use loft-safe cleaning cycles and controlled tumble fluffing so down and synthetic insulation stays evenly distributed without clumping.' },
+      { q: 'Do you dry clean leather and suede jackets?', a: 'Yes. Leather and suede jackets receive specialized pH-balanced conditioning and spot restoration rather than water washing, keeping the leather supple and crack-free.' },
     ],
   },
 };
@@ -122,8 +130,9 @@ export async function generateMetadata({ params }) {
   if (!service) return { title: 'Service Not Found' };
 
   const titleSuffix = service.price ? ` • ${service.price}` : '';
-  const rawTitle = `${service.name} Bangalore${titleSuffix} | Spinzo`;
-  const title = rawTitle.length <= 57 ? rawTitle : rawTitle.slice(0, 57).replace(/\s+\S*$/, '');
+  const longTitle = `${service.name} Bangalore${titleSuffix} | Spinzo`;
+  const shortTitle = `${service.shortName} Bangalore${titleSuffix} | Spinzo`;
+  const title = service.metaTitle || (longTitle.length <= 60 ? longTitle : shortTitle);
   const suffix = service.price ? ` ${service.price} — free 30-min pickup.` : ' Free 30-min pickup.';
   const maxDescLen = 155 - suffix.length;
   const description = service.description.length <= maxDescLen
@@ -361,10 +370,10 @@ export default async function ServicePage({ params }) {
                   Dedicated {service.shortName} Express Hubs (30-min pickup)
                 </p>
                 <div className="flex flex-wrap justify-center gap-2.5">
-                  {SERVICE_LOCATIONS.filter(l => CORE_SERVICE_AREAS.includes(l.slug) && hasIntersectionPage(l.slug, service.slug)).map((l) => (
+                  {SERVICE_LOCATIONS.filter(l => CORE_SERVICE_AREAS.includes(l.slug)).map((l) => (
                     <Link
                       key={l.slug}
-                      href={`/locations/${l.slug}/${service.slug}`}
+                      href={hasIntersectionPage(l.slug, service.slug) ? `/locations/${l.slug}/${service.slug}` : `/locations/${l.slug}`}
                       className="px-4 py-2 rounded-full bg-white border border-purple-200 text-sm font-semibold text-zinc-800 hover:text-[#994BFF] hover:border-[#994BFF] hover:shadow-sm transition-all"
                     >
                       {service.shortName} in {l.name} &rarr;
@@ -392,6 +401,25 @@ export default async function ServicePage({ params }) {
             </div>
           </div>
         </section>
+
+        {/* Visible FAQs matching FAQPage JSON-LD */}
+        {seoContent?.faq?.length > 0 && (
+          <section className="py-14 bg-white border-t border-purple-100/70">
+            <div className="max-w-3xl mx-auto px-6 md:px-8">
+              <h2 className="text-2xl md:text-3xl font-bold text-[#1F0B3F] mb-8 text-center font-display">
+                {service.shortName} FAQs
+              </h2>
+              <div className="space-y-4">
+                {seoContent.faq.map((item) => (
+                  <div key={item.q} className="p-6 rounded-2xl bg-[#FAF7FF] border border-purple-100">
+                    <h3 className="text-base font-bold text-[#1F0B3F] mb-2">{item.q}</h3>
+                    <p className="text-sm text-zinc-700 leading-relaxed">{item.a}</p>
+                  </div>
+                ))}
+              </div>
+            </div>
+          </section>
+        )}
 
         {/* Other services */}
         <section className="py-14 bg-white">

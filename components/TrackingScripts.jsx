@@ -66,6 +66,15 @@ export const TrackingScripts = () => {
             gtag('js', new Date());
             gtag('config', 'G-YXS771G4ZJ', {
               page_path: window.location.pathname,
+              linker: {
+                domains: ['spinzonow.com', 'spinzo.in']
+              }
+            });
+            gtag('config', 'AW-17915466622', {
+              allow_enhanced_conversions: true,
+              linker: {
+                domains: ['spinzonow.com', 'spinzo.in']
+              }
             });
           `,
         }}

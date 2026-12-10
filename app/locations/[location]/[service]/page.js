@@ -27,7 +27,7 @@ export async function generateMetadata({ params }) {
   if (!loc || !srv) return { title: 'Not Found' };
 
   const description = (() => {
-    const raw = `${srv.name} in ${loc.name}: ${loc.pickupTime || '30-min'} pickup, 6-hr delivery. ${srv.price}, no minimum. Serving ${loc.nearby.slice(0, 2).join(', ')}. Book Spinzo.`;
+    const raw = `${srv.name} in ${loc.name}: ${loc.pickupTime || '30-min'} pickup, ${srv.turnaround} delivery. ${srv.price}, free pickup. Serving ${loc.nearby.slice(0, 2).join(', ')}.`;
     return raw.length <= 155 ? raw : raw.slice(0, 155).replace(/\s+\S*$/, '');
   })();
 

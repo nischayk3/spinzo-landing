@@ -7,7 +7,7 @@ import blogPosts from "@/lib/blog-posts";
 
 export default function sitemap() {
   const baseUrl = 'https://spinzonow.com';
-  const siteUpdateDate = new Date('2026-11-11T00:00:00.000Z');
+  const siteUpdateDate = new Date('2026-12-10T00:00:00.000Z');
 
   const locationUrls = SERVICE_LOCATIONS.map((loc) => ({
     url: `${baseUrl}/locations/${loc.slug}`,
@@ -115,6 +115,12 @@ export default function sitemap() {
     },
     {
       url: `${baseUrl}/laundry-charges-bangalore`,
+      lastModified: siteUpdateDate,
+      changeFrequency: 'weekly',
+      priority: 0.9,
+    },
+    {
+      url: `${baseUrl}/pg-hostel-laundry-bangalore`,
       lastModified: siteUpdateDate,
       changeFrequency: 'weekly',
       priority: 0.9,

@@ -23,14 +23,18 @@ const founderJd = {
   '@graph': [
     {
       '@type': 'Organization',
-      '@id': 'https://spinzonow.com/#organization',
+      '@id': 'https://spinzonow.com/#org',
       name: 'Spinzo',
       url: 'https://spinzonow.com',
-      alternateName: 'Spinzo Laundry & Dry Cleaning',
-      description: 'Bangalore\'s fastest premium laundry and dry cleaning service with 30-minute doorstep pickup and delivery within hours.',
+      alternateName: ['Spinzo Laundry', 'SpinZo', 'Spinzone Laundry'],
+      description: 'Independent South Bangalore on-demand laundry, steam ironing, and dry cleaning brand with 30-minute doorstep pickup and 6-hour delivery. Not affiliated with Spynzo or Spinzone.',
       foundingDate: '2024',
-      founders: [{ '@type': 'Person', name: 'Nischay Kumar & Kishan Gupta', url: 'https://spinzonow.com/about' }],
+      founders: [
+        { '@type': 'Person', name: 'Nischay Kumar', url: 'https://spinzonow.com/about' },
+        { '@type': 'Person', name: 'Kishan Gupta', url: 'https://spinzonow.com/about' }
+      ],
       sameAs: [
+        'https://www.wikidata.org/wiki/Q141685782',
         'https://spinzo.in',
         'https://play.google.com/store/apps/details?id=com.nischayk3.Spinit',
         'https://apps.apple.com/in/app/spinzo-get-laundry-in-hours/id6758751814',
@@ -80,12 +84,13 @@ export default function AboutPage() {
             </p>
 
             <div className="border-t border-zinc-200 my-10 pt-10">
-              <h2 className="text-2xl md:text-3xl font-bold text-[#1F0B3F] mb-6 font-display">Important: We Are Not Spinzone</h2>
-              <div className="bg-amber-50 border-l-4 border-amber-400 p-5 rounded-r-lg mb-6">
+              <h2 className="text-2xl md:text-3xl font-bold text-[#1F0B3F] mb-6 font-display">Important: We Are Independent (Not Spynzo or Spinzone)</h2>
+              <div className="bg-amber-50 border-l-4 border-amber-400 p-5 rounded-r-lg mb-6 space-y-3">
                 <p className="text-zinc-700 leading-relaxed text-sm">
-                  <strong>Spinzo is not affiliated with Spinzone Laundry and Dry Cleaning</strong> (a separate franchise chain operating in the US and Australia),
-                  nor with "SpinZone" branded laundromats. We are a Bangalore-based independent startup founded in 2024. If you searched for "Spinzone"
-                  and landed here, you&rsquo;ve found a different, faster service &mdash; and we&rsquo;d be happy to help with your laundry anyway.
+                  <strong>Spinzo (spinzonow.com &amp; spinzo.in) is NOT affiliated with Spynzo (spynzo.com)</strong> or any third-party laundry aggregator operating in Whitefield, Indiranagar, or Marathahalli. Spinzo operates exclusively across 20 South Bangalore neighborhoods from our Silk Board / Old Madiwala hub.
+                </p>
+                <p className="text-zinc-700 leading-relaxed text-sm">
+                  We are also <strong>not affiliated with Spinzone Laundry and Dry Cleaning</strong> (a separate US/Australia franchise chain). Spinzo is an independent Bangalore startup founded in 2024 by Nischay Kumar and Kishan Gupta.
                 </p>
               </div>
               <p className="text-zinc-500 text-sm">

@@ -1,5 +1,7 @@
 "use client";
+import { Smartphone, ArrowRight, Tag } from "lucide-react";
 import { useTrackedUrl } from "@/lib/useTrackedUrl";
+import { trackBookingConversion } from "@/lib/deviceRouting";
 
 export function LocationHeroCTA({ slug, name }) {
   const webAppUrl = useTrackedUrl(`https://spinzo.in/?ref=${slug}`);
@@ -8,27 +10,34 @@ export function LocationHeroCTA({ slug, name }) {
   });
 
   return (
-    <div className="flex flex-wrap items-center gap-3 mt-8">
-      <a
-        href={webAppUrl}
-        target="_blank"
-        rel="noopener noreferrer"
-        className="inline-flex items-center gap-2 px-6 py-3 bg-[#994BFF] text-white rounded-full font-semibold text-sm hover:bg-[#8828FF] transition-all duration-300 hover:scale-105 active:scale-95 shadow-lg shadow-[#994BFF]/20"
-      >
-        Book Pickup in {name}
-        <svg className="w-4 h-4" fill="none" viewBox="0 0 24 24" stroke="currentColor">
-          <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M17 8l4 4m0 0l-4 4m4-4H3" />
-        </svg>
-      </a>
-      <a
-        href={appDownloadUrl}
-        target="_blank"
-        rel="noopener noreferrer"
-        data-appsflyer-link="true"
-        className="store-download-btn inline-flex items-center gap-2 px-5 py-3 bg-white text-zinc-900 rounded-full font-semibold text-sm border border-purple-200 hover:border-purple-400 hover:bg-purple-50/50 transition-all duration-300 hover:scale-105 active:scale-95 shadow-sm"
-      >
-        📱 Get App
-      </a>
+    <div className="mt-7 space-y-3">
+      <div className="inline-flex items-center gap-1.5 text-xs font-bold text-[#994BFF] bg-purple-50 border border-purple-200/80 px-3 py-1.5 rounded-full">
+        <Tag className="w-3.5 h-3.5" />
+        <span>Flat ₹300 OFF first order · Code SPINZO300</span>
+      </div>
+      <div className="flex flex-col sm:flex-row items-stretch sm:items-center gap-3">
+        <a
+          href={webAppUrl}
+          target="_blank"
+          rel="noopener noreferrer"
+          onClick={() => trackBookingConversion(`Location Hero Web - ${name}`, { area: name, slug })}
+          className="inline-flex items-center justify-center gap-2 px-6 py-3.5 bg-[#994BFF] hover:bg-[#8233EC] text-white rounded-xl font-bold text-sm sm:text-base transition-all duration-200 hover:-translate-y-0.5 shadow-lg shadow-[#994BFF]/25"
+        >
+          Book Pickup in {name}
+          <ArrowRight className="w-4 h-4" />
+        </a>
+        <a
+          href={appDownloadUrl}
+          target="_blank"
+          rel="noopener noreferrer"
+          data-appsflyer-link="true"
+          onClick={() => trackBookingConversion(`Location Hero App - ${name}`, { area: name, slug })}
+          className="store-download-btn inline-flex items-center justify-center gap-2 px-5 py-3.5 bg-white text-[#1F0B3F] rounded-xl font-semibold text-sm border border-purple-200 hover:border-[#994BFF] hover:bg-purple-50/50 transition-colors duration-200 shadow-sm"
+        >
+          <Smartphone className="w-4 h-4 text-[#994BFF]" />
+          Get Spinzo App
+        </a>
+      </div>
     </div>
   );
 }

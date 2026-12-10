@@ -1,17 +1,18 @@
 @import "tailwindcss";
 
 @theme {
-  --font-sans: 'Plus Jakarta Sans', sans-serif;
+  --font-sans: var(--font-sans), 'Plus Jakarta Sans', system-ui, sans-serif;
+  --font-display: var(--font-display), 'Outfit', system-ui, sans-serif;
   --color-primary: #994BFF;
   --color-secondary: #B78AFF;
   --color-cta: #994BFF;
   --color-background: #FFFFFF;
-  --color-text: #1F0B3F;
+  --color-text: #120624;
 
-  --shadow-sm: 0 1px 2px rgba(0,0,0,0.05);
-  --shadow-md: 0 4px 6px rgba(0,0,0,0.1);
-  --shadow-lg: 0 10px 15px rgba(0,0,0,0.1);
-  --shadow-xl: 0 20px 25px rgba(0,0,0,0.15);
+  --shadow-sm: 0 1px 2px rgba(0, 0, 0, 0.05);
+  --shadow-md: 0 4px 6px rgba(0, 0, 0, 0.08);
+  --shadow-lg: 0 10px 15px rgba(0, 0, 0, 0.08);
+  --shadow-xl: 0 20px 25px rgba(0, 0, 0, 0.12);
 
   --color-border: hsl(var(--border));
   --color-input: hsl(var(--input));
@@ -23,14 +24,18 @@
   --color-accent-foreground: hsl(var(--accent-foreground));
   --color-destructive: hsl(var(--destructive));
   --color-destructive-foreground: hsl(var(--destructive-foreground));
+
+  --animate-marquee: marquee 30s linear infinite;
+  --animate-shimmer: shimmer 3.5s ease-in-out infinite;
+  --animate-aurora: aurora 16s ease-in-out infinite alternate;
 }
 
 @layer base {
   :root {
     --background: 0 0% 100%;
-    --foreground: 266 84% 16%;
+    --foreground: 266 84% 12%;
 
-    --primary: 266 100% 65%; /* #994BFF */
+    --primary: 266 100% 65%;
     --primary-foreground: 0 0% 100%;
     --secondary: 266 80% 55%;
     --secondary-foreground: 0 0% 100%;
@@ -50,22 +55,66 @@
   * {
     @apply border-border;
   }
+  html {
+    scroll-behavior: smooth;
+  }
   body {
     @apply bg-[--color-background] text-[--color-text];
-    font-family: 'Plus Jakarta Sans', sans-serif;
+    font-family: var(--font-sans), 'Plus Jakarta Sans', system-ui, sans-serif;
     -webkit-font-smoothing: antialiased;
     -moz-osx-font-smoothing: grayscale;
+    overflow-x: clip;
+  }
+  button,
+  a {
+    cursor: pointer;
   }
 }
 
 ::selection {
-  background-color: rgba(153, 75, 255, 0.2); /* Using primary color for selection */
-  color: #1F0B3F;
+  background-color: rgba(153, 75, 255, 0.22);
+  color: #120624;
 }
 
-/* Fix for lucide icons inheriting incorrect default color if any */
-svg {
-  stroke-width: 1.5;
+@keyframes marquee {
+  from {
+    transform: translate3d(0, 0, 0);
+  }
+  to {
+    transform: translate3d(-50%, 0, 0);
+  }
+}
+
+@keyframes shimmer {
+  0% {
+    transform: translateX(-120%);
+  }
+  100% {
+    transform: translateX(120%);
+  }
+}
+
+@keyframes aurora {
+  0% {
+    transform: translate3d(-4%, -2%, 0) scale(1);
+  }
+  100% {
+    transform: translate3d(4%, 3%, 0) scale(1.08);
+  }
+}
+
+.marquee-mask {
+  mask-image: linear-gradient(to right, transparent, black 8%, black 92%, transparent);
+  -webkit-mask-image: linear-gradient(to right, transparent, black 8%, black 92%, transparent);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
 }
 
 @utility no-scrollbar {
@@ -75,5 +124,3 @@ svg {
     display: none;
   }
 }
-
-

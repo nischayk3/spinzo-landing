@@ -8,6 +8,7 @@ import { FAQ } from "@/components/FAQ";
 import { FinalCTA } from "@/components/FinalCTA";
 import { Footer } from "@/components/Footer";
 import { LocationHeroCTA } from "@/components/LocationHeroCTA";
+import { LaundryCalculator } from "@/components/LaundryCalculator";
 import {
   SERVICE_LOCATIONS,
   hasIntersectionPage,
@@ -207,7 +208,7 @@ function getUniqueFAQs(name) {
     },
     {
       question: `What laundry services are available in ${name}?`,
-      answer: `Residents of ${name} can access our full range of services: Wash & Fold at ₹85/kg, Wash & Iron at ₹140/kg, Steam Ironing at ₹18/piece, and Blanket Wash starting at ₹299. All services include free pickup and delivery.`
+      answer: `Residents of ${name} can access our full range of services: Wash & Fold at ₹85/kg, Wash & Iron at ₹140/kg, Steam Ironing at ₹10/piece, and Blanket Wash starting at ₹299. All services include free pickup and delivery.`
     },
     {
       question: `How fast is the laundry delivery in ${name}?`,
@@ -274,26 +275,11 @@ export async function generateMetadata({ params }) {
   // distinguishes one area page from another.
   // Koramangala's GSC data shows queries with "laundry service in koramangala"
   // not matching the "Koramangala Laundry" title — use "Service" pattern there.
-  const useServicePattern = ['koramangala', 'jayanagar', 'bellandur'].includes(loc.slug);
-  const baseLabel = useServicePattern ? 'Laundry Service' : 'Laundry';
-  const base = `${locationName} ${baseLabel}: ${pickup} Pickup`;
-  const priceVariant = `${base}, ₹85/kg`;
-  const segments = abbr.split(',').map((s) => s.trim()).filter(Boolean);
-  const fits = (s) => s.length <= 57;
+  const base = `Laundry Service in ${locationName}: ${pickup} Pickup, ₹85/kg`;
+  const compact = `${locationName} Laundry Service: ${pickup}, ₹85/kg | Spinzo`;
+  const title = base.length <= 60 ? base : compact.slice(0, 60).replace(/\s+\S*$/, '');
 
-  let title = fits(priceVariant) ? priceVariant : base;
-  for (const segment of segments) {
-    if (!fits(`${title}, ${segment}`)) break;
-    title = `${title}, ${segment}`;
-  }
-  if (title === priceVariant && segments.length) {
-    const landmarkOnly = `${base}, ${segments[0]}`;
-    if (fits(landmarkOnly)) title = landmarkOnly;
-  }
-
-  const rawDesc = useServicePattern
-    ? `${baseLabel} in ${locationName}: ${pickup} doorstep pickup from ${abbr}. Wash & Fold ₹85/kg, Steam Ironing ₹18/pc. Free delivery.`
-    : `Laundry in ${locationName}: ${pickup} doorstep pickup from ${abbr}. Wash & Fold ₹85/kg, Steam Ironing ₹18/pc. Free delivery.`;
+  const rawDesc = `Laundry Service in ${locationName}: ${pickup} doorstep pickup from ${abbr}. Wash & Fold ₹85/kg, Steam Ironing ₹10/pc, Express 6–8 hrs. Free pickup.`;
   const description = rawDesc.length <= 155 ? rawDesc : rawDesc.slice(0, 155).replace(/\s+\S*$/, '');
 
   return {
@@ -341,13 +327,30 @@ export default async function LocationPage({ params }) {
   const jsonLd = {
     '@context': 'https://schema.org',
     '@type': ['DryCleaningOrLaundry', 'LocalBusiness'],
+    '@id': `https://spinzonow.com/locations/${loc.slug}#localbusiness`,
+    parentOrganization: { '@id': 'https://spinzonow.com/#org' },
     name: `Spinzo Laundry ${name}`,
     image: 'https://spinzonow.com/SpinZo.png',
     url: `https://spinzonow.com/locations/${loc.slug}`,
     telephone: '+917676878832',
     priceRange: '₹₹',
+    address: {
+      '@type': 'PostalAddress',
+      postalCode: pincode || '560068',
+      addressLocality: 'Bangalore',
+      addressRegion: 'Karnataka',
+      addressCountry: 'IN',
+    },
+    openingHoursSpecification: [
+      {
+        '@type': 'OpeningHoursSpecification',
+        dayOfWeek: ['Monday', 'Tuesday', 'Wednesday', 'Thursday', 'Friday', 'Saturday', 'Sunday'],
+        opens: '09:00',
+        closes: '22:00',
+      },
+    ],
     areaServed: {
-      '@type': 'City',
+      '@type': 'Place',
       name: name,
       containedInPlace: {
         '@type': 'City',
@@ -518,6 +521,9 @@ export default async function LocationPage({ params }) {
             )}
           </div>
         </section>
+
+        {/* Interactive Local Cost & ETA Estimator */}
+        <LaundryCalculator defaultArea={loc.slug} />
 
         {/* Services Section */}
         <Services />
