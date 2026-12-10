@@ -3,18 +3,18 @@ import { Navbar } from "@/components/Navbar";
 import { Footer } from "@/components/Footer";
 import { PricingSection } from "@/components/PricingSection";
 import { ServiceAreasCTA } from "@/components/ServiceAreasCTA";
-import { SERVICE_LOCATIONS, CORE_SERVICE_AREAS } from "@/lib/locations";
+import { SERVICE_LOCATIONS, CORE_SERVICE_AREAS, INTERSECTION_SERVICES } from "@/lib/locations";
 import { SERVICES } from "@/lib/services";
 
 export const metadata = {
   title: 'Laundry Service Areas in South Bangalore | Spinzo',
-  description: 'Spinzo laundry pickup and delivery across 20 South Bangalore areas: Koramangala, HSR, BTM, Jayanagar, JP Nagar. 30-min pickup, 6-hr delivery.',
+  description: 'Spinzo laundry pickup and delivery across 20 South Bangalore areas: Koramangala, HSR, BTM, Jayanagar, JP Nagar, Bellandur. 30-min pickup, 6–8 hr Express & 12–24 working hr Standard.',
   alternates: {
     canonical: 'https://spinzonow.com/service-areas',
   },
   openGraph: {
     title: 'Laundry Service Areas in South Bangalore | Spinzo',
-    description: 'Spinzo serves 20 neighborhoods across South Bangalore with 30-minute pickup and 6-hour delivery. Check if your area is covered.',
+    description: 'Spinzo serves 20 neighborhoods across South Bangalore with 30-minute pickup, 6–8 hr Express, and 12–24 working hr Standard delivery.',
     url: 'https://spinzonow.com/service-areas',
     siteName: 'Spinzo',
     locale: 'en_IN',
@@ -98,7 +98,7 @@ export default function ServiceAreasPage() {
                     </span>
                   </h3>
                   <div className="space-y-1.5 text-xs">
-                    {SERVICES.filter(s => CORE_SERVICE_AREAS.includes(loc.slug) && ['wash-and-fold', 'wash-and-iron', 'steam-ironing'].includes(s.slug)).map((s) => (
+                    {SERVICES.filter(s => CORE_SERVICE_AREAS.includes(loc.slug) && INTERSECTION_SERVICES.includes(s.slug)).map((s) => (
                       <Link
                         key={s.slug}
                         href={`/locations/${loc.slug}/${s.slug}`}

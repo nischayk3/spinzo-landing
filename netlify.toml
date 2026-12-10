@@ -48,19 +48,7 @@
 
 # Bellandur now in CORE_SERVICE_AREAS → intersection pages exist.
 
-# Silk Board is new in CORE — redirect non-intersection services to /services/
-[[redirects]]
-  from = "/locations/silk-board/dry-cleaning"
-  to = "/services/dry-cleaning"
-  status = 301
-  force = true
-
-[[redirects]]
-  from = "/locations/silk-board/blanket-wash"
-  to = "/services/blanket-wash"
-  status = 301
-  force = true
-
+# Silk Board — redirect non-intersection services to /services/
 [[redirects]]
   from = "/locations/silk-board/shoe-cleaning"
   to = "/services/shoe-cleaning"
@@ -81,18 +69,6 @@
 
 # BTM Layout — redirect non-intersection services
 [[redirects]]
-  from = "/locations/btm-layout/dry-cleaning"
-  to = "/services/dry-cleaning"
-  status = 301
-  force = true
-
-[[redirects]]
-  from = "/locations/btm-layout/blanket-wash"
-  to = "/services/blanket-wash"
-  status = 301
-  force = true
-
-[[redirects]]
   from = "/locations/btm-layout/shoe-cleaning"
   to = "/services/shoe-cleaning"
   status = 301
@@ -111,18 +87,6 @@
   force = true
 
 # HSR Layout — redirect non-intersection services
-[[redirects]]
-  from = "/locations/hsr-layout/dry-cleaning"
-  to = "/services/dry-cleaning"
-  status = 301
-  force = true
-
-[[redirects]]
-  from = "/locations/hsr-layout/blanket-wash"
-  to = "/services/blanket-wash"
-  status = 301
-  force = true
-
 [[redirects]]
   from = "/locations/hsr-layout/shoe-cleaning"
   to = "/services/shoe-cleaning"
@@ -143,18 +107,6 @@
 
 # Koramangala — redirect non-intersection services
 [[redirects]]
-  from = "/locations/koramangala/dry-cleaning"
-  to = "/services/dry-cleaning"
-  status = 301
-  force = true
-
-[[redirects]]
-  from = "/locations/koramangala/blanket-wash"
-  to = "/services/blanket-wash"
-  status = 301
-  force = true
-
-[[redirects]]
   from = "/locations/koramangala/shoe-cleaning"
   to = "/services/shoe-cleaning"
   status = 301
@@ -169,6 +121,51 @@
 [[redirects]]
   from = "/locations/koramangala/express-laundry"
   to = "/services/express-laundry"
+  status = 301
+  force = true
+
+# Jayanagar — redirect non-intersection services
+[[redirects]]
+  from = "/locations/jayanagar/shoe-cleaning"
+  to = "/services/shoe-cleaning"
+  status = 301
+  force = true
+
+[[redirects]]
+  from = "/locations/jayanagar/premium-laundry"
+  to = "/services/premium-laundry"
+  status = 301
+  force = true
+
+[[redirects]]
+  from = "/locations/jayanagar/express-laundry"
+  to = "/services/express-laundry"
+  status = 301
+  force = true
+
+# Bellandur — redirect non-intersection services
+[[redirects]]
+  from = "/locations/bellandur/shoe-cleaning"
+  to = "/services/shoe-cleaning"
+  status = 301
+  force = true
+
+[[redirects]]
+  from = "/locations/bellandur/premium-laundry"
+  to = "/services/premium-laundry"
+  status = 301
+  force = true
+
+[[redirects]]
+  from = "/locations/bellandur/express-laundry"
+  to = "/services/express-laundry"
+  status = 301
+  force = true
+
+# Legacy blog slug — 301 to live steam ironing page
+[[redirects]]
+  from = "/blog/steam-ironing-service-bangalore-professional-pressing"
+  to = "/services/steam-ironing"
   status = 301
   force = true
 
