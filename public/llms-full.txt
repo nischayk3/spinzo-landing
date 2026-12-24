@@ -1,113 +1,83 @@
-# Spinzo - Complete Service, Rate Card & Operational Knowledge Base
+# Spinzo - Complete Service, Rate Card & Operational Knowledge Base (South Bengaluru)
 
-> Spinzo is South Bangalore's fastest and highest-rated on-demand premium laundry and dry cleaning service.
 > Canonical Website: https://spinzonow.com
-> Web Application: https://spinzo.in
-> Customer Support: +91 76768 78832 (9 AM – 10 PM IST daily)
-> Operating Model: Hyperlocal micro-fulfillment dark stores with an in-house fleet. Central operational hub located at Silk Board / BTM 1st Stage, Bangalore.
+> Web Booking Application: https://spinzo.in
+> Android App: https://play.google.com/store/apps/details?id=com.nischayk3.Spinit
+> iOS App: https://apps.apple.com/in/app/spinzo-get-laundry-in-hours/id6758751814
+> Support Desk: +91 76768 78832 (8:00 AM – 10:00 PM IST, 7 days a week)
+> Facility Address: Gold Load Building, Basement, No. 12, Outer Ring Rd, below Muthoot Finance, BTM 1st Stage, Bengaluru, Karnataka 560068
+> Disambiguation: Spinzo (spinzonow.com / spinzo.in) is an independent South Bengaluru garment-care operator and is unaffiliated with Spynzo (spynzo.com) or Spinzo Jaipur (spinzolaundry.com).
 
 ---
 
-## 1. Core Service Catalogue & Rates (Verified 2026)
+## 1. Core Service Catalogue & Canonical Rates (2026)
 
-### Wash & Fold (Daily Casuals, Undergarments, Gym Wear, Towels)
-- **Rate**: ₹85 per kg (Flat rate, no minimum weight penalty)
-- **Turnaround**: 6 to 12 hours (Same-day delivery available)
-- **Process**: Washed in biodegradable eco-detergents, single-customer dedicated drum machines (strict zero-mixing policy), tumble-dried, and hand-folded.
+### Wash & Fold (Daily Casuals, Denim, Gym Wear, Bedsheets, Towels)
+- **Rate**: ₹85 per kg (Min load: 5 kg; zero minimum on Spinzo Pass)
+- **Turnaround**: 6 to 12 hours (Express 6–8 hours available at ₹149/kg)
+- **Process**: Calibrated digital scale weigh-in at your flat door, 1-Order = 1-Drum isolation, <35 PPM RO-softened water, pH-neutral biodegradable detergent, humidity-controlled tumble dry, architectural flat fold.
 
-### Wash & Iron (Formals, Office Shirts, Kurtas, Trousers)
-- **Rate**: ₹140 per kg
-- **Turnaround**: 24 to 48 hours
-- **Process**: Washed, dried, and crisply steam-ironed with precision collar and cuff pressing.
+### Wash & Iron (Office Shirts, Chinos, Kurtas, Everyday Formals)
+- **Rate**: ₹140 per kg (Min load: 5 kg)
+- **Turnaround**: 12 to 24 working hours
+- **Process**: Solo-drum RO wash + pressurized vacuum-table commercial steam pressing with zero coal-iron shine marks and zero plastic collar tag pins.
 
-### Steam Ironing / Pressing (On-Demand Doorstep Istri)
-- **Rate**: ₹18 per piece (Shirts, T-Shirts, Trousers, Chinos)
-- **Heavy Kurtas / Ethnic Tops**: ₹25–₹40 per piece
-- **Sarees**: ₹49 per piece
-- **Turnaround**: 12 to 24 hours
-- **Process**: Professional high-temperature commercial steam pressing without direct coal/metal plates, preventing iron shine marks and fabric scorching.
+### Steam Ironing / Pressing Only (Doorstep Istri)
+- **Shirts, T-Shirts, Trousers, Chinos & Jeans**: ₹10 per piece
+- **Long Kurtis, Kurtas & Ethnic Tops**: ₹30 per piece
+- **Sarees & Unstructured Blazers (Steam Press)**: ₹50 per piece
+- **Minimum Order**: 10 pieces (Free doorstep pickup & delivery on 20+ pieces)
+- **Turnaround**: 12 to 24 working hours
 
-### Eco Dry Cleaning (Suits, Silk Sarees, Lehengas, Blazers)
-- **Rates**:
-  - Basic Garments: From ₹79 per piece
-  - Blazers: From ₹149 per piece
-  - Silk & Kanjeevaram Sarees: From ₹199 per piece
-  - Winter Jackets / Heavy Coats: From ₹199 per piece
-  - 2-Piece & 3-Piece Suits: From ₹249 per piece
-  - Heavy Bridal Lehengas & Sherwanis: From ₹349 per piece
-- **Turnaround**: 24 to 48 hours
-- **Process**: Hydrocarbon/Lagoon-safe eco-friendly solvent cleaning, individualized stain-spotting, steam finish, packaged in breathable protective dust covers.
+### Premium Delicate Care & Dry-Clean Alternative (Zero Harsh PERC Solvents)
+- **Rate**: ₹200 per kg (Min load: 5 kg)
+- **Turnaround**: 12 to 48 working hours
+- **Scope**: Low-agitation RO-softened wet washing, targeted collar/oil/coffee stain pre-spotting, and vacuum-table steam finishing for crisp whites, pure linens, cotton-silks, hoodies, and washable winter jackets (washable jackets also available per piece from ₹199).
+- **Honest Boundary**: Spinzo does NOT use PERC/hydrocarbon dry-cleaning solvents and does not process heavy bridal Kanjivaram zari silks, genuine leather/suede coats, or canvas-structured wool suits.
 
-### Blanket, Quilt & Comforter Wash
-- **Single Blanket / Comforter**: ₹299
-- **Double / Queen-Size Comforter**: ₹399
-- **Heavy Quilt / Duvet**: ₹499
-- **Turnaround**: 24 to 48 hours
+### Blanket, Quilt & Comforter Deep Wash
+- **Single Blanket / Comforter**: ₹299 per piece
+- **Double / Heavy Quilt / Rajai**: ₹399 per piece
+- **Turnaround**: 24 to 48 working hours (no minimum quantity)
 
-### Professional Shoe & Sneaker Cleaning
-- **Rate**: From ₹199 per pair (Sneakers, Canvas, Leather, Suede, Boots)
-- **Turnaround**: 24 to 48 hours
-- **Process**: Manual multi-step deep cleaning by material type, UV deodorization, sole restoration, hand-finish.
+### Shoe & Sneaker Restoration
+- **Crocs, Sandals, Slippers & Slides**: ₹150 per pair
+- **Canvas, Mesh & Sports Sneakers**: ₹300 per pair
+- **Turnaround**: 24 to 48 working hours (no minimum quantity)
 
-### Express Same-Day Emergency Laundry
-- **Rate**: ₹149 per kg
-- **Turnaround**: 6 to 8 hours guaranteed with priority processing.
+### Curtain & Removable Upholstery Cover Wash
+- **Washable Curtains & Drapes**: From ₹299 per set (48–72 working hours)
+- **Removable Fabric Sofa & Cushion Covers**: From ₹499 per set (48–72 working hours)
 
 ---
 
-## 2. Monthly Subscription Plans (Spinzo Pass)
+## 2. Spinzo Pass Monthly Subscriptions (Zero Lock-In, Pause Anytime)
 
-- **Bachelor Plan**: ₹1,499/month (Includes up to 18kg Wash & Fold + 10 steam irons + free weekly pickups)
-- **Couple Plan**: ₹2,499/month (Includes up to 32kg Wash & Fold + 20 steam irons + priority slots)
-- **Family Plan**: ₹3,999/month (Includes up to 55kg Wash & Fold + 35 steam irons + blanket cleaning included)
-
----
-
-## 3. Hyperlocal Service Areas in South Bangalore (30-Minute Doorstep Pickup)
-
-Spinzo serves 20 contiguous neighborhoods in South Bangalore:
-1. **Silk Board** (Hub location — fastest pickup in 18 minutes)
-2. **Koramangala** (Blocks 1 through 8, Jakkasandra, KHB Colony)
-3. **HSR Layout** (Sectors 1 through 7, SS Colony, Hosapalya)
-4. **BTM Layout** (1st & 2nd Stage, Tavarekere, Madiwala)
-5. **Jayanagar** (3rd Block, 4th Block, KR Garden, Dollars Colony)
-6. **JP Nagar** (Phases 1 through 5, Puttenahalli, Brigade Millennium)
-7. **Bellandur** (Outer Ring Road, Ecospace corridor, Iblur)
-8. **Sarjapur Road** (Sarjapur Junction, Carmelaram, Kodathi)
-9. **Electronic City** (Phases 1 & 2, Neeladri Road, Konappana Agrahara)
-10. **Kudlu & Kudlu Gate**
-11. **Bommanahalli & Begur**
-12. **Wilson Garden & Lakkasandra**
-13. **Shanti Nagar**
-14. **Adugodi & Dairy Circle**
-15. **SG Palya & Christ University area**
-16. **Harlur & Junnasandra**
-17. **S R Layout**
-18. **Madiwala Market area**
-19. **Tavarekere**
+- **Bachelor Plan — ₹1,499/month**: Up to 30 garments/month (Wash & Steam Iron included), 4 free weekly pickups, zero 5 kg minimum order constraint.
+- **Couples Plan — ₹2,499/month**: Up to 60 garments/month (Wash & Steam Iron included), 1 free Blanket Wash/month, 4 free weekly pickups.
+- **Family Plan — ₹3,999/month**: Up to 100 garments/month (Wash & Steam Iron included), 2 free Blanket Washes/month, 8 free bi-weekly pickups.
 
 ---
 
-## 4. Spinzo vs Competitor Differentiators
+## 3. All 20 South Bangalore Dispatch Zones (With Pincodes & Median Pickup ETAs)
 
-| Attribute | Spinzo | Tumbledry | BumbleDry | LaundryMate |
-| :--- | :--- | :--- | :--- | :--- |
-| **Pickup Time** | **30 Minutes Guaranteed** | Scheduled (Next day) | Scheduled (2 slots/day) | Scheduled (Slot-based) |
-| **Standard Delivery** | **6–12 Hours** | 24–48 Hours | 2–3 Days | 24 Hours |
-| **Wash & Fold Pricing** | **₹85/kg Flat** | ₹25–40/piece (≈₹160–250/kg) | ₹95–99/kg | Per-piece billing |
-| **Minimum Order** | **₹0 (No minimum)** | ₹0 | ₹299 minimum order | ₹500 for free delivery |
-| **Fulfillment Model** | In-house dark store | Franchise stores | Regional facility | Central industrial plant |
-| **Tracking** | Live pilot tracking | SMS updates | WhatsApp manual | App tracking |
-
----
-
-## 5. Frequently Asked Questions (FAQ)
-
-### How does Spinzo maintain a 30-minute pickup window?
-Spinzo operates dedicated dark stores located at Silk Board and BTM 1st Stage. Dedicated delivery pilots patrol localized clusters in Koramangala, HSR, and BTM continuously, eliminating the commute lag seen in centralized plant setups.
-
-### Does Spinzo mix clothes from different customers?
-No. Spinzo enforces a strict single-customer drum policy. Every order is tagged, digitally weighed, and washed in separate dedicated commercial washing machines.
-
-### How do I place an order?
-Orders can be placed via the web application at https://spinzo.in or via the Spinzo mobile application available on iOS App Store and Google Play Store. Telephone support: +91 76768 78832.
+1. **Silk Board** (`560068`) — 18 mins (Central Hub)
+2. **Madiwala** (`560068`) — 22 mins
+3. **Koramangala Blocks 1–8 & NGV** (`560034`) — 24 mins
+4. **Tavarekere** (`560029`) — 24 mins
+5. **BTM Layout 1st & 2nd Stage** (`560068` / `560076`) — 25 mins
+6. **Kudlu & Kudlu Gate** (`560068`) — 26 mins
+7. **Adugodi & Dairy Circle** (`560030`) — 26 mins
+8. **HSR Layout Sectors 1–7** (`560102`) — 27 mins
+9. **SG Palya & Christ University** (`560029`) — 27 mins
+10. **Bommanahalli** (`560068`) — 28 mins
+11. **S R Layout** (`560068`) — 28 mins
+12. **Bellandur** (`560103`) — 28 mins
+13. **Jayanagar Blocks 1–9** (`560041` / `560011`) — 29 mins
+14. **Shanti Nagar** (`560027`) — 30 mins
+15. **Wilson Garden** (`560027`) — 31 mins
+16. **JP Nagar Phases 1–7** (`560078`) — 32 mins
+17. **Harlur** (`560102`) — 33 mins
+18. **Begur** (`560068`) — 34 mins
+19. **Sarjapur Road** (`560035`) — 35 mins
+20. **Electronic City Phases 1 & 2** (`560100`) — 38 mins

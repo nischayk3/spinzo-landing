@@ -1,53 +1,97 @@
-import { Plus_Jakarta_Sans, Outfit } from "next/font/google";
+import {
+  Plus_Jakarta_Sans,
+  Bricolage_Grotesque,
+  Instrument_Serif,
+  JetBrains_Mono,
+} from "next/font/google";
+import { Toaster } from "sonner";
 import LenisProvider from "@/components/LenisProvider";
 import { TrackingScripts } from "@/components/TrackingScripts";
 import { MobileAppBanner } from "@/components/MobileAppBanner";
 import "./globals.css";
 
 const jakartaSans = Plus_Jakarta_Sans({
-  variable: "--font-sans",
+  variable: "--font-jakarta",
   subsets: ["latin"],
   display: "swap",
 });
 
-const outfit = Outfit({
-  variable: "--font-display",
+const bricolage = Bricolage_Grotesque({
+  variable: "--font-bricolage",
+  subsets: ["latin"],
+  display: "swap",
+});
+
+const instrumentSerif = Instrument_Serif({
+  variable: "--font-instrument",
+  subsets: ["latin"],
+  weight: "400",
+  style: ["normal", "italic"],
+  display: "swap",
+});
+
+const jetbrainsMono = JetBrains_Mono({
+  variable: "--font-jb-mono",
   subsets: ["latin"],
   display: "swap",
 });
 
 export const metadata = {
-  metadataBase: new URL('https://spinzonow.com'),
+  metadataBase: new URL("https://spinzonow.com"),
   title: {
-    template: '%s',
-    default: "Spinzo - Laundry Pickup in 30 Mins & Dry Cleaning in Bangalore",
+    template: "%s",
+    default: "Spinzo | 30-Min Doorstep Laundry & Steam Ironing in South Bangalore",
   },
-  description: "Bangalore's fastest premium laundry: 30-min doorstep pickup, 6-hr delivery. Wash & Fold ₹85/kg, Wash & Iron ₹140/kg, Steam Iron ₹18/pc & Dry Cleaning in South Bangalore.",
-  keywords: ['laundry service Bangalore', 'laundry near me', 'cleaners for clothes near me', 'laundry shops near me', 'find laundry service near me', 'wash and fold Bangalore', 'dry cleaning Bangalore', 'laundry pickup', 'premium laundry Bangalore', '30 minute laundry pickup', 'laundry service BTM Layout', 'laundry service HSR Layout', 'laundry service Koramangala', 'laundry service Sarjapur Road', 'shoe cleaning Bangalore', 'steam ironing Bangalore', 'blanket wash Bangalore', 'ironing service near me'],
+  description:
+    "Solo-drum RO-water laundry, vacuum-table steam ironing (istri), and gentle stain care across South Bangalore. 30-minute doorstep pickup, live digital weighing, and 6-hour express delivery.",
+  keywords: [
+    "laundry service Bangalore",
+    "laundry near me",
+    "laundry near me pick up and delivery",
+    "online laundry service near me",
+    "quick laundry near me",
+    "wash and fold Bangalore",
+    "dry clean alternative Bangalore",
+    "laundry pickup",
+    "30 minute laundry pickup",
+    "laundry service BTM Layout",
+    "laundry service BTM 2nd Stage",
+    "laundry service HSR Layout",
+    "laundry service Koramangala",
+    "laundry service Kudlu",
+    "laundry service JP Nagar",
+    "laundry service Jayanagar",
+    "shoe cleaning Bangalore",
+    "steam ironing Bangalore",
+    "blanket wash Bangalore",
+    "ironing service near me",
+  ],
   alternates: {
-    canonical: '/',
+    canonical: "/",
   },
   openGraph: {
-    title: 'Spinzo - Laundry Pickup in 30 Mins & Dry Cleaning in Bangalore',
-    description: "Bangalore's fastest premium laundry: 30-min doorstep pickup, 6-hr delivery. Wash & Fold ₹85/kg, Steam Ironing ₹18/pc & Dry Cleaning across South Bangalore.",
-    url: 'https://spinzonow.com',
-    siteName: 'Spinzo',
-    locale: 'en_IN',
-    type: 'website',
+    title: "Spinzo | 30-Min Doorstep Laundry & Steam Ironing in South Bangalore",
+    description:
+      "Washed alone in RO-softened water, weighed on a calibrated scale at your door, and delivered in 6 hours across BTM, HSR, Koramangala, Kudlu, Jayanagar & JP Nagar.",
+    url: "https://spinzonow.com",
+    siteName: "Spinzo",
+    locale: "en_IN",
+    type: "website",
     images: [
       {
-        url: 'https://spinzonow.com/SpinZo.png',
+        url: "https://spinzonow.com/SpinZo.png",
         width: 512,
         height: 512,
-        alt: 'Spinzo - Premium Laundry & Dry Cleaning Bangalore',
+        alt: "Spinzo Doorstep Laundry & Steam Ironing South Bangalore",
       },
     ],
   },
   twitter: {
-    card: 'summary_large_image',
-    title: 'Spinzo - Laundry Pickup in 30 Mins & Dry Cleaning in Bangalore',
-    description: "Bangalore's fastest premium laundry. 30-min pickup, 6-hour delivery. Wash & Fold ₹85/kg.",
-    images: ['/SpinZo.png'],
+    card: "summary_large_image",
+    title: "Spinzo | 30-Min Doorstep Laundry & Steam Ironing in South Bangalore",
+    description:
+      "Solo-drum RO-water wash, commercial steam press, live doorstep weighing, and 6-hour express turnaround across South Bangalore.",
+    images: ["/SpinZo.png"],
   },
   robots: {
     index: true,
@@ -55,17 +99,17 @@ export const metadata = {
     googleBot: {
       index: true,
       follow: true,
-      'max-video-preview': -1,
-      'max-image-preview': 'large',
-      'max-snippet': -1,
+      "max-video-preview": -1,
+      "max-image-preview": "large",
+      "max-snippet": -1,
     },
   },
   itunes: {
-    appId: '6758751814',
+    appId: "6758751814",
   },
   other: {
-    'google-site-verification': 'google1d9afabe7853ce9f',
-    'facebook-domain-verification': 'e4jol4zdwbrpnjlq7i0xzw7ump6oao',
+    "google-site-verification": "google1d9afabe7853ce9f",
+    "facebook-domain-verification": "e4jol4zdwbrpnjlq7i0xzw7ump6oao",
   },
 };
 
@@ -75,26 +119,27 @@ const siteGraphLd = {
     {
       "@type": "Organization",
       "@id": "https://spinzonow.com/#org",
-      "name": "Spinzo",
-      "alternateName": ["Spinzo Laundry", "SpinZo", "Spinzone Laundry", "Spinzo Laundry Bangalore"],
-      "url": "https://spinzonow.com",
-      "logo": {
+      name: "Spinzo",
+      alternateName: ["Spinzo Laundry", "SpinZo", "Spinzone Laundry", "Spinzo Laundry Bangalore"],
+      url: "https://spinzonow.com",
+      logo: {
         "@type": "ImageObject",
-        "url": "https://spinzonow.com/SpinZo.png",
-        "width": 512,
-        "height": 512,
+        url: "https://spinzonow.com/SpinZo.png",
+        width: 512,
+        height: 512,
       },
-      "image": "https://spinzonow.com/SpinZo.png",
-      "description": "Independent Bangalore-based on-demand laundry, steam ironing (istri), and eco dry cleaning service offering 30-minute doorstep pickup and 6-hour delivery across South Bangalore.",
-      "telephone": "+917676878832",
-      "contactPoint": {
+      image: "https://spinzonow.com/SpinZo.png",
+      description:
+        "Independent Bangalore-based on-demand laundry, wash and fold, commercial steam ironing (istri), and gentle stain-care house offering 30-minute doorstep pickup and 6-hour delivery across South Bangalore.",
+      telephone: "+917676878832",
+      contactPoint: {
         "@type": "ContactPoint",
-        "telephone": "+917676878832",
-        "contactType": "customer service",
-        "areaServed": "IN",
-        "availableLanguage": ["English", "Hindi", "Kannada"],
+        telephone: "+917676878832",
+        contactType: "customer service",
+        areaServed: "IN",
+        availableLanguage: ["English", "Hindi", "Kannada"],
       },
-      "sameAs": [
+      sameAs: [
         "https://www.wikidata.org/wiki/Q141685782",
         "https://spinzo.in",
         "https://play.google.com/store/apps/details?id=com.nischayk3.Spinit",
@@ -107,10 +152,10 @@ const siteGraphLd = {
     {
       "@type": "WebSite",
       "@id": "https://spinzonow.com/#website",
-      "url": "https://spinzonow.com",
-      "name": "Spinzo Laundry Bangalore",
-      "publisher": { "@id": "https://spinzonow.com/#org" },
-      "inLanguage": "en-IN",
+      url: "https://spinzonow.com",
+      name: "Spinzo Laundry Bangalore",
+      publisher: { "@id": "https://spinzonow.com/#org" },
+      inLanguage: "en-IN",
     },
   ],
 };
@@ -119,12 +164,9 @@ export default function RootLayout({ children }) {
   return (
     <html
       lang="en"
-      className={`${jakartaSans.variable} ${outfit.variable} h-full antialiased`}
+      className={`${jakartaSans.variable} ${bricolage.variable} ${instrumentSerif.variable} ${jetbrainsMono.variable} h-full antialiased`}
     >
       <head>
-        {/* iOS Smart App Banner — prompts app install/open from organic search */}
-        <meta name="apple-itunes-app" content="app-id=6758751814, app-argument=https://spinzonow.com" />
-        {/* WeBotApp Signal Privacy-First Analytics Tag */}
         <script
           defer
           src="https://signal.webotapp.com/tracker.js"
@@ -133,7 +175,7 @@ export default function RootLayout({ children }) {
         <script
           type="application/ld+json"
           dangerouslySetInnerHTML={{
-            __html: JSON.stringify(siteGraphLd),
+            __html: JSON.stringify(siteGraphLd).replace(/</g, "\\u003c"),
           }}
         />
       </head>
@@ -141,6 +183,21 @@ export default function RootLayout({ children }) {
         <TrackingScripts />
         <LenisProvider>{children}</LenisProvider>
         <MobileAppBanner />
+        <Toaster
+          position="bottom-center"
+          offset={76}
+          toastOptions={{
+            style: {
+              background: "#07142E",
+              color: "#FFFFFF",
+              border: "1px solid rgba(16, 229, 178, 0.25)",
+              borderRadius: "9999px",
+              padding: "12px 18px",
+              fontSize: "13px",
+              fontWeight: 600,
+            },
+          }}
+        />
       </body>
     </html>
   );

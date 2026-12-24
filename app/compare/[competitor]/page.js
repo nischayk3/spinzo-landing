@@ -3,12 +3,13 @@ import { Navbar } from "@/components/Navbar";
 import { Services } from "@/components/Services";
 import { FinalCTA } from "@/components/FinalCTA";
 import { Footer } from "@/components/Footer";
+import { BookingCTA } from "@/components/BookingCTA";
 import { getCompetitor, COMPETITOR_SLUGS } from "@/lib/competitors";
 
 function TLDR({ comp }) {
   return (
-    <div className="max-w-3xl mx-auto mt-12 p-6 bg-[#994BFF]/5 rounded-2xl border border-[#994BFF]/15">
-      <h2 className="text-lg font-bold text-[#1F0B3F] mb-3 font-display">TL;DR — What You Need to Know</h2>
+    <div className="max-w-3xl mx-auto mt-12 p-6 bg-[#0F52FF]/5 rounded-2xl border border-[#994BFF]/15">
+      <h2 className="text-lg font-bold text-[#08142C] mb-3 font-display">TL;DR — What You Need to Know</h2>
       <ul className="space-y-2 text-sm text-zinc-700">
         <li className="flex gap-2">
           <span className="text-green-600 font-bold shrink-0">✓</span>
@@ -35,10 +36,10 @@ function ComparisonTable({ comp }) {
   const rows = comp.spinzoAdvantage || [];
   if (rows.length === 0) return null;
   return (
-    <div className="bg-white rounded-2xl shadow-lg border border-purple-100 overflow-hidden max-w-3xl mx-auto">
+    <div className="bg-white rounded-2xl shadow-lg border border-[#E4E8F0] overflow-hidden max-w-3xl mx-auto">
       <div className="grid grid-cols-3 bg-gray-50 border-b border-gray-100 p-4">
         <div className="font-bold text-zinc-500 text-xs uppercase tracking-wider text-left">Feature</div>
-        <div className="font-bold text-[#994BFF] text-xs uppercase tracking-wider">Spinzo</div>
+        <div className="font-bold text-[#0F52FF] text-xs uppercase tracking-wider">Spinzo</div>
         <div className="font-bold text-zinc-500 text-xs uppercase tracking-wider">{comp.name}</div>
       </div>
       {rows.map((row, idx) => (
@@ -57,8 +58,8 @@ function WhySpinzoWins({ comp }) {
   return (
     <div className="grid gap-4 mt-8">
       {items.map((item, idx) => (
-        <div key={idx} className="flex gap-4 p-5 bg-purple-50/30 rounded-xl border border-purple-100/50">
-          <div className="text-[#994BFF] font-bold text-xl shrink-0">✓</div>
+        <div key={idx} className="flex gap-4 p-5 bg-[#EDF5FF]/60 rounded-xl border border-[#E4E8F0]">
+          <div className="text-[#0F52FF] font-bold text-xl shrink-0">✓</div>
           <div>
             <p className="font-bold text-zinc-900">{item.label}: {item.win}</p>
             <p className="text-zinc-600 text-sm mt-1">
@@ -74,7 +75,7 @@ function WhySpinzoWins({ comp }) {
 function HonestAssessment({ comp }) {
   return (
     <div className="max-w-3xl mx-auto mt-12">
-      <h2 className="text-2xl font-bold text-[#1F0B3F] mb-6 text-center font-display">
+      <h2 className="text-2xl font-bold text-[#08142C] mb-6 text-center font-display">
         {comp.name} vs Spinzo — Honest Take
       </h2>
       <div className="grid md:grid-cols-2 gap-6">
@@ -97,12 +98,12 @@ function WhosItFor({ comp }) {
   return (
     <section className="py-14 bg-white">
       <div className="max-w-4xl mx-auto px-6 md:px-8">
-        <h2 className="text-2xl font-bold text-[#1F0B3F] mb-6 text-center font-display">
+        <h2 className="text-2xl font-bold text-[#08142C] mb-6 text-center font-display">
           Who Should Use Which Service?
         </h2>
         <div className="grid md:grid-cols-2 gap-6">
-          <div className="p-6 rounded-2xl bg-gradient-to-br from-purple-50 to-white border border-purple-100">
-            <div className="text-2xl font-bold text-[#994BFF] mb-2">Spinzo is best for</div>
+          <div className="p-6 rounded-2xl bg-gradient-to-br from-purple-50 to-white border border-[#E4E8F0]">
+            <div className="text-2xl font-bold text-[#0F52FF] mb-2">Spinzo is best for</div>
             <ul className="space-y-2 text-sm text-zinc-700">
               <li className="flex gap-2"><span className="text-green-500">→</span>You need laundry <strong>same day</strong>, not tomorrow</li>
               <li className="flex gap-2"><span className="text-green-500">→</span>You have <strong>bulk laundry</strong> (per-kg saves big)</li>
@@ -154,10 +155,10 @@ function FAQSchema({ comp }) {
 function FAQSection({ comp }) {
   const faqs = FAQSchema({ comp }).mainEntity;
   return (
-    <section className="py-14 bg-purple-50/30 border-t border-purple-100/50">
+    <section className="py-14 bg-[#EDF5FF]/60 border-t border-[#E4E8F0]">
       <div className="max-w-4xl mx-auto px-6 md:px-8">
         <div className="text-center mb-10">
-          <h2 className="text-2xl md:text-3xl font-bold text-[#1F0B3F] mb-3 font-display">
+          <h2 className="text-2xl md:text-3xl font-bold text-[#08142C] mb-3 font-display">
             Frequently Asked Questions
           </h2>
           <p className="text-sm md:text-base text-zinc-600">
@@ -166,7 +167,7 @@ function FAQSection({ comp }) {
         </div>
         <div className="space-y-4">
           {faqs.map((faq) => (
-            <div key={faq.name} className="bg-white rounded-2xl p-6 border border-purple-100/70 shadow-sm">
+            <div key={faq.name} className="bg-white rounded-2xl p-6 border border-[#E4E8F0] shadow-sm">
               <h3 className="text-base font-bold text-zinc-900 mb-2">{faq.name}</h3>
               <p className="text-sm text-zinc-600 leading-relaxed">{faq.acceptedAnswer.text}</p>
             </div>
@@ -251,12 +252,12 @@ export default async function ComparePage({ params }) {
       <Navbar />
       <main>
         {/* Hero */}
-        <section className="pt-24 pb-12 md:pt-28 md:pb-16 bg-gradient-to-b from-[#994BFF]/5 to-white overflow-hidden text-center">
+        <section className="pt-24 pb-12 md:pt-28 md:pb-16 bg-gradient-to-b from-[#EDF5FF] to-white overflow-hidden text-center">
           <div className="max-w-4xl mx-auto px-6 md:px-8">
-            <span className="text-sm font-medium text-[#994BFF] bg-[#994BFF]/5 px-3 py-1 rounded-full mb-6 inline-block">
+            <span className="text-sm font-medium text-[#0F52FF] bg-[#0F52FF]/5 px-3 py-1 rounded-full mb-6 inline-block">
               Laundry App Comparison
             </span>
-            <h1 className="text-4xl md:text-5xl font-bold tracking-tighter text-[#1F0B3F] mb-4 font-display">
+            <h1 className="text-4xl md:text-5xl font-bold tracking-tighter text-[#08142C] mb-4 font-display">
               Spinzo vs {comp.name}
             </h1>
             <p className="text-lg md:text-xl text-zinc-600 leading-relaxed mb-4 max-w-2xl mx-auto">
@@ -272,27 +273,28 @@ export default async function ComparePage({ params }) {
           <TLDR comp={comp} />
 
           <div className="mt-8 flex flex-col items-center justify-center gap-3">
-            <span className="inline-flex items-center gap-1.5 text-xs font-bold text-[#994BFF] bg-purple-50 px-4 py-1.5 rounded-full border border-purple-200 shadow-sm">
-              🎉 Switch from {comp.name} & get ₹300 off your first order — code <strong className="text-[#1F0B3F]">SPINZO300</strong>
+            <span className="inline-flex items-center gap-1.5 text-xs font-bold text-[#0F52FF] bg-[#EDF5FF] px-4 py-1.5 rounded-full border border-[#0F52FF]/20 shadow-sm">
+              🎉 Switch from {comp.name} & get ₹300 off your first order — code <strong className="text-[#08142C]">SPINZO300</strong>
             </span>
             <div className="flex flex-wrap items-center justify-center gap-3 mt-1">
-              <a
+              <BookingCTA
                 href="https://spinzonow.onelink.me/SVxb/89uz4xf3"
-                target="_blank"
-                rel="noopener noreferrer"
-                data-appsflyer-link="true"
-                className="store-download-btn inline-flex items-center gap-2 px-6 py-3 bg-[#994BFF] hover:bg-[#8828FF] text-white rounded-xl font-bold text-sm shadow-lg shadow-purple-500/25 hover:scale-105 active:scale-95 transition-all"
+                isAppLink
+                planName={`Compare App - ${comp.name}`}
+                overrideParams={{ af_adset: compKey, deep_link_value: "SPINZO300" }}
+                extra={{ competitor: compKey }}
+                className="inline-flex items-center gap-2 px-6 py-3 bg-[#0F52FF] hover:bg-[#0B3FD2] text-white rounded-lg font-bold text-sm transition-colors"
               >
-                📱 Download Spinzo App
-              </a>
-              <a
-                href="https://spinzo.in/"
-                target="_blank"
-                rel="noopener noreferrer"
-                className="inline-flex items-center gap-2 px-5 py-3 bg-white text-zinc-900 rounded-xl font-semibold text-sm border border-purple-200 hover:bg-purple-50 hover:border-purple-300 shadow-sm transition-all"
+                Download Spinzo App
+              </BookingCTA>
+              <BookingCTA
+                href={`https://spinzo.in/?compare=${compKey}&coupon=SPINZO300`}
+                planName={`Compare Web - ${comp.name}`}
+                extra={{ competitor: compKey }}
+                className="inline-flex items-center gap-2 px-5 py-3 bg-white text-zinc-900 rounded-lg font-semibold text-sm border border-zinc-300 hover:bg-zinc-50 transition-colors"
               >
-                🌐 Order on Web (No App) &rarr;
-              </a>
+                Order on Web (No App) &rarr;
+              </BookingCTA>
             </div>
           </div>
         </section>
@@ -300,7 +302,7 @@ export default async function ComparePage({ params }) {
         {/* Comparison Table */}
         <section className="py-14 bg-white">
           <div className="max-w-4xl mx-auto px-6 md:px-8 text-center">
-            <h2 className="text-2xl md:text-3xl font-bold text-[#1F0B3F] mb-3 font-display">
+            <h2 className="text-2xl md:text-3xl font-bold text-[#08142C] mb-3 font-display">
               Side-by-Side Comparison
             </h2>
             <p className="text-zinc-500 text-sm mb-8">Features, pricing, and speed — fact-checked Oct 2026.</p>
@@ -311,7 +313,7 @@ export default async function ComparePage({ params }) {
         {/* Why Switch */}
         <section className="py-14 bg-gradient-to-b from-purple-50/20 to-white">
           <div className="max-w-4xl mx-auto px-6 md:px-8 text-center">
-            <h2 className="text-2xl md:text-3xl font-bold text-[#1F0B3F] mb-3 font-display">
+            <h2 className="text-2xl md:text-3xl font-bold text-[#08142C] mb-3 font-display">
               Why Switch from {comp.name}?
             </h2>
             <p className="text-zinc-500 text-sm mb-8 max-w-xl mx-auto">

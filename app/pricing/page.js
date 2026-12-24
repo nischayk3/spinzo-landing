@@ -3,7 +3,8 @@ import { Footer } from "@/components/Footer";
 import { FinalCTA } from "@/components/FinalCTA";
 import { PricingSection } from "@/components/PricingSection";
 import { LaundryCalculator } from "@/components/LaundryCalculator";
-import { Check, Clock, ShieldCheck, Sparkles, Truck } from "lucide-react";
+import { BookingCTA } from "@/components/BookingCTA";
+import { Clock, ShieldCheck, Sparkles, Truck } from "lucide-react";
 
 export const metadata = {
   title: 'Laundry Prices Bangalore | Wash & Fold ₹85/kg, Iron ₹10/pc | Spinzo',
@@ -28,8 +29,8 @@ export const metadata = {
     canonical: 'https://spinzonow.com/pricing',
   },
   openGraph: {
-    title: 'Spinzo Laundry Pricing Bangalore — Wash & Fold ₹85/kg, Iron ₹18/pc',
-    description: '100% transparent weight-based laundry and dry cleaning pricing with free 30-minute pickup.',
+    title: 'Spinzo Laundry Pricing Bangalore — Wash & Fold ₹85/kg, Iron ₹10/pc',
+    description: '100% transparent weight-based laundry, steam ironing, and stain care pricing with free 30-minute pickup.',
     url: 'https://spinzonow.com/pricing',
     siteName: 'Spinzo',
     locale: 'en_IN',
@@ -75,11 +76,11 @@ const pricingFaqs = [
   },
   {
     q: 'What is the minimum order value?',
-    a: 'For Wash & Fold and Wash & Iron, the minimum load is 5 kg. For Steam Ironing, the minimum order is 5 pieces (with free pickup on 20+ pieces). For Dry Cleaning and Blanket Wash, there is no minimum quantity requirement.'
+    a: 'For Wash & Fold, Wash & Iron, and Premium Care, the minimum load is 5 kg. For Steam Ironing, the minimum order is 10 pieces (with free pickup on 20+ pieces). For Blanket Wash and Shoe Cleaning, there is no minimum quantity requirement.'
   },
   {
     q: 'How fast can I get my clothes back?',
-    a: 'Wash & Fold has our fastest turnaround: delivered back in as little as 6 hours. Wash & Iron and Dry Cleaning take 24–48 hours to ensure meticulous pressing and inspection.'
+    a: 'Express Wash & Fold is delivered back in 6–8 hours. Standard Wash & Fold, Wash & Iron, and Steam Ironing take 12–24 working hours, while Blanket Wash and Shoe Cleaning take 24–48 working hours.'
   },
   {
     q: 'What happens if a garment is lost or damaged?',
@@ -111,77 +112,91 @@ export default function PricingPage() {
   };
 
   return (
-    <div className="flex flex-col min-h-screen bg-[var(--color-background)]">
+    <div className="flex flex-col min-h-screen bg-[#FAF8F3] text-[#08142C]">
       <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(breadcrumbLd) }} />
       <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(faqLd) }} />
-      
+
       <Navbar />
 
       <main className="flex-1">
-        {/* Header */}
-        <section className="relative pt-28 pb-16 md:pt-36 md:pb-20 bg-gradient-to-b from-purple-50/60 to-white overflow-hidden">
-          <div className="max-w-7xl mx-auto px-6 md:px-8 text-center">
-            <span className="inline-flex items-center gap-2 rounded-full bg-white/90 shadow-sm border border-purple-200/60 px-4 py-1.5 text-xs font-semibold text-[#994BFF] mb-4">
-              <Sparkles size={14} />
-              100% Transparent Rates · No Hidden Costs
+        {/* Sunlit Header */}
+        <section className="pt-10 pb-12 md:pt-14 md:pb-16">
+          <div className="max-w-7xl mx-auto px-5 md:px-8 text-center">
+            <span className="inline-flex items-center gap-2 rounded-full bg-[#EDF5FF] px-4 py-1.5 font-spec text-[11px] font-bold uppercase tracking-[0.08em] text-[#0F52FF] mb-4">
+              <Sparkles size={13} />
+              100% TRANSPARENT RATES · ZERO HIDDEN COSTS
             </span>
-            <h1 className="text-4xl md:text-5xl lg:text-6xl font-bold tracking-tighter text-[#1F0B3F] mb-4 font-display">
-              Simple, Honest Laundry &amp; Dry Cleaning Pricing
+            <h1 className="text-4xl sm:text-5xl lg:text-[58px] font-extrabold tracking-[-0.035em] leading-[1.02] text-[#08142C] mb-5 font-display">
+              Simple, honest{" "}
+              <em className="font-editorial font-normal italic text-[#0F52FF]">
+                laundry
+              </em>{" "}
+              pricing.
             </h1>
-            <p className="text-base md:text-lg text-zinc-700/80 leading-relaxed max-w-2xl mx-auto mb-8">
-              Pay by the kilo or by the piece. Digital scale weighing at your doorstep, free pickup in 30 minutes, and delivery back in hours across South Bangalore.
+            <p className="text-base sm:text-lg text-[#3F4E6B] leading-[1.65] max-w-2xl mx-auto mb-7">
+              Pay by the kilo or by the piece. Weighed live on a digital scale at your flat door, with free 30-minute pickup and delivery back in hours across South Bangalore.
             </p>
 
-            <div className="flex flex-wrap justify-center items-center gap-6 text-sm font-medium text-zinc-700">
+            <div className="flex flex-wrap justify-center items-center gap-3 mb-7">
+              <BookingCTA
+                href="https://spinzo.in/?coupon=SPINZO300"
+                planName="Pricing Hero Schedule Pickup"
+                className="spinzo-btn-primary inline-flex items-center gap-2 px-7 py-3.5 rounded-full font-bold text-sm"
+              >
+                Schedule 30-Min Pickup (Code: SPINZO300) →
+              </BookingCTA>
+            </div>
+
+            <div className="flex flex-wrap justify-center items-center gap-6 text-sm font-semibold text-[#3F4E6B]">
               <div className="flex items-center gap-2">
-                <Truck className="text-[#994BFF]" size={18} />
+                <Truck className="text-[#0F52FF]" size={18} />
                 <span>Free Doorstep Pickup</span>
               </div>
               <div className="flex items-center gap-2">
-                <Clock className="text-[#994BFF]" size={18} />
+                <Clock className="text-[#0F52FF]" size={18} />
                 <span>Pickup in 30 Mins</span>
               </div>
               <div className="flex items-center gap-2">
-                <ShieldCheck className="text-[#994BFF]" size={18} />
+                <ShieldCheck className="text-[#059669]" size={18} />
                 <span>2x Damage Protection Guarantee</span>
               </div>
             </div>
           </div>
         </section>
 
-        {/* Pricing Cards */}
+        {/* Interactive Calculator & Pricing Cards */}
         <LaundryCalculator />
         <PricingSection />
 
-        {/* Detailed Price Rate Card */}
-        <section className="py-16 md:py-24 bg-white border-t border-purple-100/40">
-          <div className="max-w-5xl mx-auto px-6 md:px-8">
+        {/* Detailed Itemized Rate Card */}
+        <section className="py-16 md:py-24 bg-white border-t border-[#E4E8F0]">
+          <div className="max-w-5xl mx-auto px-5 md:px-8">
             <div className="text-center mb-12">
-              <span className="text-xs font-bold uppercase tracking-widest text-[#994BFF] mb-2 block font-sans">
-                Full Rate Card
+              <span className="font-spec text-[11px] font-bold uppercase tracking-[0.08em] text-[#0F52FF] bg-[#EDF5FF] px-3.5 py-1 rounded-full mb-3 inline-block">
+                FULL RATE CARD
               </span>
-              <h2 className="text-3xl md:text-4xl font-bold tracking-tighter text-zinc-900 font-display">
+              <h2 className="text-3xl sm:text-4xl font-extrabold tracking-[-0.03em] text-[#08142C] font-display">
                 Itemized Service Rates
               </h2>
-              <p className="text-zinc-600 text-sm md:text-base mt-2">
-                Clear prices for all garments, household woolens, and premium footwear.
+              <p className="text-[#3F4E6B] text-sm sm:text-base mt-2">
+                Clear prices for everyday garments, home woolens, and footwear care.
               </p>
             </div>
 
-            <div className="space-y-8">
+            <div className="space-y-6">
               {detailedItemRates.map((cat) => (
-                <div key={cat.category} className="bg-zinc-50/70 rounded-2xl p-6 border border-zinc-200/60 shadow-sm">
-                  <h3 className="text-lg font-bold text-zinc-900 mb-4 pb-2 border-b border-zinc-200/80 flex items-center justify-between">
-                    <span>{cat.category}</span>
+                <div key={cat.category} className="spinzo-card rounded-[26px] p-6 sm:p-7">
+                  <h3 className="text-lg font-extrabold text-[#08142C] font-display mb-4 pb-3 border-b border-[#E4E8F0]">
+                    {cat.category}
                   </h3>
-                  <div className="divide-y divide-zinc-200/60">
+                  <div className="divide-y divide-[#E4E8F0]">
                     {cat.items.map((item) => (
-                      <div key={item.name} className="py-3.5 flex flex-col sm:flex-row sm:items-center justify-between gap-1 sm:gap-4">
+                      <div key={item.name} className="py-3.5 flex flex-col sm:flex-row sm:items-center justify-between gap-2 sm:gap-4">
                         <div>
-                          <p className="text-sm font-medium text-zinc-800">{item.name}</p>
-                          <p className="text-xs text-zinc-500">Typical turnaround: {item.turnaround}</p>
+                          <p className="text-sm font-bold text-[#08142C]">{item.name}</p>
+                          <p className="text-xs text-[#64748B] mt-0.5">Turnaround: {item.turnaround}</p>
                         </div>
-                        <span className="text-sm font-bold text-[#994BFF] bg-purple-50 px-3 py-1 rounded-lg border border-purple-100/80 self-start sm:self-center">
+                        <span className="font-spec text-sm font-extrabold text-[#0F52FF] bg-[#EDF5FF] px-3.5 py-1.5 rounded-full self-start sm:self-center shrink-0">
                           {item.rate}
                         </span>
                       </div>
@@ -194,22 +209,22 @@ export default function PricingPage() {
         </section>
 
         {/* Pricing FAQs */}
-        <section className="py-16 md:py-20 bg-purple-50/30 border-t border-purple-100/50">
-          <div className="max-w-4xl mx-auto px-6 md:px-8">
-            <div className="text-center mb-12">
-              <h2 className="text-3xl font-bold tracking-tighter text-zinc-900 font-display">
-                Pricing Frequently Asked Questions
+        <section className="py-16 md:py-20 bg-[#EDF5FF] border-t border-[#08142C]/6">
+          <div className="max-w-4xl mx-auto px-5 md:px-8">
+            <div className="text-center mb-10">
+              <h2 className="text-3xl font-extrabold tracking-[-0.03em] text-[#08142C] font-display">
+                Pricing Questions, Answered
               </h2>
-              <p className="text-sm md:text-base text-zinc-600 mt-2">
-                Everything you need to know about billings, weights, and payments.
+              <p className="text-sm sm:text-base text-[#3F4E6B] mt-2">
+                Everything you need to know about weighing, minimums, and payments.
               </p>
             </div>
 
             <div className="space-y-4">
               {pricingFaqs.map((faq) => (
-                <div key={faq.q} className="bg-white rounded-2xl p-6 border border-purple-100/70 shadow-sm">
-                  <h3 className="text-base font-bold text-zinc-900 mb-2">{faq.q}</h3>
-                  <p className="text-sm text-zinc-600 leading-relaxed">{faq.a}</p>
+                <div key={faq.q} className="spinzo-card rounded-[22px] p-6">
+                  <h3 className="text-base font-bold text-[#08142C] font-display mb-2">{faq.q}</h3>
+                  <p className="text-sm text-[#3F4E6B] leading-relaxed">{faq.a}</p>
                 </div>
               ))}
             </div>

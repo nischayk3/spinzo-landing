@@ -1,8 +1,10 @@
 import { notFound } from 'next/navigation';
 import Link from 'next/link';
+import Image from 'next/image';
 import { Navbar } from "@/components/Navbar";
 import { Footer } from "@/components/Footer";
 import { FinalCTA } from "@/components/FinalCTA";
+import { BookingCTA } from "@/components/BookingCTA";
 import { SERVICES, getServiceBySlug } from "@/lib/services";
 import { SERVICE_LOCATIONS, CORE_SERVICE_AREAS, INTERSECTION_SERVICES, hasIntersectionPage } from "@/lib/locations";
 
@@ -36,17 +38,17 @@ const SERVICE_CONTENT = {
     ],
   },
   'steam-ironing': {
-    seoParagraph: 'Steam Ironing is the modern alternative to the local istri shop. Our commercial steam presses run at the right temperature for every fabric type — no coal iron shine, no burnt collars, no crushed buttons. We pick up your clothes from your doorstep and return them crisp within 12-24 hours. Free pickup on 20+ pieces.',
+    seoParagraph: 'Steam Ironing is the modern alternative to the local istri shop. Our commercial steam presses run at the right temperature for every fabric type — no coal iron shine, no burnt collars, no crushed buttons. We pick up your clothes from your doorstep and return them crisp within 12–24 working hours. Starting at ₹10/piece (min 10 pcs), with free pickup on 20+ pieces.',
     faq: [
       { q: 'What is steam ironing vs regular ironing?', a: 'Steam ironing uses pressurised steam to remove wrinkles without direct contact between the iron plate and fabric. This means no shine marks on dark trousers, no burnt collars, and a crisper finish that lasts longer than dry ironing.' },
-      { q: 'How much does steam ironing cost per piece?', a: 'Spinzo charges ₹18 per piece for shirts and trousers, ₹22 for kurtas, and ₹49 for sarees. Minimum order 5 pieces, free pickup on 20+ pieces.' },
+      { q: 'How much does steam ironing cost per piece?', a: 'Spinzo charges ₹10 per piece for shirts, t-shirts, trousers and jeans, ₹30 for long kurtis and ethnic wear, and ₹50 for sarees and blazers. Minimum order is 10 pieces, with free pickup on 20+ pieces.' },
     ],
   },
   'dry-cleaning': {
-    seoParagraph: 'Dry cleaning requires specialised solvents and experienced handling — not something every laundry service does well. At Spinzo, every dry cleaning garment goes through pre-inspection, stain spotting, chemical-safe solvent cleaning, and a gentle steam press finish. We handle silk sarees, Kanjeevarams, blazers, sherwanis, and heavy lehengas with individual care.',
+    seoParagraph: 'Most Bangalore residents search for "dry cleaning" when they want spotless office shirts, formal trousers, hoodies, jackets, curtains, or stubborn stains cleaned without damage. At Spinzo, we do not use harsh PERC chemical dry-cleaning solvents — instead, we deliver an RO-softened gentle wet wash, targeted pre-spot stain treatment, and crisp commercial steam press that is 60% cheaper, zero-odor, zero plastic pin-holes, and back at your door in 12–24 hours instead of 4–5 days.',
     faq: [
-      { q: 'What is dry cleaning and how is it different from washing?', a: 'Dry cleaning uses chemical solvents instead of water to clean delicate fabrics that would shrink or get damaged in a machine wash. It\'s the recommended method for silk, wool, suits, and heavily embellished garments.' },
-      { q: 'What is the price of dry cleaning in Bangalore?', a: 'Spinzo offers dry cleaning from ₹79 per piece for basic items, ₹149 for blazers, ₹199 for silk sarees and winter jackets, ₹249 for 2-piece suits, and ₹349 for heavy lehengas and sherwanis.' },
+      { q: 'Does Spinzo use chemical dry-cleaning solvents or gentle wet wash?', a: 'Spinzo specializes in RO-softened gentle wet washing, targeted stain removal, and commercial steam pressing — with zero harsh PERC dry-cleaning chemicals. For everyday office shirts, trousers, cottons, hoodies, denim, and blankets, this is safer, fresher, and 60% cheaper. For heavy bridal Kanjivaram silks or structured wool suits requiring solvent dry cleaning, we honestly recommend a heritage specialty dry cleaner.' },
+      { q: 'How much do I save compared to traditional Bangalore dry cleaners?', a: 'Traditional dry cleaners charge ₹120–₹250 per shirt/trouser and take 3–5 days. Spinzo Wash & Iron is ₹140/kg (around ₹28–₹35 per shirt) and Premium Delicate Care is ₹200/kg, with 30-minute doorstep pickup and 12–24 hour delivery.' },
     ],
   },
   'blanket-wash': {
@@ -57,17 +59,17 @@ const SERVICE_CONTENT = {
     ],
   },
   'shoe-cleaning': {
-    seoParagraph: 'Shoe cleaning is one of those tasks that\'s easy to put off but makes a huge difference to how your footwear looks and lasts. Spinzo cleans sneakers, leather shoes, canvas, suede, and boots — each pair gets cleaned by material type, deodorised, and hand-finished. Free pickup and delivery included.',
+    seoParagraph: 'Shoe cleaning is one of those tasks that\'s easy to put off but makes a huge difference to how your footwear looks and lasts. Spinzo cleans sneakers, Crocs, sandals, canvas, and sports shoes — each pair gets cleaned by material type, deodorised, and hand-finished. Free pickup and delivery included.',
     faq: [
-      { q: 'How much does shoe cleaning cost in Bangalore?', a: 'Spinzo offers shoe cleaning from ₹199 per pair for sneakers and canvas, ₹249 for leather and suede. 24-48 hour turnaround with free doorstep pickup.' },
-      { q: 'Do you clean all types of shoes?', a: 'Yes — sneakers, canvas shoes, leather shoes, suede boots, sandals, and sports shoes. Each pair is treated based on the material type for optimal results.' },
+      { q: 'How much does shoe cleaning cost in Bangalore?', a: 'Spinzo offers shoe cleaning starting at ₹150 per pair for Crocs, sandals, slippers, and slides, and ₹300 per pair for canvas and sports sneakers. 24–48 hour turnaround with free doorstep pickup.' },
+      { q: 'Do you clean all types of shoes?', a: 'Yes — sneakers, canvas shoes, sports shoes, Crocs, sandals, and slides. Each pair is treated based on material type for optimal results.' },
     ],
   },
   'premium-laundry': {
-    seoParagraph: 'Premium Laundry is our hand-finished service for the clothes you care about most — formal suits, silk blouses, linen shirts, and delicate fabrics that need individual attention. Every garment is processed separately with specialised products and finished by hand. If it\'s too nice for a standard wash, this is the service you need.',
+    seoParagraph: 'Premium Laundry is our hand-finished service for the clothes you care about most — crisp whites, linen shirts, office formals, and delicate fabrics that need individual attention. Every garment is processed separately in RO-softened water with specialised products and finished by hand.',
     faq: [
-      { q: 'What is premium laundry service?', a: 'Premium Laundry is a hand-finished garment care service that treats each item individually. Unlike standard Wash & Fold where we batch similar items, premium laundry uses separate processing, specialised products, and hand finishing for delicates and formalwear.' },
-      { q: 'How is premium laundry different from regular washing?', a: 'Premium laundry costs ₹119/kg (vs ₹85/kg for Wash & Fold) because garments are processed individually, not batched. Each piece gets specialised product treatment and a hotel-grade hand finish.' },
+      { q: 'What is premium laundry service?', a: 'Premium Laundry is a hand-finished garment care service that treats each item individually. Unlike standard Wash & Fold, premium care uses RO-softened water, gentle cycles, specialised stain care, and crisp steam finishing for delicates and formalwear.' },
+      { q: 'How is premium laundry different from regular washing?', a: 'Premium Care costs ₹200/kg (vs ₹85/kg for Wash & Fold and ₹140/kg for Wash & Iron) because delicate garments get specialised treatment, individual handling, and crisp finishing.' },
     ],
   },
   'express-laundry': {
@@ -78,33 +80,33 @@ const SERVICE_CONTENT = {
     ],
   },
   'saree-dry-cleaning': {
-    seoParagraph: 'Silk sarees, Kanjeevarams, Banarasi brocades, and designer lehengas need specialised care — not a run through a standard dry cleaning process. Spinzo\'s saree dry cleaning service starts with a thorough pre-inspection and gentle stain spotting, followed by a chemical-safe solvent bath that preserves the fabric\'s natural sheen and structural integrity. Every saree then receives a traditional roll press (charak) finish that restores its original crispness without crushing the delicate zari work.',
+    seoParagraph: 'Everyday cotton, handloom, linen, mulmul, chiffon, and georgette sarees lose their drape when pressed with heavy roadside charcoal irons or pierced with safety pins. Spinzo uses temperature-calibrated vacuum steam pressing (₹50/piece) and gentle RO-softened water washing for washable sarees — zero scorch marks, zero collar or pallu pinholes, and zero harsh PERC solvent smell. For heirloom bridal Kanjivaram zari silks requiring chemical solvent dry cleaning, we honestly recommend a heritage silk dry cleaner.',
     faq: [
-      { q: 'How much does saree dry cleaning cost in Bangalore?', a: 'Spinzo offers saree dry cleaning from ₹149 for basic silk sarees, ₹199 for Kanjeevarams and Banarasi brocades, and ₹349 for heavy designer lehengas and bridal wear. Includes traditional roll press finish and free pickup.' },
-      { q: 'What is roll press (charak) for sarees?', a: 'Roll press or charak is a traditional finishing technique that restores a saree\'s crispness and sheen by pressing it under controlled heat and pressure on a rotating roller. Unlike regular ironing, it doesn\'t crush the fabric fibers or damage the zari work.' },
-      { q: 'Can you dry clean wedding lehengas?', a: 'Yes. Spinzo specialises in bridal wear including heavy lehengas, sherwanis, and embroidered garments. Each piece is pre-inspected, spot-treated, and cleaned individually with fabric-safe solvents. Acid-free tissue packing included.' },
+      { q: 'How much does saree steam pressing cost in Bangalore?', a: 'Spinzo charges ₹50 per saree for pressurized commercial steam pressing (part of our Steam Ironing rate card, min 10 mixed pieces). Washable cotton and daily sarees can also be included in Wash & Iron (₹140/kg) or Premium Care (₹200/kg).' },
+      { q: 'Do you use chemical dry-cleaning solvents on bridal Kanjivaram silks?', a: 'No. Spinzo is a 100% water-based RO wash and commercial steam-press house — we never gamble with ₹25,000+ bridal zari silks in harsh PERC chemicals. We handle all washable cotton, linen, synthetic, chiffon, and daily sarees, plus pure steam pressing.' },
+      { q: 'Why is vacuum steam pressing safer for sarees than a local coal iron?', a: 'Pressurized steam relaxes creases without crushing delicate weaves or leaving glossy heat-shine marks, and we never punch plastic tag pins through saree borders.' },
     ],
   },
   'curtain-cleaning': {
-    seoParagraph: 'Curtains trap dust, allergens, and odours that can recirculate through your home. Professional curtain cleaning removes what vacuuming leaves behind — deeply embedded grime from months of Bangalore\'s dust and pollution. Spinzo handles all fabric types from delicate sheers to heavy blackout drapes. Each set is pre-treated for dust removal, deep-cleaned, and returned crisp, folded, and ready to rehang.',
+    seoParagraph: 'Curtains trap dust, allergens, and odours that recirculate through your home. Commercial RO-water curtain washing removes what vacuuming leaves behind — deeply embedded grime from months of Bangalore road dust and monsoon humidity. Spinzo handles washable sheer curtains, cotton panels, linen drapes, and blackout curtains, returning each set fresh, steam-smoothed, and ready to rehang.',
     faq: [
-      { q: 'Can you clean sheer curtains without damaging them?', a: 'Yes. Sheer curtains require a gentle cycle with reduced agitation. We adjust drum speed and water temperature based on the fabric type. Heavy blackout drapes get a commercial-grade deep clean.' },
-      { q: 'How much does curtain cleaning cost in Bangalore?', a: 'Spinzo charges ₹299 per set for standard curtains, ₹499 for heavy blackout drapes or floor-length curtains. Turnaround is 48-72 hours with free pickup and delivery.' },
+      { q: 'Can you wash sheer curtains without damaging them?', a: 'Yes. Sheer curtains run in an isolated low-agitation mesh cycle with <35 PPM RO water, while heavy cotton and blackout drapes get a deep extraction cycle.' },
+      { q: 'How much does curtain cleaning cost in Bangalore?', a: 'Spinzo charges from ₹299 per set for standard washable curtains and ₹499 for heavy floor-length blackout drapes. Turnaround is 48–72 working hours with free doorstep pickup.' },
     ],
   },
   'sofa-cleaning': {
-    seoParagraph: 'Sofas absorb years of dust, spills, pet dander, and body oils — even if they look clean on the surface. Professional sofa cleaning uses hot water extraction that forces cleaning solution deep into the fabric and vacuums out the dissolved dirt, bacteria, and allergens. Fabric sofas get a deep shampoo treatment; leather sofas receive a specialised clean and conditioning restore. Supported by trained partners.',
+    seoParagraph: 'Removable fabric sofa slipcovers, cushion covers, mattress protectors, and heavy living-room throws absorb dust, food spills, and body oils over time. Spinzo deep-washes removable home upholstery covers in isolated commercial drums with targeted stain pre-spotting, <35 PPM RO-softened water, and shrink-safe temperature-controlled drying.',
     faq: [
-      { q: 'How much does sofa cleaning cost in Bangalore?', a: 'Spinzo offers sofa cleaning from ₹499 per seat for fabric sofas. Pricing depends on size and fabric type. Leather sofa conditioning starts at ₹799 per seat. Free pickup and delivery.' },
-      { q: 'Can you clean leather sofas?', a: 'Yes. Leather sofas receive a specialised clean with pH-balanced leather cleaner, followed by a conditioning treatment that restores suppleness and prevents cracking. We do not use water extraction on leather.' },
+      { q: 'What types of sofa and upholstery items does Spinzo wash?', a: 'We wash removable zippered fabric sofa covers, cushion covers, heavy throws, and mattress protectors starting from ₹499 per set with 48–72 hour doorstep turnaround.' },
+      { q: 'Do you clean fixed non-removable leather sofas on-site?', a: 'No — all Spinzo cleaning takes place inside our Silk Board / BTM 1st Stage garment plant for removable washable covers and home textiles.' },
     ],
   },
   'jacket-dry-cleaning': {
-    seoParagraph: 'Bangalore winters bring out puffer jackets, wool overcoats, hoodies, sweaters, and leather jackets that have sat in wardrobes all year. Machine-washing down or wool jackets ruins insulation loft and shrinks linings. Spinzo uses fabric-safe solvent cleaning, collar/cuff stain spotting, and controlled finishing starting at ₹199 — 35–45% lower than typical ₹280–₹400 Bangalore dry cleaners — with free 30-minute doorstep pickup across South Bangalore.',
+    seoParagraph: 'Bangalore December mornings bring out hoodies, sweatshirts, fleece pullovers, denim jackets, and synthetic puffers that have sat in closets all year. Instead of harsh PERC dry-cleaning chemicals that leave a lingering solvent smell, Spinzo uses low-agitation RO-softened wet washing, collar and cuff stain spotting, and loft-preserving tumble fluffing starting at ₹199 — with free 30-minute doorstep pickup across South Bangalore.',
     faq: [
-      { q: 'How much does winter jacket dry cleaning cost in Bangalore?', a: 'Spinzo charges ₹199 for regular winter jackets and hoodies, ₹249 for heavy puffer/down jackets, ₹149 for formal blazers, and ₹299 for long wool overcoats — with free 30-minute doorstep pickup across South Bangalore.' },
-      { q: 'Will dry cleaning flatten my down or puffer jacket?', a: 'No. We use loft-safe cleaning cycles and controlled tumble fluffing so down and synthetic insulation stays evenly distributed without clumping.' },
-      { q: 'Do you dry clean leather and suede jackets?', a: 'Yes. Leather and suede jackets receive specialized pH-balanced conditioning and spot restoration rather than water washing, keeping the leather supple and crack-free.' },
+      { q: 'How much does winter jacket and hoodie cleaning cost in Bangalore?', a: 'Spinzo cleans winter hoodies, sweatshirts, denim jackets, and washable synthetic jackets from ₹199/piece (heavy puffers ₹249/piece) with 24–48 working-hour turnaround.' },
+      { q: 'Will washing flatten my synthetic puffer jacket?', a: 'No. We use low-spin loft-safe cycles and controlled low-heat tumble fluffing so synthetic insulation stays evenly distributed without clumping.' },
+      { q: 'Do you process genuine leather coats or structured wool blazers?', a: 'No. Spinzo is a zero-PERC water-safe wash and steam-press specialist — we do not solvent-clean genuine leather, suede, or canvas-structured wool suits.' },
     ],
   },
 };
@@ -151,7 +153,7 @@ export async function generateMetadata({ params }) {
       siteName: 'Spinzo',
       locale: 'en_IN',
       type: 'website',
-      images: [{ url: service.image, width: 800, height: 600, alt: `${service.name} service Bangalore` }],
+      images: [{ url: service.image.startsWith('http') ? service.image : `${BASE}${service.image}`, width: 800, height: 600, alt: `${service.name} service Bangalore` }],
     },
   };
 }
@@ -176,7 +178,7 @@ export default async function ServicePage({ params }) {
       telephone: '+917676878832',
       sameAs: SAME_AS,
     },
-    areaServed: SERVICE_LOCATIONS.map((l) => ({ '@type': 'City', name: l.name, containedInPlace: { '@type': 'City', name: 'Bangalore' } })),
+    areaServed: SERVICE_LOCATIONS.map((l) => ({ '@type': 'Place', name: l.name, containedInPlace: { '@type': 'City', name: 'Bangalore' } })),
     offers: {
       '@type': 'Offer',
       price: service.priceValue,
@@ -186,7 +188,7 @@ export default async function ServicePage({ params }) {
         unitText: service.priceUnit,
       },
     },
-    hoursAvailable: 'Mo-Su 09:00-22:00',
+    hoursAvailable: 'Mo-Su 08:00-22:00',
   };
 
   const seoContent = SERVICE_CONTENT[slug];
@@ -209,75 +211,147 @@ export default async function ServicePage({ params }) {
   };
 
   return (
-    <div className="flex flex-col min-h-screen bg-[var(--color-background)]">
+    <div className="flex flex-col min-h-screen bg-[#FAF8F3] text-[#08142C]">
       <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd) }} />
       <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(breadcrumbLd) }} />
       {faqLd && <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(faqLd) }} />}
 
       <Navbar />
-      <main>
-        {/* Hero */}
-        <section className="relative pt-24 pb-14 md:pt-32 md:pb-20 bg-gradient-to-b from-purple-50/60 to-white">
-          <div className="max-w-7xl mx-auto px-6 md:px-8">
-            <div className="max-w-3xl">
-              <span className="inline-block text-sm font-bold uppercase tracking-widest text-[#994BFF] mb-3">
-                Spinzo Services
-              </span>
-              <h1 className="text-4xl md:text-5xl lg:text-6xl font-bold tracking-tighter text-[#1F0B3F] mb-4 font-display">
-                {service.h1 || `${service.name} in Bangalore`}
-              </h1>
-              <p className="text-lg md:text-xl text-zinc-700 leading-relaxed mb-4">{service.tagline}</p>
-              <p className="text-zinc-600 leading-relaxed mb-6 max-w-2xl">{service.description}</p>
+      <main className="flex-1">
+        {/* Sunlit 2-Column Editorial Hero */}
+        <section className="pt-8 pb-14 md:pt-12 md:pb-20">
+          <div className="max-w-7xl mx-auto px-5 md:px-8">
+            <div className="grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-12 items-center">
+              <div className="lg:col-span-7">
+                <span className="inline-flex items-center gap-2 font-spec text-[11px] font-bold uppercase tracking-[0.08em] text-[#0F52FF] bg-[#EDF5FF] px-3.5 py-1.5 rounded-full mb-4">
+                  <span className="w-1.5 h-1.5 rounded-full bg-[#10E5B2]" />
+                  SPINZO GARMENT CARE · SOUTH BENGALURU
+                </span>
+                <h1 className="text-4xl sm:text-5xl lg:text-[54px] font-extrabold tracking-[-0.035em] leading-[1.03] text-[#08142C] mb-4 font-display">
+                  {service.h1 || `${service.name} in Bangalore`}
+                </h1>
+                <p className="text-lg text-[#08142C] font-semibold leading-relaxed mb-3">{service.tagline}</p>
+                <p className="text-[15px] text-[#3F4E6B] leading-[1.65] mb-6 max-w-2xl">{service.description}</p>
 
-              <div className="flex flex-wrap gap-3">
-                <span className="text-lg font-extrabold text-[#994BFF] bg-purple-50 border border-purple-100 px-4 py-2 rounded-xl">{service.price}</span>
-                <span className="inline-flex items-center text-sm font-semibold text-zinc-600 bg-white px-4 py-2 rounded-xl border border-zinc-100">⏱ Turnaround: {service.turnaround}</span>
+                <div className="flex flex-wrap gap-2.5 mb-7">
+                  <span className="font-spec text-base font-extrabold text-white bg-[#0F52FF] px-4 py-2 rounded-full shadow-sm">{service.price}</span>
+                  <span className="inline-flex items-center font-spec text-xs font-bold text-[#08142C] bg-white px-4 py-2 rounded-full border border-[#E4E8F0]">
+                    TURNAROUND: {service.turnaround.toUpperCase()}
+                  </span>
+                  <span className="inline-flex items-center font-spec text-xs font-bold text-[#064E3B] bg-[#D1FAE5] px-4 py-2 rounded-full">
+                    FREE 30-MIN PICKUP
+                  </span>
+                </div>
+
+                <div className="space-y-3">
+                  <span className="inline-flex items-center gap-1.5 font-spec text-[11px] font-bold text-[#0F52FF] bg-[#EDF5FF] px-3.5 py-1.5 rounded-full">
+                    FLAT ₹300 OFF FIRST ORDER · CODE SPINZO300
+                  </span>
+                  <div className="flex flex-wrap items-center gap-3">
+                    <BookingCTA
+                      href={`https://spinzo.in/?service=${slug}&coupon=SPINZO300`}
+                      planName={`Service Web - ${service.name}`}
+                      extra={{ service: slug }}
+                      className="spinzo-btn-primary inline-flex items-center gap-2 rounded-full px-7 py-3.5 text-sm font-bold"
+                    >
+                      Schedule Pickup on Web →
+                    </BookingCTA>
+                    <BookingCTA
+                      href="https://spinzonow.onelink.me/SVxb/89uz4xf3"
+                      isAppLink
+                      planName={`Service App - ${service.name}`}
+                      overrideParams={{ af_adset: slug, deep_link_value: "SPINZO300" }}
+                      extra={{ service: slug }}
+                      className="store-download-btn inline-flex items-center gap-2 bg-white text-[#08142C] border border-[#E4E8F0] hover:border-[#0F52FF] hover:text-[#0F52FF] rounded-full px-6 py-3.5 text-sm font-bold shadow-xs transition-all"
+                    >
+                      Get SpinZo App
+                    </BookingCTA>
+                  </div>
+                </div>
               </div>
 
-              <div className="mt-8 flex flex-col items-start gap-3">
-                <span className="inline-flex items-center gap-1.5 text-xs font-bold text-[#994BFF] bg-purple-50 px-3.5 py-1.5 rounded-full border border-purple-200">
-                  🎉 ₹300 off your first order — code <strong className="text-[#1F0B3F]">SPINZO300</strong>
-                </span>
-                <div className="flex flex-wrap items-center gap-3">
-                  <a
-                    href="https://spinzonow.onelink.me/SVxb/89uz4xf3"
-                    target="_blank"
-                    rel="noopener noreferrer"
-                    data-appsflyer-link="true"
-                    className="store-download-btn inline-flex items-center gap-2 bg-[#994BFF] hover:bg-[#8828FF] text-white rounded-xl px-6 py-3 text-sm font-bold shadow-lg shadow-purple-500/20 hover:scale-105 active:scale-95 transition-all"
-                  >
-                    📱 Download Spinzo App
-                  </a>
-                  <a
-                    href="https://spinzo.in/"
-                    target="_blank"
-                    rel="noopener noreferrer"
-                    className="inline-flex items-center gap-2 bg-white text-zinc-900 border border-purple-200 hover:bg-purple-50 rounded-xl px-5 py-3 text-sm font-semibold shadow-sm transition-all"
-                  >
-                    🌐 Book on Web (No App) &rarr;
-                  </a>
+              <div className="lg:col-span-5">
+                <div className="rounded-[32px] p-3 bg-white shadow-[0_24px_56px_-14px_rgba(7,20,46,0.18),0_0_0_1px_rgba(15,82,255,0.08)]">
+                  <div className="relative aspect-[4/3.6] rounded-[24px] overflow-hidden bg-[#EDF5FF]">
+                    <Image
+                      src={service.image}
+                      alt={`${service.name} in Bangalore by SpinZo`}
+                      fill
+                      preload={true}
+                      sizes="(max-width: 1024px) 100vw, 42vw"
+                      className="object-cover"
+                    />
+                  </div>
                 </div>
               </div>
             </div>
           </div>
         </section>
 
+        {/* Honest Dry-Clean Alternative Comparison (only on /services/dry-cleaning) */}
+        {slug === 'dry-cleaning' && (
+          <section className="py-14 bg-[#EDF5FF] border-y border-[#08142C]/6">
+            <div className="max-w-5xl mx-auto px-5 md:px-8">
+              <div className="text-center mb-8">
+                <span className="font-spec text-[11px] font-bold uppercase tracking-[0.08em] text-[#0F52FF] bg-white px-3.5 py-1 rounded-full mb-3 inline-block">
+                  100% HONEST GARMENT GUIDE
+                </span>
+                <h2 className="text-2xl sm:text-3xl font-extrabold text-[#08142C] font-display">
+                  Gentle Wet Wash &amp; Steam Press vs. Solvent Dry Cleaning
+                </h2>
+                <p className="text-sm text-[#3F4E6B] mt-2 max-w-2xl mx-auto">
+                  We don&apos;t gamble with bridal silks in harsh chemicals — and we don&apos;t make you wait 5 days or pay ₹200/shirt for everyday office wear.
+                </p>
+              </div>
+              <div className="grid md:grid-cols-2 gap-6">
+                <div className="spinzo-card rounded-[26px] p-6 border-2 border-[#10E5B2]/50">
+                  <h3 className="font-extrabold text-[#064E3B] text-lg font-display mb-3">
+                    What SpinZo Cleans Better &amp; 60% Cheaper
+                  </h3>
+                  <ul className="space-y-2.5 text-sm text-[#3F4E6B]">
+                    <li>• Office shirts, chinos, formal trousers &amp; linen wear</li>
+                    <li>• Everyday cotton dresses, kurtas &amp; athleisure</li>
+                    <li>• Hoodies, denim, washable jackets &amp; sweaters</li>
+                    <li>• Blankets, comforters, quilts, bedsheets &amp; curtains</li>
+                    <li>• Coffee, tea, food oil &amp; collar-sweat stain pre-treatment</li>
+                    <li className="pt-2 font-bold text-[#059669]">Delivered in 6–24 hrs · Zero PERC odor · Ready to wear</li>
+                  </ul>
+                </div>
+                <div className="spinzo-card rounded-[26px] p-6">
+                  <h3 className="font-extrabold text-[#08142C] text-lg font-display mb-3">
+                    What Needs Solvent Dry Cleaning (We Don&apos;t Do These)
+                  </h3>
+                  <ul className="space-y-2.5 text-sm text-[#3F4E6B]">
+                    <li>• Heavy Kanjivaram, Banarasi &amp; pure zari silk sarees</li>
+                    <li>• Bridal lehengas, heavy embroidery &amp; sherwanis</li>
+                    <li>• Structured wool blazers, tuxedos &amp; tailored 3-piece suits</li>
+                    <li>• Genuine leather, suede, fur &amp; velvet coats</li>
+                    <li className="pt-2 text-xs text-[#64748B]">
+                      For these occasional heritage pieces, we recommend a dedicated specialty solvent dry cleaner. For the other 90% of your wardrobe, SpinZo saves you time and money every week.
+                    </li>
+                  </ul>
+                </div>
+              </div>
+            </div>
+          </section>
+        )}
+
         {/* What's included */}
-        <section className="py-14 md:py-18 bg-white">
-          <div className="max-w-7xl mx-auto px-6 md:px-8">
-            <h2 className="text-3xl font-bold text-[#1F0B3F] mb-8 font-display">What&apos;s included</h2>
-            <div className="grid grid-cols-2 md:grid-cols-3 lg:grid-cols-4 gap-3">
+        <section className="py-16 bg-white border-t border-[#E4E8F0]">
+          <div className="max-w-7xl mx-auto px-5 md:px-8">
+            <h2 className="text-3xl font-extrabold text-[#08142C] mb-6 font-display">What&apos;s included</h2>
+            <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-3.5">
               {service.includes.map((inc) => (
-                <div key={inc} className="flex items-center gap-2 bg-purple-50/40 rounded-xl px-4 py-3 border border-purple-100/50 text-sm text-zinc-700">
-                  <span className="w-2 h-2 rounded-full bg-[#994BFF] shrink-0" /> {inc}
+                <div key={inc} className="flex items-center gap-3 bg-[#EDF5FF] rounded-2xl px-4 py-3.5 text-sm font-semibold text-[#08142C]">
+                  <span className="w-2 h-2 rounded-full bg-[#0F52FF] shrink-0" /> {inc}
                 </div>
               ))}
             </div>
 
-            <h2 className="text-2xl font-bold text-[#1F0B3F] mt-14 mb-6 font-display">Best for</h2>
+            <h2 className="text-2xl font-extrabold text-[#08142C] mt-12 mb-5 font-display">Ideal for</h2>
             <div className="flex flex-wrap gap-2">
               {service.bestFor.map((b) => (
-                <span key={b} className="text-sm bg-white px-4 py-2 rounded-full border border-zinc-200 text-zinc-700">{b}</span>
+                <span key={b} className="text-sm font-semibold bg-[#FAF8F3] px-4 py-2 rounded-full border border-[#E4E8F0] text-[#08142C]">{b}</span>
               ))}
             </div>
           </div>
@@ -285,113 +359,110 @@ export default async function ServicePage({ params }) {
 
         {/* SEO Content Block */}
         {seoContent && (
-          <section className="py-14 bg-white border-t border-gray-100">
-            <div className="max-w-4xl mx-auto px-6 md:px-8">
-              <h2 className="text-2xl md:text-3xl font-bold text-[#1F0B3F] mb-4 text-center font-display">
-                Why Choose Spinzo for {service.name} in Bangalore
+          <section className="py-14 bg-[#FAF8F3] border-t border-[#E4E8F0]">
+            <div className="max-w-4xl mx-auto px-5 md:px-8 text-center">
+              <h2 className="text-2xl sm:text-3xl font-extrabold text-[#08142C] mb-4 font-display">
+                Why Choose SpinZo for {service.name} in Bangalore
               </h2>
-              <p className="text-zinc-600 leading-relaxed max-w-3xl mx-auto">
+              <p className="text-[#3F4E6B] leading-relaxed max-w-3xl mx-auto text-[15px]">
                 {seoContent.seoParagraph}
               </p>
-              <div className="text-center mt-6">
-                <a href="/pricing" className="inline-flex items-center gap-1.5 text-sm font-semibold text-[#994BFF] hover:underline">
-                  View Full Rate Card &rarr; {service.price} &middot; Free Pickup
-                </a>
+              <div className="mt-6">
+                <Link href="/pricing" className="inline-flex items-center gap-1.5 text-sm font-bold text-[#0F52FF] hover:underline">
+                  View Full Rate Card ({service.price} · Free Pickup) →
+                </Link>
               </div>
             </div>
           </section>
         )}
 
-        {/* Speed Comparison Table — shared across all pages */}
-        <section className="py-14 bg-gradient-to-b from-purple-50/30 to-white border-y border-purple-100">
-          <div className="max-w-5xl mx-auto px-6 md:px-8 text-center">
-            <span className="inline-block text-sm font-bold uppercase tracking-widest text-[#994BFF] mb-3">
-              Speed Comparison
+        {/* Speed Comparison Table */}
+        <section className="py-16 bg-[#EDF5FF] border-y border-[#08142C]/6">
+          <div className="max-w-5xl mx-auto px-5 md:px-8 text-center">
+            <span className="inline-block font-spec text-[11px] font-bold uppercase tracking-[0.08em] text-[#0F52FF] bg-white px-3.5 py-1 rounded-full mb-3">
+              SPEED BENCHMARK
             </span>
-            <h2 className="text-2xl md:text-3xl font-bold text-[#1F0B3F] mb-2 font-display">
+            <h2 className="text-2xl sm:text-3xl font-extrabold text-[#08142C] mb-2 font-display">
               How Bangalore Laundry Services Compare
             </h2>
-            <p className="text-zinc-500 text-sm mb-8 max-w-xl mx-auto">
-              Pickup-to-delivery turnaround for standard {service.shortName.toLowerCase()}. Verified against public listings (Oct 2026).
+            <p className="text-[#3F4E6B] text-sm mb-8 max-w-xl mx-auto">
+              Pickup-to-delivery turnaround for {service.shortName.toLowerCase()}.
             </p>
-            <div className="overflow-x-auto">
-              <table className="w-full max-w-2xl mx-auto text-sm">
+            <div className="overflow-x-auto spinzo-card rounded-[24px] max-w-2xl mx-auto">
+              <table className="w-full text-sm bg-white">
                 <thead>
-                  <tr className="border-b-2 border-purple-200">
-                    <th className="py-3 px-4 text-left font-bold text-zinc-500 text-xs uppercase tracking-wider">Rank</th>
-                    <th className="py-3 px-4 text-left font-bold text-zinc-500 text-xs uppercase tracking-wider">Service</th>
-                    <th className="py-3 px-4 text-left font-bold text-zinc-500 text-xs uppercase tracking-wider">Pickup</th>
-                    <th className="py-3 px-4 text-left font-bold text-zinc-500 text-xs uppercase tracking-wider">Delivery</th>
+                  <tr className="bg-[#07142E] text-white">
+                    <th className="py-3.5 px-4 text-left font-bold text-xs uppercase tracking-wider">Rank</th>
+                    <th className="py-3.5 px-4 text-left font-bold text-xs uppercase tracking-wider">Service</th>
+                    <th className="py-3.5 px-4 text-left font-bold text-xs uppercase tracking-wider">Pickup</th>
+                    <th className="py-3.5 px-4 text-left font-bold text-xs uppercase tracking-wider">Delivery</th>
                   </tr>
                 </thead>
-                <tbody>
+                <tbody className="divide-y divide-[#E4E8F0]">
                   {SPEED.map((s) => (
                     <tr
                       key={s.name}
-                      className={`border-b border-gray-100 ${s.ours ? 'bg-purple-50 font-semibold' : ''}`}
+                      className={s.ours ? 'bg-[#EDF5FF] font-bold' : ''}
                     >
-                      <td className="py-3 px-4 text-zinc-400 text-xs">
+                      <td className="py-3 px-4 text-[#64748B] text-xs text-left">
                         {s.ours ? (
-                          <span className="inline-flex items-center justify-center w-6 h-6 rounded-full bg-[#994BFF] text-white text-xs font-bold">{s.rank}</span>
+                          <span className="inline-flex items-center justify-center w-6 h-6 rounded-full bg-[#0F52FF] text-white text-xs font-bold">{s.rank}</span>
                         ) : (s.rank)}
                       </td>
                       <td className="py-3 px-4 text-left">
-                        <span className={s.ours ? 'text-[#994BFF] font-bold' : 'text-zinc-700'}>{s.name}</span>
-                        {s.note && <span className="text-xs text-zinc-400 ml-1">({s.note})</span>}
+                        <span className={s.ours ? 'text-[#0F52FF] font-extrabold' : 'text-[#08142C]'}>{s.name}</span>
+                        {s.note && <span className="text-xs text-[#64748B] ml-1">({s.note})</span>}
                       </td>
-                      <td className="py-3 px-4 text-zinc-600">{s.pickup}</td>
-                      <td className="py-3 px-4">
-                        <span className={`font-semibold ${s.ours ? 'text-green-600' : 'text-zinc-600'}`}>{s.delivery}</span>
+                      <td className="py-3 px-4 text-[#3F4E6B] text-left">{s.pickup}</td>
+                      <td className="py-3 px-4 text-left">
+                        <span className={`font-bold ${s.ours ? 'text-[#059669]' : 'text-[#3F4E6B]'}`}>{s.delivery}</span>
                       </td>
                     </tr>
                   ))}
                 </tbody>
               </table>
             </div>
-            <p className="text-xs text-zinc-400 mt-6 max-w-lg mx-auto">
-              Spinzo is 4–20× faster than every on-demand laundry service in Bangalore.
-            </p>
           </div>
         </section>
 
         {/* Service areas */}
-        <section className="py-14 bg-purple-50/30">
-          <div className="max-w-7xl mx-auto px-6 md:px-8">
-            <h2 className="text-3xl font-bold text-[#1F0B3F] mb-2 text-center font-display">
+        <section className="py-16 bg-white">
+          <div className="max-w-7xl mx-auto px-5 md:px-8">
+            <h2 className="text-3xl font-extrabold text-[#08142C] mb-2 text-center font-display">
               {service.name} Near You
             </h2>
-            <p className="text-zinc-600 text-center mb-10 max-w-2xl mx-auto">
-              We provide express {service.shortName.toLowerCase()} across South Bangalore. Select your neighborhood for local pricing, pickup times, and doorstep delivery.
+            <p className="text-[#3F4E6B] text-center mb-10 max-w-2xl mx-auto text-sm sm:text-base">
+              Select your South Bangalore neighborhood for local pickup times and doorstep delivery.
             </p>
 
             <div className="max-w-4xl mx-auto space-y-6">
               <div>
-                <p className="text-xs font-bold uppercase tracking-wider text-[#994BFF] text-center mb-3">
-                  Dedicated {service.shortName} Express Hubs (30-min pickup)
+                <p className="font-spec text-[11px] font-bold uppercase tracking-[0.08em] text-[#0F52FF] text-center mb-3">
+                  DEDICATED {service.shortName.toUpperCase()} EXPRESS HUBS (30-MIN PICKUP)
                 </p>
                 <div className="flex flex-wrap justify-center gap-2.5">
                   {SERVICE_LOCATIONS.filter(l => CORE_SERVICE_AREAS.includes(l.slug)).map((l) => (
                     <Link
                       key={l.slug}
                       href={hasIntersectionPage(l.slug, service.slug) ? `/locations/${l.slug}/${service.slug}` : `/locations/${l.slug}`}
-                      className="px-4 py-2 rounded-full bg-white border border-purple-200 text-sm font-semibold text-zinc-800 hover:text-[#994BFF] hover:border-[#994BFF] hover:shadow-sm transition-all"
+                      className="px-4 py-2 rounded-full bg-[#EDF5FF] text-sm font-bold text-[#0F52FF] hover:bg-[#0F52FF] hover:text-white transition-all"
                     >
-                      {service.shortName} in {l.name} &rarr;
+                      {service.shortName} in {l.name} →
                     </Link>
                   ))}
                 </div>
               </div>
 
               <div>
-                <p className="text-xs font-bold uppercase tracking-wider text-zinc-400 text-center mb-3">
-                  Also Serving These South Bangalore Neighborhoods
+                <p className="font-spec text-[11px] font-bold uppercase tracking-[0.08em] text-[#64748B] text-center mb-3">
+                  ALSO SERVING THESE SOUTH BANGALORE NEIGHBORHOODS
                 </p>
                 <div className="flex flex-wrap justify-center gap-2">
                   {SERVICE_LOCATIONS.filter(l => !CORE_SERVICE_AREAS.includes(l.slug)).map((l) => (
                     <Link
                       key={l.slug}
                       href={`/locations/${l.slug}`}
-                      className="px-3.5 py-1.5 rounded-full bg-white/80 border border-zinc-200 text-xs font-medium text-zinc-600 hover:text-[#994BFF] hover:border-[#994BFF]/40 transition-all"
+                      className="px-3.5 py-1.5 rounded-full bg-[#FAF8F3] border border-[#E4E8F0] text-xs font-semibold text-[#3F4E6B] hover:text-[#0F52FF] hover:border-[#0F52FF] transition-all"
                     >
                       {l.name}
                     </Link>
@@ -404,16 +475,16 @@ export default async function ServicePage({ params }) {
 
         {/* Visible FAQs matching FAQPage JSON-LD */}
         {seoContent?.faq?.length > 0 && (
-          <section className="py-14 bg-white border-t border-purple-100/70">
-            <div className="max-w-3xl mx-auto px-6 md:px-8">
-              <h2 className="text-2xl md:text-3xl font-bold text-[#1F0B3F] mb-8 text-center font-display">
+          <section className="py-16 bg-[#FAF8F3] border-t border-[#E4E8F0]">
+            <div className="max-w-3xl mx-auto px-5 md:px-8">
+              <h2 className="text-2xl sm:text-3xl font-extrabold text-[#08142C] mb-8 text-center font-display">
                 {service.shortName} FAQs
               </h2>
               <div className="space-y-4">
                 {seoContent.faq.map((item) => (
-                  <div key={item.q} className="p-6 rounded-2xl bg-[#FAF7FF] border border-purple-100">
-                    <h3 className="text-base font-bold text-[#1F0B3F] mb-2">{item.q}</h3>
-                    <p className="text-sm text-zinc-700 leading-relaxed">{item.a}</p>
+                  <div key={item.q} className="spinzo-card rounded-[22px] p-6">
+                    <h3 className="text-base font-bold text-[#08142C] font-display mb-2">{item.q}</h3>
+                    <p className="text-sm text-[#3F4E6B] leading-relaxed">{item.a}</p>
                   </div>
                 ))}
               </div>
@@ -422,17 +493,17 @@ export default async function ServicePage({ params }) {
         )}
 
         {/* Other services */}
-        <section className="py-14 bg-white">
-          <div className="max-w-7xl mx-auto px-6 md:px-8 text-center">
-            <h2 className="text-2xl font-bold text-[#1F0B3F] mb-8 font-display">Explore our other services</h2>
-            <div className="flex flex-wrap justify-center gap-3">
+        <section className="py-14 bg-white border-t border-[#E4E8F0]">
+          <div className="max-w-7xl mx-auto px-5 md:px-8 text-center">
+            <h2 className="text-2xl font-extrabold text-[#08142C] mb-6 font-display">Explore our other services</h2>
+            <div className="flex flex-wrap justify-center gap-2.5">
               {SERVICES.filter((s) => s.slug !== service.slug).map((s) => (
                 <Link
                   key={s.slug}
                   href={`/services/${s.slug}`}
-                  className="px-5 py-2.5 bg-white rounded-full border border-zinc-200 text-zinc-700 hover:text-[#994BFF] hover:border-[#994BFF]/30 transition-all text-sm font-medium"
+                  className="px-4 py-2 bg-[#FAF8F3] rounded-full border border-[#E4E8F0] text-[#08142C] hover:bg-[#0F52FF] hover:text-white hover:border-[#0F52FF] transition-all text-xs sm:text-sm font-bold"
                 >
-                  {s.name} ({s.price})
+                  {s.shortName} ({s.price})
                 </Link>
               ))}
             </div>

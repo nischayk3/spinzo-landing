@@ -1,53 +1,105 @@
 "use client";
 import { useState, useEffect, useRef } from "react";
-import { motion, AnimatePresence, useInView } from "framer-motion";
+import Image from "next/image";
+import { motion, useMotionValue, useSpring, useTransform } from "framer-motion";
+import NumberFlow from "@number-flow/react";
+import { toast } from "sonner";
+import useEmblaCarousel from "embla-carousel-react";
+import AutoScroll from "embla-carousel-auto-scroll";
 import {
-  ArrowRight,
-  Star,
-  ShieldCheck,
-  Sparkles,
-  Check,
-  Copy,
-  Smartphone,
-  Truck,
-  Scale,
-  Droplets,
-  PackageCheck,
-  MapPin,
-} from "lucide-react";
-import { PhoneMockup } from "./PhoneMockup";
+  ArrowRightIcon,
+  CheckIcon,
+  CopyIcon,
+  DeviceMobileIcon,
+  StarIcon,
+  MapPinIcon,
+  SparkleIcon,
+  TimerIcon,
+  ScalesIcon,
+  ShieldCheckIcon,
+} from "@phosphor-icons/react";
 import { useTrackedUrl } from "../lib/useTrackedUrl";
-import { trackBookingConversion } from "../lib/deviceRouting";
+import { trackBookingConversion, trackCouponCopy } from "../lib/deviceRouting";
 import { HERO_AREAS, DEFAULT_INTENT, resolveHeroContext } from "../lib/intentMatch";
+import { HydroWaveCanvas } from "./HydroWaveCanvas";
+import { Magnetic, SPRING_SNAPPY, STUDIO_EASE } from "./MotionPrimitives";
 
-const MARQUEE_ITEMS = [
-  "Koramangala",
-  "1 Order = 1 Machine",
-  "BTM Layout",
-  "RO-Softened Water",
-  "HSR Layout",
-  "Live Doorstep Weighing",
-  "Jayanagar",
-  "Zero Prepaid Wallet Traps",
-  "JP Nagar",
-  "2× Garment Protection",
-  "Silk Board Hub",
-  "Express 6–8 Hrs",
-  "Bellandur",
-  "Standard 12–24 Working Hrs",
+const TRUST_MARQUEE = [
+  { label: "1 Order = 1 Dedicated Solo Drum", accent: "text-[#0F52FF]" },
+  { label: "Reclaim 4+ Hours Every Weekend", accent: "text-[#059669]" },
+  { label: "Live Digital Weighing at Your Door", accent: "text-[#0F52FF]" },
+  { label: "6–8 Hour Same-Day Express Return", accent: "text-[#D97706]" },
+  { label: "Crisp Hangers or Ready-to-Wear Fold", accent: "text-[#059669]" },
+  { label: "Pay Per Order · Zero Wallet Lock-In", accent: "text-[#0F52FF]" },
+  { label: "BTM · HSR · Koramangala · Kudlu · Jayanagar · JP Nagar", accent: "text-[#08142C]" },
 ];
+
+function getIstReturnPreview() {
+  try {
+    const now = new Date();
+    const utcMs = now.getTime() + now.getTimezoneOffset() * 60000;
+    const istNow = new Date(utcMs + 5.5 * 3600000);
+    const hour = istNow.getHours();
+    if (hour >= 8 && hour < 15) {
+      const target = new Date(istNow.getTime() + 7 * 3600000);
+      const formatted = target.toLocaleTimeString("en-IN", {
+        hour: "numeric",
+        minute: "2-digit",
+        hour12: true,
+      });
+      return `Book now · Hanging crisp by ~${formatted} today`;
+    }
+    if (hour >= 15 && hour < 22) {
+      return "Evening pickup open · Fresh on your doorstep tomorrow morning";
+    }
+    return "Hub opens 8:00 AM · Reserve the first South Bangalore pickup run";
+  } catch {
+    return "30-min doorstep pickup · 6–8 hr express return";
+  }
+}
 
 export const HeroSection = () => {
   const [copied, setCopied] = useState(false);
-  const [stageIdx, setStageIdx] = useState(0);
-  const [paused, setPaused] = useState(false);
-  const [selectedAreaSlug, setSelectedAreaSlug] = useState(null);
+  const [selectedAreaSlug, setSelectedAreaSlug] = useState("btm-layout");
   const [heroIntent, setHeroIntent] = useState(DEFAULT_INTENT);
-  const heroRef = useRef(null);
-  const inView = useInView(heroRef, { amount: 0.2 });
+  const [returnPreview, setReturnPreview] = useState(
+    "30-min doorstep pickup · 6–8 hr express return"
+  );
 
-  // Dynamic Google Ads message-match (?utm_term=, ?q=, ?area=)
+  const visualCardRef = useRef(null);
+  const mouseX = useMotionValue(0);
+  const mouseY = useMotionValue(0);
+  const cardRotateX = useSpring(useTransform(mouseY, [-0.5, 0.5], [4, -4]), {
+    stiffness: 200,
+    damping: 26,
+  });
+  const cardRotateY = useSpring(useTransform(mouseX, [-0.5, 0.5], [-5, 5]), {
+    stiffness: 200,
+    damping: 26,
+  });
+  const badgeX = useSpring(useTransform(mouseX, [-0.5, 0.5], [-10, 10]), {
+    stiffness: 180,
+    damping: 24,
+  });
+  const badgeY = useSpring(useTransform(mouseY, [-0.5, 0.5], [-8, 8]), {
+    stiffness: 180,
+    damping: 24,
+  });
+
+  const [emblaRef] = useEmblaCarousel(
+    { loop: true, dragFree: true, align: "start" },
+    [
+      AutoScroll({
+        speed: 0.9,
+        stopOnInteraction: false,
+        stopOnMouseEnter: true,
+      }),
+    ]
+  );
+
+  // Dynamic Google Ads message-match (?utm_term=, ?q=, ?area=) + IST express clock
   useEffect(() => {
+    setReturnPreview(getIstReturnPreview());
     if (typeof window === "undefined") return;
     const { intent, areaSlug } = resolveHeroContext(window.location.search);
     setHeroIntent(intent);
@@ -65,70 +117,25 @@ export const HeroSection = () => {
     }
   }, []);
 
-  const selectedArea = HERO_AREAS.find((a) => a.slug === selectedAreaSlug) || null;
+  const selectedArea =
+    HERO_AREAS.find((a) => a.slug === selectedAreaSlug) || HERO_AREAS[0];
+  const etaMinutes = parseInt(selectedArea?.shortEta, 10) || 22;
 
-  const webAppUrl = useTrackedUrl(
-    "https://spinzo.in/",
-    selectedArea
-      ? { area: selectedArea.slug, intent: heroIntent.id }
-      : { intent: heroIntent.id }
+  const webAppUrl = useTrackedUrl("https://spinzo.in/", {
+    area: selectedArea.slug,
+    intent: heroIntent.id,
+    coupon: "SPINZO300",
+  });
+  const appDownloadUrl = useTrackedUrl(
+    "https://spinzonow.onelink.me/SVxb/89uz4xf3",
+    {
+      deep_link_value: "SPINZO300",
+      af_adset: selectedArea.slug,
+    }
   );
-  const appDownloadUrl = useTrackedUrl("https://spinzonow.onelink.me/SVxb/89uz4xf3");
-
-  const liveStages = [
-    {
-      id: "pickup",
-      label: "Pickup",
-      icon: Truck,
-      status: selectedArea
-        ? `Rider active in ${selectedArea.name} · ~${selectedArea.eta} away`
-        : "Rider Rohit assigned · 18–25 mins away",
-      detail: selectedArea
-        ? `Free doorstep pickup across ${selectedArea.name} · Zero surge fees`
-        : "Dispatched from Silk Board Hub · Free doorstep pickup",
-      metric: selectedArea ? selectedArea.eta : "30 min max",
-      progress: 25,
-    },
-    {
-      id: "weigh",
-      label: "Door Weigh",
-      icon: Scale,
-      status: "Weighed live right at your flat door",
-      detail: "Calibrated digital scale · Zero mystery warehouse weights",
-      metric: "100% live",
-      progress: 50,
-    },
-    {
-      id: "wash",
-      label: "Solo RO Wash",
-      icon: Droplets,
-      status: "Dedicated Drum #4 · RO-softened water",
-      detail: "Zero mixing with strangers' clothes · pH-neutral bio detergent",
-      metric: "0% mixing",
-      progress: 75,
-    },
-    {
-      id: "deliver",
-      label: "At Door",
-      icon: PackageCheck,
-      status: "Crisp, folded & back at your doorstep",
-      detail: "Express 6–8 hrs guaranteed · Standard 12–24 working hrs",
-      metric: "2× cover",
-      progress: 100,
-    },
-  ];
-
-  useEffect(() => {
-    if (!inView || paused) return;
-    const timer = setInterval(() => {
-      setStageIdx((prev) => (prev + 1) % 4);
-    }, 3400);
-    return () => clearInterval(timer);
-  }, [inView, paused]);
 
   const handleSelectArea = (area) => {
     setSelectedAreaSlug(area.slug);
-    setStageIdx(0);
     try {
       sessionStorage.setItem("spinzo_selected_area", area.slug);
       if (typeof window !== "undefined" && typeof window.gtag === "function") {
@@ -143,289 +150,317 @@ export const HeroSection = () => {
     }
   };
 
-  const handleCopyCode = async (e) => {
+  const handleCopyCode = () => {
     if (typeof navigator !== "undefined" && navigator.clipboard) {
       navigator.clipboard.writeText("SPINZO300").catch(() => {});
     }
+    trackCouponCopy("SPINZO300", "hero_docket");
     setCopied(true);
+    toast.success("Code SPINZO300 copied — welcome perk auto-applied at checkout.");
     setTimeout(() => setCopied(false), 2400);
-
-    try {
-      const rect = e.currentTarget.getBoundingClientRect();
-      const x = (rect.left + rect.width / 2) / window.innerWidth;
-      const y = (rect.top + rect.height / 2) / window.innerHeight;
-      const confetti = (await import("canvas-confetti")).default;
-      confetti({
-        particleCount: 32,
-        spread: 55,
-        startVelocity: 24,
-        scalar: 0.75,
-        origin: { x, y },
-        colors: ["#994BFF", "#C89BFF", "#34D399", "#FBBF24", "#FFFFFF"],
-        disableForReducedMotion: true,
-      });
-    } catch {
-      // Confetti is progressive enhancement
-    }
   };
 
-  const activeStage = liveStages[stageIdx];
-  const StageIcon = activeStage.icon;
+  const handleVisualMove = (e) => {
+    const rect = visualCardRef.current?.getBoundingClientRect();
+    if (!rect) return;
+    mouseX.set((e.clientX - rect.left) / rect.width - 0.5);
+    mouseY.set((e.clientY - rect.top) / rect.height - 0.5);
+  };
 
-  const primaryCtaText = selectedArea
-    ? `Book ${selectedArea.eta} Pickup in ${selectedArea.name}`
-    : `${heroIntent.ctaPrefix} · 30-Min Pickup`;
+  const handleVisualLeave = () => {
+    mouseX.set(0);
+    mouseY.set(0);
+  };
 
   return (
     <section
-      ref={heroRef}
       id="hero"
-      className="relative overflow-hidden bg-[#0D051B] text-white pt-20 pb-0 sm:pt-24 lg:pt-28"
+      className="relative overflow-hidden bg-[#FAF8F3] text-[#08142C]"
     >
-      {/* Subtle 60fps CSS Aurora Ambient Glows */}
-      <div className="absolute -top-24 left-1/2 -translate-x-1/2 w-[540px] h-[340px] bg-[#994BFF]/28 rounded-full blur-3xl pointer-events-none animate-aurora will-change-transform" />
-      <div className="absolute bottom-16 right-0 w-[300px] h-[300px] bg-fuchsia-600/18 rounded-full blur-3xl pointer-events-none" />
+      {/* Interactive 60fps Silk Hydro-Wave Backdrop */}
+      <HydroWaveCanvas
+        variant="light"
+        className="absolute inset-0 w-full h-full opacity-95"
+      />
 
-      <div className="max-w-7xl mx-auto px-5 md:px-8 w-full relative z-10 pb-10 sm:pb-14 lg:pb-18">
-        <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-12 items-center">
-          {/* Left Column: High-Converting Mobile-First Hero */}
+      {/* Subtle warm sunlight radial glow top-left */}
+      <div
+        aria-hidden="true"
+        className="pointer-events-none absolute -top-28 -left-24 w-[520px] h-[520px] rounded-full bg-[radial-gradient(circle,rgba(255,179,36,0.16)_0%,rgba(250,248,243,0)_68%)]"
+      />
+      {/* Cool fresh hydro glow right */}
+      <div
+        aria-hidden="true"
+        className="pointer-events-none absolute top-16 -right-24 w-[560px] h-[560px] rounded-full bg-[radial-gradient(circle,rgba(15,82,255,0.12)_0%,rgba(250,248,243,0)_68%)]"
+      />
+
+      <div className="relative z-10 max-w-7xl mx-auto px-5 md:px-8 pt-3 pb-10 sm:pt-5 sm:pb-12 lg:pt-6 lg:pb-14">
+        {/* Live IST Express Ribbon */}
+        <motion.div
+          initial={{ opacity: 0, y: 12 }}
+          animate={{ opacity: 1, y: 0 }}
+          transition={{ duration: 0.55, ease: STUDIO_EASE }}
+          className="inline-flex flex-wrap items-center gap-2.5 px-3.5 py-1.5 rounded-full bg-white/90 backdrop-blur-md shadow-[0_4px_16px_-4px_rgba(7,20,46,0.08),0_0_0_1px_rgba(15,82,255,0.10)] mb-4 sm:mb-5"
+        >
+          <span className="relative flex h-2.5 w-2.5">
+            <span className="animate-ping absolute inline-flex h-full w-full rounded-full bg-[#10E5B2] opacity-80" />
+            <span className="relative inline-flex rounded-full h-2.5 w-2.5 bg-[#059669]" />
+          </span>
+          <span className="text-xs sm:text-[13px] font-bold text-[#08142C]">
+            {returnPreview}
+          </span>
+        </motion.div>
+
+        {/* 7 : 5 Asymmetric Editorial + Kinetic Showcase */}
+        <div className="grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-12 items-center">
+          {/* Left Column (7 cols): Expressive Headline + Live Neighborhood Dispatch Widget + Tactile CTA */}
           <div className="lg:col-span-7 text-left">
-            {/* Dynamic Eyebrow Pill */}
-            <div className="inline-flex items-center gap-2 rounded-full bg-white/[0.07] border border-white/15 backdrop-blur-md px-3.5 py-1.5 text-xs font-semibold text-purple-100 mb-4">
-              <span className="w-2 h-2 rounded-full bg-emerald-400 animate-pulse" />
-              <span>{heroIntent.eyebrow}</span>
-              <span className="text-white/25">·</span>
-              <span className="inline-flex items-center gap-1 text-amber-300">
-                <Star className="w-3.5 h-3.5 fill-amber-300 text-amber-300" />
-                4.8
+            <h1 className="text-[38px] sm:text-[50px] lg:text-[60px] font-extrabold tracking-[-0.04em] leading-[0.98] text-[#08142C] font-display mb-3.5">
+              <span className="block overflow-hidden pb-1">
+                <motion.span
+                  className="block"
+                  initial={{ y: "105%" }}
+                  animate={{ y: "0%" }}
+                  transition={{ duration: 0.72, ease: STUDIO_EASE }}
+                >
+                  Fresh clothes in hours,
+                </motion.span>
               </span>
-            </div>
-
-            {/* Iconic Non-Cliché H1 (Instant SSR LCP) */}
-            <h1 className="text-[31px] sm:text-5xl lg:text-[56px] font-bold tracking-[-0.03em] leading-[1.06] text-white mb-3.5 font-display">
-              Laundry you&apos;d actually trust
-              <br />
-              with your{" "}
-              <span className="bg-gradient-to-r from-[#C89BFF] via-[#A965FF] to-[#F0D9FF] bg-clip-text text-transparent">
-                good clothes.
+              <span className="block overflow-hidden pb-1">
+                <motion.span
+                  className="block"
+                  initial={{ y: "105%" }}
+                  animate={{ y: "0%" }}
+                  transition={{ duration: 0.72, delay: 0.08, ease: STUDIO_EASE }}
+                >
+                  <em className="font-editorial font-normal italic text-[#0F52FF] tracking-[-0.01em] pr-1">
+                    never
+                  </em>{" "}
+                  mixed with a stranger&apos;s.
+                </motion.span>
               </span>
             </h1>
 
-            <p className="text-[14px] sm:text-[17px] text-purple-100/80 leading-relaxed max-w-xl mb-5">
+            <motion.p
+              initial={{ opacity: 0, y: 14 }}
+              animate={{ opacity: 1, y: 0 }}
+              transition={{ duration: 0.65, delay: 0.16, ease: STUDIO_EASE }}
+              className="text-[15.5px] sm:text-[17px] text-[#3F4E6B] leading-[1.56] max-w-[54ch] mb-5"
+            >
               {heroIntent.subhead}
-            </p>
+            </motion.p>
 
-            {/* 1-Tap South Bangalore Neighborhood Selector (Instant Coverage & ETA Confirmation) */}
-            <div className="mb-4 max-w-xl">
-              <div className="flex items-center justify-between gap-2 mb-2">
-                <span className="inline-flex items-center gap-1.5 text-[11px] font-bold uppercase tracking-wider text-purple-200/80">
-                  <MapPin className="w-3.5 h-3.5 text-[#C89BFF]" />
-                  Tap your area for live rider ETA
+            {/* Tactile Interactive South Bangalore Neighborhood Selector */}
+            <motion.div
+              initial={{ opacity: 0, y: 16 }}
+              animate={{ opacity: 1, y: 0 }}
+              transition={{ duration: 0.65, delay: 0.22, ease: STUDIO_EASE }}
+              className="spinzo-card rounded-[24px] p-3.5 sm:p-4 max-w-xl mb-4"
+            >
+              <div className="flex flex-wrap items-center justify-between gap-2 pb-2.5 mb-3 border-b border-[#E4E8F0]">
+                <span className="inline-flex items-center gap-1.5 text-xs font-bold text-[#08142C]">
+                  <MapPinIcon size={16} weight="duotone" className="text-[#0F52FF]" />
+                  <span>Choose your neighborhood for live pickup ETA</span>
                 </span>
-                {selectedArea && (
-                  <span className="inline-flex items-center gap-1 text-[11px] font-bold text-emerald-300">
-                    <span className="w-1.5 h-1.5 rounded-full bg-emerald-400 animate-pulse" />
-                    Active · Free pickup
-                  </span>
-                )}
+                <span className="inline-flex items-center gap-1.5 font-spec text-[11px] font-bold text-[#064E3B] bg-[#D1FAE5] px-2.5 py-0.5 rounded-full">
+                  <TimerIcon size={13} weight="bold" />
+                  <NumberFlow value={etaMinutes} suffix=" min" />
+                </span>
               </div>
-              <div className="flex gap-2 overflow-x-auto no-scrollbar snap-x pb-1">
+
+              <div className="grid grid-cols-2 sm:grid-cols-4 gap-2">
                 {HERO_AREAS.map((area) => {
-                  const isActive = selectedAreaSlug === area.slug;
+                  const isActive = selectedArea.slug === area.slug;
                   return (
                     <button
                       key={area.slug}
                       type="button"
+                      aria-pressed={isActive}
                       onClick={() => handleSelectArea(area)}
-                      className={`snap-start shrink-0 inline-flex items-center gap-1.5 px-3 py-2 rounded-xl text-xs font-bold border transition-all duration-150 cursor-pointer ${
+                      className={`relative px-3 py-2.5 rounded-[14px] text-left transition-colors ${
                         isActive
-                          ? "bg-[#994BFF] border-[#C89BFF] text-white shadow-md shadow-purple-900/50"
-                          : "bg-white/[0.06] border-white/15 text-purple-100 hover:bg-white/[0.12]"
+                          ? "text-white"
+                          : "bg-[#FAF8F3] text-[#08142C] hover:bg-[#EDF5FF]"
                       }`}
                     >
-                      <span>{area.name}</span>
-                      <span
-                        className={`text-[10px] px-1.5 py-0.5 rounded-md ${
-                          isActive ? "bg-white/20 text-white" : "bg-white/10 text-purple-200"
-                        }`}
-                      >
-                        {area.shortEta}
+                      {isActive && (
+                        <motion.span
+                          layoutId="hero-area-pill"
+                          transition={SPRING_SNAPPY}
+                          className="absolute inset-0 rounded-[14px] bg-gradient-to-br from-[#2563FF] to-[#0038D6] shadow-[0_6px_16px_-4px_rgba(15,82,255,0.5)]"
+                        />
+                      )}
+                      <span className="relative z-10 flex items-center justify-between gap-1">
+                        <span className="text-xs font-bold truncate">{area.name}</span>
+                        <span
+                          className={`font-spec text-[10px] font-semibold shrink-0 ${
+                            isActive ? "text-[#10E5B2]" : "text-[#475569]"
+                          }`}
+                        >
+                          {area.shortEta}
+                        </span>
                       </span>
                     </button>
                   );
                 })}
               </div>
-            </div>
+            </motion.div>
 
-            {/* Single Personalized High-Impact Primary CTA */}
-            <div className="max-w-lg mb-3.5">
-              <motion.a
-                href={webAppUrl}
-                target="_blank"
-                rel="noopener noreferrer"
-                onClick={() =>
-                  trackBookingConversion("Hero Schedule Pickup Primary", {
-                    area: selectedArea?.slug || "unselected",
-                    intent: heroIntent.id,
-                  })
-                }
-                whileTap={{ scale: 0.97 }}
-                className="w-full inline-flex items-center justify-center gap-2 rounded-2xl px-6 py-4 text-[15px] sm:text-base font-bold text-white bg-[#994BFF] hover:bg-[#A862FF] shadow-[0_14px_34px_-8px_rgba(153,75,255,0.65)] transition-colors duration-200"
-              >
-                <span>{primaryCtaText}</span>
-                <ArrowRight className="w-4 h-4 shrink-0" />
-              </motion.a>
-            </div>
-
-            {/* Compact Single-Row Utility Strip: SPINZO300 Confetti Chip + Get the App */}
-            <div className="max-w-lg flex items-center justify-between gap-2 rounded-2xl bg-white/[0.05] border border-white/12 px-3.5 py-2 mb-6">
-              <div className="flex items-center gap-2 min-w-0">
-                <Sparkles className="w-3.5 h-3.5 text-amber-300 shrink-0" />
-                <span className="text-xs text-purple-100 whitespace-nowrap">
-                  <strong className="text-white">₹300 off</strong>
-                  <span className="hidden sm:inline"> first order</span>
-                </span>
-                <motion.button
-                  type="button"
-                  whileTap={{ scale: 0.94 }}
-                  onClick={handleCopyCode}
-                  className="inline-flex items-center gap-1 px-2.5 py-1 rounded-lg bg-[#994BFF]/35 hover:bg-[#994BFF]/50 border border-[#C89BFF]/45 text-[11px] font-bold text-white transition-colors cursor-pointer shrink-0"
-                  aria-label="Copy promo code SPINZO300"
-                >
-                  <span>{copied ? "Copied!" : "SPINZO300"}</span>
-                  {copied ? (
-                    <Check className="w-3 h-3 text-emerald-300" />
-                  ) : (
-                    <Copy className="w-3 h-3" />
-                  )}
-                </motion.button>
-              </div>
-              <a
-                href={appDownloadUrl}
-                target="_blank"
-                rel="noopener noreferrer"
-                data-appsflyer-link="true"
-                onClick={() => trackBookingConversion("Hero Download App Inline")}
-                className="store-download-btn inline-flex items-center gap-1 text-xs font-bold text-[#C89BFF] hover:text-white transition-colors whitespace-nowrap shrink-0 pl-2 border-l border-white/15"
-              >
-                <Smartphone className="w-3.5 h-3.5" />
-                <span>Get App</span>
-              </a>
-            </div>
-
-            {/* Interactive Live Order Journey Card (iOS Live-Activity Aesthetic) */}
-            <div
-              className="rounded-3xl bg-white/[0.06] border border-white/15 backdrop-blur-md p-4 sm:p-5 max-w-xl shadow-[0_20px_50px_-20px_rgba(0,0,0,0.6)]"
-              onMouseEnter={() => setPaused(true)}
-              onMouseLeave={() => setPaused(false)}
+            {/* Primary Magnetic Cobalt CTA + First-Order Ticket + Native App */}
+            <motion.div
+              initial={{ opacity: 0, y: 16 }}
+              animate={{ opacity: 1, y: 0 }}
+              transition={{ duration: 0.65, delay: 0.28, ease: STUDIO_EASE }}
+              className="max-w-xl space-y-3.5"
             >
-              <div className="grid grid-cols-4 gap-1 p-1 rounded-2xl bg-black/30 border border-white/10 mb-3.5">
-                {liveStages.map((stage, i) => {
-                  const isActive = i === stageIdx;
-                  return (
-                    <button
-                      key={stage.id}
-                      type="button"
-                      onClick={() => {
-                        setStageIdx(i);
-                        setPaused(true);
-                      }}
-                      className={`relative py-2 px-1 rounded-xl text-[11px] sm:text-xs font-bold transition-colors cursor-pointer ${
-                        isActive ? "text-white" : "text-purple-200/65 hover:text-white"
-                      }`}
-                    >
-                      {isActive && (
-                        <motion.span
-                          layoutId="hero-stage-pill"
-                          transition={{ type: "spring", stiffness: 360, damping: 30 }}
-                          className="absolute inset-0 rounded-xl bg-[#994BFF] shadow-md shadow-purple-900/40"
-                        />
-                      )}
-                      <span className="relative z-10">{stage.label}</span>
-                    </button>
-                  );
-                })}
+              <div className="flex flex-col sm:flex-row items-stretch sm:items-center gap-3">
+                <Magnetic className="flex-1">
+                  <a
+                    href={webAppUrl}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    onClick={() =>
+                      trackBookingConversion("Hero Schedule Pickup Primary", {
+                        area: selectedArea.slug,
+                        intent: heroIntent.id,
+                      })
+                    }
+                    className="spinzo-btn-primary w-full inline-flex items-center justify-center gap-2.5 rounded-full px-7 py-4 text-[15.5px] font-bold"
+                  >
+                    <span>
+                      Schedule {selectedArea.eta} Pickup in {selectedArea.name}
+                    </span>
+                    <ArrowRightIcon size={18} weight="bold" className="shrink-0" />
+                  </a>
+                </Magnetic>
               </div>
 
-              <AnimatePresence mode="wait">
-                <motion.div
-                  key={`${activeStage.id}-${selectedAreaSlug || "default"}`}
-                  initial={{ opacity: 0, y: 6 }}
-                  animate={{ opacity: 1, y: 0 }}
-                  exit={{ opacity: 0, y: -6 }}
-                  transition={{ duration: 0.2 }}
-                  className="flex items-start justify-between gap-3 mb-3.5"
+              <div className="flex flex-wrap items-center justify-between gap-3 pt-1">
+                {/* Tactile Coupon Ticket (Zero Rupee Price Figures) */}
+                <button
+                  type="button"
+                  onClick={handleCopyCode}
+                  aria-label="Copy first-order promo code SPINZO300"
+                  className="group inline-flex items-center gap-2.5 px-3.5 py-2 rounded-full bg-white shadow-[0_2px_10px_-2px_rgba(7,20,46,0.08),0_0_0_1px_rgba(15,82,255,0.16)] hover:shadow-[0_4px_14px_-2px_rgba(15,82,255,0.22),0_0_0_1px_rgba(15,82,255,0.32)] transition-all"
                 >
-                  <div className="flex items-start gap-3 min-w-0">
-                    <div className="w-10 h-10 rounded-2xl bg-[#994BFF]/25 border border-[#C89BFF]/35 flex items-center justify-center shrink-0 text-[#DFC2FF]">
-                      <StageIcon className="w-5 h-5" />
-                    </div>
-                    <div className="min-w-0">
-                      <p className="text-sm sm:text-[15px] font-bold text-white leading-snug">
-                        {activeStage.status}
+                  <SparkleIcon size={15} weight="duotone" className="text-[#FFB324]" />
+                  <span className="font-spec text-[11px] font-semibold uppercase tracking-[0.05em] text-[#3F4E6B]">
+                    FIRST-ORDER CODE:
+                  </span>
+                  <span className="font-spec text-xs font-bold text-[#0F52FF]">
+                    {copied ? "COPIED!" : "SPINZO300"}
+                  </span>
+                  {copied ? (
+                    <CheckIcon size={14} weight="bold" className="text-[#059669]" />
+                  ) : (
+                    <CopyIcon size={14} className="text-[#64748B] group-hover:text-[#0F52FF]" />
+                  )}
+                </button>
+
+                {/* Native App Link */}
+                <a
+                  href={appDownloadUrl}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  data-appsflyer-link="true"
+                  onClick={() => trackBookingConversion("Hero Download App Inline")}
+                  className="store-download-btn inline-flex items-center gap-1.5 text-xs sm:text-[13px] font-bold text-[#08142C] hover:text-[#0F52FF] transition-colors"
+                >
+                  <DeviceMobileIcon size={17} weight="duotone" className="text-[#0F52FF]" />
+                  <span>Get SpinZo App (iOS &amp; Android) →</span>
+                </a>
+              </div>
+            </motion.div>
+          </div>
+
+          {/* Right Column (5 cols): Dimensional Sunlit Photography + Floating Telemetry Pills */}
+          <motion.div
+            ref={visualCardRef}
+            onPointerMove={handleVisualMove}
+            onPointerLeave={handleVisualLeave}
+            initial={{ opacity: 0, scale: 0.96, y: 20 }}
+            animate={{ opacity: 1, scale: 1, y: 0 }}
+            transition={{ duration: 0.8, delay: 0.14, ease: STUDIO_EASE }}
+            style={{ perspective: 1100 }}
+            className="lg:col-span-5 relative"
+          >
+            <motion.div
+              style={{ rotateX: cardRotateX, rotateY: cardRotateY }}
+              className="relative rounded-[34px] p-3 bg-white shadow-[0_28px_64px_-16px_rgba(7,20,46,0.22),0_0_0_1px_rgba(15,82,255,0.08)]"
+            >
+              <div className="relative aspect-[4/4.35] w-full rounded-[24px] overflow-hidden bg-[#EDF5FF]">
+                <Image
+                  src="/images/hero-doorstep.jpg"
+                  alt="Freshly laundered and steam-pressed cotton shirts on wooden hangers beside a structured canvas laundry bag at a sunlit South Bangalore apartment doorway"
+                  fill
+                  preload={true}
+                  sizes="(max-width: 1024px) 100vw, 42vw"
+                  className="object-cover"
+                />
+                {/* Soft sunlit vignette at bottom edge for legibility */}
+                <div className="pointer-events-none absolute inset-x-0 bottom-0 h-24 bg-gradient-to-t from-[#07142E]/55 via-[#07142E]/10 to-transparent" />
+
+                {/* Bottom Inside-Frame Live Custody Strip */}
+                <div className="absolute inset-x-3.5 bottom-3.5 rounded-[18px] bg-white/94 backdrop-blur-md p-3.5 shadow-[0_12px_28px_-6px_rgba(7,20,46,0.24)] flex items-center justify-between gap-3">
+                  <div className="flex items-center gap-2.5">
+                    <span className="w-9 h-9 rounded-[12px] bg-[#0F52FF] text-white flex items-center justify-center shrink-0">
+                      <ScalesIcon size={19} weight="duotone" />
+                    </span>
+                    <div>
+                      <p className="text-xs font-extrabold text-[#08142C] leading-tight">
+                        Weighed Live at Your Door
                       </p>
-                      <p className="text-xs text-purple-200/80 mt-0.5 leading-relaxed">
-                        {activeStage.detail}
+                      <p className="font-spec text-[10.5px] text-[#3F4E6B] mt-0.5">
+                        1 ORDER = 1 SOLO DRUM · ZERO MIX-UPS
                       </p>
                     </div>
                   </div>
-                  <span className="px-2.5 py-1 rounded-full bg-emerald-500/15 border border-emerald-400/30 text-[11px] font-bold text-emerald-300 whitespace-nowrap shrink-0">
-                    {activeStage.metric}
+                  <span className="shrink-0 inline-flex items-center gap-1 px-2.5 py-1 rounded-full bg-[#D1FAE5] text-[#064E3B] font-spec text-[10px] font-bold">
+                    <ShieldCheckIcon size={13} weight="fill" />
+                    2X COVER
                   </span>
-                </motion.div>
-              </AnimatePresence>
-
-              <div className="h-1.5 w-full rounded-full bg-white/10 overflow-hidden">
-                <motion.div
-                  className="h-full bg-gradient-to-r from-[#994BFF] via-[#C89BFF] to-emerald-400 rounded-full origin-left"
-                  animate={{ scaleX: activeStage.progress / 100 }}
-                  transition={{ type: "spring", stiffness: 260, damping: 28 }}
-                />
-              </div>
-            </div>
-          </div>
-
-          {/* Right Column: Desktop 3-Phone Titanium Showcase */}
-          <div className="hidden lg:flex lg:col-span-5 justify-center items-center relative overflow-visible">
-            <div className="relative">
-              <PhoneMockup />
-
-              <div className="absolute -left-10 top-10 z-40 bg-white text-[#120624] rounded-2xl px-4 py-3 shadow-2xl flex items-center gap-3">
-                <div className="w-9 h-9 rounded-xl bg-emerald-50 text-emerald-600 flex items-center justify-center">
-                  <Droplets className="w-5 h-5" />
                 </div>
+              </div>
+
+              {/* Single Refined Floating Social Proof Pill */}
+              <motion.div
+                style={{ x: badgeX, y: badgeY }}
+                className="hidden sm:flex items-center gap-2.5 absolute -top-4 -left-5 px-4 py-2.5 rounded-2xl bg-[#07142E] text-white shadow-[0_16px_32px_-8px_rgba(7,20,46,0.45),0_0_0_1px_rgba(255,255,255,0.12)]"
+              >
+                <span className="w-8 h-8 rounded-xl bg-[#FFB324]/18 text-[#FFB324] flex items-center justify-center">
+                  <StarIcon size={18} weight="fill" />
+                </span>
                 <div>
-                  <p className="text-[11px] font-medium text-zinc-500">Water Quality</p>
-                  <p className="text-sm font-bold">100% RO-Softened</p>
+                  <div className="font-spec text-[10px] uppercase tracking-[0.08em] text-[#94A3B8]">
+                    SOUTH BENGALURU
+                  </div>
+                  <div className="font-spec text-xs font-bold text-white flex items-center gap-1.5">
+                    <span>10,000+ FRESH LOADS</span>
+                    <span className="w-1.5 h-1.5 rounded-full bg-[#10E5B2]" />
+                  </div>
                 </div>
-              </div>
-
-              <div className="absolute -right-6 bottom-16 z-40 bg-[#1B0B36]/95 backdrop-blur-md border border-white/15 text-white rounded-2xl px-4 py-3 shadow-2xl flex items-center gap-3">
-                <div className="w-9 h-9 rounded-xl bg-[#994BFF] text-white flex items-center justify-center">
-                  <ShieldCheck className="w-5 h-5" />
-                </div>
-                <div>
-                  <p className="text-[11px] font-medium text-purple-200">Zero Mixing</p>
-                  <p className="text-sm font-bold">1 Order = 1 Machine</p>
-                </div>
-              </div>
-            </div>
-          </div>
+              </motion.div>
+            </motion.div>
+          </motion.div>
         </div>
       </div>
 
-      {/* Zero-JS Infinite South Bangalore & Hygiene Marquee */}
-      <div className="border-t border-white/10 bg-white/[0.03] py-3.5 overflow-hidden marquee-mask">
-        <div className="flex w-max animate-marquee will-change-transform">
-          {[...MARQUEE_ITEMS, ...MARQUEE_ITEMS].map((item, idx) => (
-            <span
-              key={`${item}-${idx}`}
-              className="inline-flex items-center gap-3 px-4 text-xs sm:text-sm font-semibold text-purple-100/80 whitespace-nowrap"
-            >
-              <span className="w-1.5 h-1.5 rounded-full bg-[#994BFF]" />
-              {item}
-            </span>
-          ))}
+      {/* Embla Auto-Scroll Smooth Trust Marquee */}
+      <div className="relative z-10 border-y border-[#08142C]/8 bg-white/85 backdrop-blur-sm py-3.5 overflow-hidden marquee-mask">
+        <div ref={emblaRef} className="overflow-hidden">
+          <div className="flex">
+            {[...TRUST_MARQUEE, ...TRUST_MARQUEE].map((item, idx) => (
+              <div
+                key={`${item.label}-${idx}`}
+                className="flex-[0_0_auto] inline-flex items-center gap-5 px-5 whitespace-nowrap"
+              >
+                <span className="w-1.5 h-1.5 rounded-full bg-[#0F52FF]" />
+                <span className={`text-xs sm:text-[13px] font-bold tracking-[-0.01em] ${item.accent}`}>
+                  {item.label}
+                </span>
+              </div>
+            ))}
+          </div>
         </div>
       </div>
     </section>

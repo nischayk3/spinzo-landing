@@ -1,7 +1,18 @@
 import Link from 'next/link';
 import { Navbar } from "@/components/Navbar";
 import { Footer } from "@/components/Footer";
-import { SERVICE_LOCATIONS, REMOVED_LOCATIONS } from "@/lib/locations";
+import { SERVICE_LOCATIONS } from "@/lib/locations";
+
+export const metadata = {
+  title: 'Page Not Found | Spinzo Laundry Bangalore',
+  robots: {
+    index: false,
+    follow: false,
+  },
+  alternates: {
+    canonical: null,
+  },
+};
 
 export default function NotFound() {
   return (

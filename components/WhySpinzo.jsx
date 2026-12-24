@@ -1,213 +1,373 @@
 "use client";
-import { useState } from "react";
-import { motion, AnimatePresence } from "framer-motion";
-import { Droplets, ShieldCheck, Clock, Scale, AlertTriangle, CheckCircle2, ArrowRight } from "lucide-react";
-import { CountUp } from "./CountUp";
+import { useState, useRef, useEffect } from "react";
+import { motion, useInView } from "framer-motion";
+import NumberFlow from "@number-flow/react";
+import {
+  ArrowRightIcon,
+  ArrowsLeftRightIcon,
+  DropIcon,
+  CheckCircleIcon,
+  WarningCircleIcon,
+} from "@phosphor-icons/react";
 import { useTrackedUrl } from "@/lib/useTrackedUrl";
 import { trackBookingConversion } from "@/lib/deviceRouting";
+import { HydroWaveCanvas } from "./HydroWaveCanvas";
+import { Magnetic, STUDIO_EASE } from "./MotionPrimitives";
 
-const stats = [
-  { value: 2000, suffix: "+", label: "Orders Completed" },
-  { value: 10000, suffix: "+", label: "Garments Cared For" },
-  { value: 4.8, suffix: "★", label: "South Bangalore Rating", isDecimal: true },
-];
-
-const COMPARISON_MODES = {
-  home: {
-    label: "Home Machine",
-    verdict: "Safe, but borewell hard water & balcony racks quietly wear down your clothes.",
-    verdictTone: "amber",
-    metrics: [
-      { name: "Water Quality", value: "Borewell hard water fades darks & stiffens cottons", score: 42, good: false },
-      { name: "Hygiene & Privacy", value: "Your own machine — private, zero stranger mixing", score: 95, good: true },
-      { name: "Monsoon & Effort", value: "3–4 hrs/week + damp indoor drying rack smell", score: 35, good: false },
-      { name: "Ironing & Finish", value: "Still chasing a local istri shop or ironing yourself", score: 30, good: false },
-    ],
-  },
-  dhobi: {
-    label: "Local Dhobi / Apps",
-    verdict: "Mixed bulk drums, coal-iron burns, 4-day delays & prepaid wallet traps.",
-    verdictTone: "red",
-    metrics: [
-      { name: "Water Quality", value: "Harsh industrial bleach & unsoftened water", score: 28, good: false },
-      { name: "Hygiene & Privacy", value: "Bulk-washed with strangers' loads; missing socks", score: 20, good: false },
-      { name: "Turnaround & Trust", value: "3–5 day delays & mystery warehouse billing weights", score: 30, good: false },
-      { name: "Garment Safety", value: "Coal-iron shine marks & zero real compensation", score: 25, good: false },
-    ],
-  },
-  spinzo: {
-    label: "SpinZo",
-    verdict: "Feels like washing at home — upgraded with RO water, solo drums & 30-min pickup.",
-    verdictTone: "violet",
-    metrics: [
-      { name: "Water Quality", value: "100% RO-softened water + pH-neutral bio detergents", score: 100, good: true },
-      { name: "Hygiene & Privacy", value: "1 Order = 1 Dedicated Machine (0% mixing, ever)", score: 100, good: true },
-      { name: "Turnaround & Trust", value: "30-min pickup · 6–8h Express or 12–24 working hrs", score: 98, good: true },
-      { name: "Garment Safety", value: "Live doorstep digital scale · 2× protection · No wallet trap", score: 100, good: true },
-    ],
-  },
-};
+/* Animated Hairline SVG Garment Care Icons (draws on scroll) */
+const AnimatedCareSymbol = ({ title, subtitle, children, delay = 0 }) => (
+  <motion.div
+    initial={{ opacity: 0, y: 16 }}
+    whileInView={{ opacity: 1, y: 0 }}
+    viewport={{ once: true, amount: 0.4 }}
+    transition={{ duration: 0.55, delay, ease: STUDIO_EASE }}
+    className="flex flex-col items-start gap-2.5 p-4 rounded-2xl bg-white/[0.05] border border-white/[0.09] hover:border-[#10E5B2]/40 transition-colors"
+  >
+    <div className="w-10 h-10 rounded-xl bg-[#0F52FF]/25 border border-[#38B6FF]/30 flex items-center justify-center text-[#10E5B2]">
+      {children}
+    </div>
+    <div>
+      <div className="text-sm font-bold text-white font-display">{title}</div>
+      <div className="text-xs text-[#94A3B8] mt-0.5 leading-snug">{subtitle}</div>
+    </div>
+  </motion.div>
+);
 
 export const WhySpinzo = () => {
-  const [selected, setSelected] = useState("spinzo");
-  const webAppUrl = useTrackedUrl("https://spinzo.in/");
-  const active = COMPARISON_MODES[selected];
+  const webAppUrl = useTrackedUrl("https://spinzo.in/", { coupon: "SPINZO300" });
+  const [sliderPos, setSliderPos] = useState(52);
+  const [isDragging, setIsDragging] = useState(false);
+  const sliderRef = useRef(null);
+  const sectionRef = useRef(null);
+  const isInView = useInView(sectionRef, { once: true, amount: 0.25 });
+
+  const [hasInteracted, setHasInteracted] = useState(false);
+
+  // Subtle initial tease animation so visitors immediately spot the interactive lens
+  useEffect(() => {
+    if (!isInView || hasInteracted) return;
+    const t1 = setTimeout(() => setSliderPos(64), 450);
+    const t2 = setTimeout(() => setSliderPos(46), 1050);
+    const t3 = setTimeout(() => setSliderPos(52), 1550);
+    return () => {
+      clearTimeout(t1);
+      clearTimeout(t2);
+      clearTimeout(t3);
+    };
+  }, [isInView, hasInteracted]);
+
+  const updatePosFromClientX = (clientX) => {
+    const rect = sliderRef.current?.getBoundingClientRect();
+    if (!rect) return;
+    const pct = ((clientX - rect.left) / rect.width) * 100;
+    setSliderPos(Math.max(12, Math.min(88, pct)));
+  };
 
   return (
-    <section id="why-spinzo" className="py-16 lg:py-24 bg-[#FAF8FF] border-b border-purple-100/80 overflow-hidden">
-      <div className="max-w-6xl mx-auto px-5 md:px-8">
-        {/* Architectural Hairline Stat Strip */}
-        <div className="grid grid-cols-3 divide-x divide-purple-200/70 rounded-3xl bg-white border border-purple-100 shadow-sm mb-14 py-5 sm:py-7">
-          {stats.map((stat) => (
-            <div key={stat.label} className="text-center px-2 sm:px-6">
-              <div className="text-[22px] sm:text-4xl font-extrabold text-[#120624] tabular-nums font-display tracking-tight">
-                <CountUp target={stat.value} isDecimal={stat.isDecimal} />
-                <span className="text-[#994BFF] ml-0.5">{stat.suffix}</span>
-              </div>
-              <p className="text-[11px] sm:text-xs font-semibold text-zinc-500 mt-1 leading-tight">
-                {stat.label}
-              </p>
+    <section
+      id="why-spinzo"
+      ref={sectionRef}
+      className="py-12 sm:py-16 lg:py-20 px-3 sm:px-6 bg-[#FAF8F3]"
+    >
+      {/* Full-Bleed Inset Deep Midnight Cobalt Showcase */}
+      <div className="relative max-w-7xl mx-auto rounded-[32px] sm:rounded-[40px] bg-[#07142E] text-white overflow-hidden shadow-[0_32px_72px_-16px_rgba(7,20,46,0.42)] surface-grain">
+        {/* Interactive Fluid Wave Canvas in Midnight Cobalt */}
+        <HydroWaveCanvas
+          variant="dark"
+          className="absolute inset-0 w-full h-full opacity-90"
+        />
+
+        <div className="relative z-10 px-6 py-12 sm:px-10 sm:py-16 lg:px-14 lg:py-20">
+          {/* Top Header + Animated NumberFlow Telemetry */}
+          <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-12 items-end pb-10 mb-10 border-b border-white/10">
+            <div className="lg:col-span-7">
+              <span className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-[#10E5B2]/15 border border-[#10E5B2]/30 font-spec text-[11px] font-bold uppercase tracking-[0.08em] text-[#10E5B2] mb-4">
+                <DropIcon size={14} weight="fill" />
+                THE BANGALORE WARDROBE TAX
+              </span>
+              <h2 className="text-3xl sm:text-4xl lg:text-[50px] font-extrabold tracking-[-0.035em] leading-[1.03] font-display text-white">
+                Hard water is quietly{" "}
+                <em className="font-editorial font-normal italic text-[#10E5B2]">
+                  aging
+                </em>{" "}
+                your favorite clothes.
+              </h2>
             </div>
-          ))}
-        </div>
 
-        {/* Section Header: Built for First-Time Skeptics */}
-        <div className="text-center max-w-2xl mx-auto mb-9">
-          <span className="text-[11px] font-bold uppercase tracking-[0.18em] text-[#994BFF] mb-2.5 block">
-            For First-Timers &amp; Skeptics
-          </span>
-          <h2 className="text-3xl sm:text-4xl md:text-[44px] font-bold tracking-[-0.02em] leading-[1.12] text-[#120624] font-display mb-3.5">
-            Never tried outside laundry?
-            <br className="hidden sm:block" /> See why SpinZo feels like home — only better.
-          </h2>
-          <p className="text-sm sm:text-base text-zinc-600 leading-relaxed">
-            Tap below to compare what actually happens to your clothes at home, at a local dhobi, and inside SpinZo.
-          </p>
-        </div>
+            {/* Live NumberFlow Proof Strip */}
+            <div className="lg:col-span-5 grid grid-cols-3 gap-3">
+              <div className="p-3.5 rounded-2xl bg-white/[0.06] border border-white/10">
+                <div className="font-spec text-2xl sm:text-[28px] font-extrabold text-[#10E5B2]">
+                  &lt;<NumberFlow value={isInView ? 35 : 90} />
+                </div>
+                <div className="font-spec text-[10px] uppercase tracking-[0.06em] text-[#94A3B8] mt-1">
+                  PPM RO WATER
+                </div>
+              </div>
+              <div className="p-3.5 rounded-2xl bg-white/[0.06] border border-white/10">
+                <div className="font-spec text-2xl sm:text-[28px] font-extrabold text-white">
+                  <NumberFlow value={isInView ? 1 : 0} />:1
+                </div>
+                <div className="font-spec text-[10px] uppercase tracking-[0.06em] text-[#94A3B8] mt-1">
+                  SOLO DRUM LOT
+                </div>
+              </div>
+              <div className="p-3.5 rounded-2xl bg-white/[0.06] border border-white/10">
+                <div className="font-spec text-2xl sm:text-[28px] font-extrabold text-[#FFB324]">
+                  <NumberFlow value={isInView ? 4 : 0} suffix="h+" />
+                </div>
+                <div className="font-spec text-[10px] uppercase tracking-[0.06em] text-[#94A3B8] mt-1">
+                  SAVED WEEKLY
+                </div>
+              </div>
+            </div>
+          </div>
 
-        {/* Interactive 3-Way Segmented Control */}
-        <div className="flex justify-center mb-7">
-          <div className="inline-grid grid-cols-3 gap-1 p-1.5 rounded-2xl bg-purple-100/70 border border-purple-200/70 w-full max-w-md">
-            {Object.entries(COMPARISON_MODES).map(([key, item]) => {
-              const isActive = selected === key;
-              return (
-                <button
-                  key={key}
-                  type="button"
-                  onClick={() => setSelected(key)}
-                  className={`relative py-2.5 px-2 rounded-xl text-xs sm:text-sm font-bold transition-colors cursor-pointer ${
-                    isActive ? "text-white" : "text-zinc-600 hover:text-[#120624]"
+          {/* Main Interactive Split: Left Animated Hairline Care Specs | Right Draggable Water-TDS Fabric Lens */}
+          <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-10 items-center">
+            {/* Left (5 cols): 4 Animated Hairline Garment Rules */}
+            <div className="lg:col-span-5 space-y-5">
+              <p className="text-[15.5px] text-[#CBD5E1] leading-[1.65]">
+                South Bangalore tanker and borewell water routinely hits 500–750 PPM hardness — turning crisp whites chalky and stiffening cotton towels within weeks. We run every single customer bag through its own isolated drum with RO-softened water and vacuum steam finishing.
+              </p>
+
+              <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
+                <AnimatedCareSymbol
+                  title="1 Order = 1 Drum"
+                  subtitle="Your clothes never touch another household's load."
+                  delay={0.05}
+                >
+                  <svg viewBox="0 0 28 28" className="w-6 h-6" fill="none" stroke="currentColor" strokeWidth="1.7">
+                    <motion.path
+                      d="M4 9l2.2 13h15.6L24 9"
+                      strokeLinejoin="round"
+                      initial={{ pathLength: 0 }}
+                      whileInView={{ pathLength: 1 }}
+                      viewport={{ once: true }}
+                      transition={{ duration: 0.9, ease: STUDIO_EASE }}
+                    />
+                    <motion.path
+                      d="M5.2 13.5c2.4-1.4 4.8-1.4 7.2 0s4.8 1.4 10.4 0"
+                      strokeLinecap="round"
+                      initial={{ pathLength: 0 }}
+                      whileInView={{ pathLength: 1 }}
+                      viewport={{ once: true }}
+                      transition={{ duration: 0.9, delay: 0.2, ease: STUDIO_EASE }}
+                    />
+                  </svg>
+                </AnimatedCareSymbol>
+
+                <AnimatedCareSymbol
+                  title="Zero Harsh Bleach"
+                  subtitle="pH-neutral biodegradable detergent protects darks."
+                  delay={0.12}
+                >
+                  <svg viewBox="0 0 28 28" className="w-6 h-6" fill="none" stroke="currentColor" strokeWidth="1.7">
+                    <motion.polygon
+                      points="14,5 24,22 4,22"
+                      strokeLinejoin="round"
+                      initial={{ pathLength: 0 }}
+                      whileInView={{ pathLength: 1 }}
+                      viewport={{ once: true }}
+                      transition={{ duration: 0.85, delay: 0.1, ease: STUDIO_EASE }}
+                    />
+                    <motion.line
+                      x1="6"
+                      y1="7"
+                      x2="22"
+                      y2="23"
+                      strokeLinecap="round"
+                      initial={{ pathLength: 0 }}
+                      whileInView={{ pathLength: 1 }}
+                      viewport={{ once: true }}
+                      transition={{ duration: 0.5, delay: 0.45 }}
+                    />
+                  </svg>
+                </AnimatedCareSymbol>
+
+                <AnimatedCareSymbol
+                  title="Crisp Steam Press"
+                  subtitle="Matte-black trousers, never coal-iron shine."
+                  delay={0.18}
+                >
+                  <svg viewBox="0 0 28 28" className="w-6 h-6" fill="none" stroke="currentColor" strokeWidth="1.7">
+                    <motion.path
+                      d="M8 9h9a6 6 0 0 1 6 6v3H4.5L7 13h14"
+                      strokeLinejoin="round"
+                      strokeLinecap="round"
+                      initial={{ pathLength: 0 }}
+                      whileInView={{ pathLength: 1 }}
+                      viewport={{ once: true }}
+                      transition={{ duration: 0.9, delay: 0.15, ease: STUDIO_EASE }}
+                    />
+                    <path d="M10 21.5l-1 2.5M14 21.5v2.5M18 21.5l1 2.5" strokeLinecap="round" />
+                  </svg>
+                </AnimatedCareSymbol>
+
+                <AnimatedCareSymbol
+                  title="Wardrobe-Ready Return"
+                  subtitle="Crisp hangers or flat fold — zero tag or fabric damage."
+                  delay={0.24}
+                >
+                  <svg viewBox="0 0 28 28" className="w-6 h-6" fill="none" stroke="currentColor" strokeWidth="1.7">
+                    <motion.rect
+                      x="6"
+                      y="6"
+                      width="16"
+                      height="16"
+                      rx="3"
+                      initial={{ pathLength: 0 }}
+                      whileInView={{ pathLength: 1 }}
+                      viewport={{ once: true }}
+                      transition={{ duration: 0.85, delay: 0.2, ease: STUDIO_EASE }}
+                    />
+                    <circle cx="14" cy="14" r="3.8" />
+                    <line x1="7.5" y1="20.5" x2="20.5" y2="7.5" strokeLinecap="round" />
+                  </svg>
+                </AnimatedCareSymbol>
+              </div>
+            </div>
+
+            {/* Right (7 cols): Interactive Draggable Hard-Water vs. SpinZo Pure RO Lens */}
+            <div className="lg:col-span-7">
+              <div className="flex items-center justify-between mb-3 px-1">
+                <span className="font-spec text-[11px] font-bold uppercase tracking-[0.08em] text-[#94A3B8]">
+                  INTERACTIVE COMPARISON · DRAG TO INSPECT
+                </span>
+                <span className="font-spec text-[11px] text-[#10E5B2] font-semibold">
+                  ← SLIDE HANDLE →
+                </span>
+              </div>
+
+              <div
+                ref={sliderRef}
+                role="slider"
+                aria-label="Compare Bangalore Borewell Hard Water vs SpinZo Pure RO Care"
+                aria-valuemin={12}
+                aria-valuemax={88}
+                aria-valuenow={Math.round(sliderPos)}
+                aria-valuetext={`${Math.round(sliderPos)}% borewell comparison visible`}
+                tabIndex={0}
+                onKeyDown={(e) => {
+                  setHasInteracted(true);
+                  if (e.key === "ArrowLeft") setSliderPos((p) => Math.max(12, p - 6));
+                  if (e.key === "ArrowRight") setSliderPos((p) => Math.min(88, p + 6));
+                  if (e.key === "Home") setSliderPos(12);
+                  if (e.key === "End") setSliderPos(88);
+                }}
+                onPointerDown={(e) => {
+                  setHasInteracted(true);
+                  setIsDragging(true);
+                  e.currentTarget.setPointerCapture(e.pointerId);
+                  updatePosFromClientX(e.clientX);
+                }}
+                onPointerMove={(e) => {
+                  if (isDragging) updatePosFromClientX(e.clientX);
+                }}
+                onPointerUp={() => setIsDragging(false)}
+                className="relative h-[380px] sm:h-[410px] rounded-[28px] overflow-hidden select-none touch-none cursor-ew-resize border border-white/15 shadow-[0_24px_56px_-12px_rgba(0,0,0,0.55)] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#10E5B2]"
+              >
+                {/* RIGHT LAYER (Underneath): SpinZo Pure RO Standard */}
+                <div className="absolute inset-0 bg-gradient-to-br from-[#0F52FF] via-[#0B3AC7] to-[#08227A] p-6 sm:p-8 flex flex-col justify-between">
+                  <div className="flex justify-end">
+                    <span className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-[#10E5B2] text-[#064E3B] font-spec text-[11px] font-extrabold">
+                      <CheckCircleIcon size={15} weight="fill" />
+                      SPINZO PURE RO · &lt;35 PPM
+                    </span>
+                  </div>
+
+                  <div className="ml-auto max-w-[300px] text-right space-y-3">
+                    <div className="font-display text-2xl sm:text-3xl font-extrabold text-white leading-tight">
+                      Lofted cotton. Zero mineral chalk.
+                    </div>
+                    <ul className="space-y-2 text-xs sm:text-[13.5px] text-white/92 font-medium">
+                      <li>✓ Dedicated 1:1 solo stainless drum</li>
+                      <li>✓ Gentle plant-safe wash</li>
+                      <li>✓ Matte, wrinkle-free steam press</li>
+                      <li>✓ Same-day 6–8 hr express return</li>
+                    </ul>
+                  </div>
+
+                  <div className="flex justify-end">
+                    <span className="font-spec text-[10.5px] uppercase tracking-[0.08em] text-[#10E5B2]">
+                      SOFTENED RO WATER · VERIFIED DAILY
+                    </span>
+                  </div>
+                </div>
+
+                {/* LEFT LAYER (Clipped by sliderPos): Ordinary Borewell & Bulk Dhobi */}
+                <div
+                  style={{ clipPath: `inset(0 ${100 - sliderPos}% 0 0)` }}
+                  className={`absolute inset-0 bg-gradient-to-br from-[#2B2927] via-[#1F1D1B] to-[#171614] p-6 sm:p-8 flex flex-col justify-between ${
+                    isDragging ? "" : "transition-[clip-path] duration-150 ease-out"
                   }`}
                 >
-                  {isActive && (
-                    <motion.span
-                      layoutId="compare-pill"
-                      transition={{ type: "spring", stiffness: 360, damping: 30 }}
-                      className={`absolute inset-0 rounded-xl shadow-md ${
-                        key === "spinzo"
-                          ? "bg-[#994BFF]"
-                          : key === "home"
-                          ? "bg-[#120624]"
-                          : "bg-zinc-800"
-                      }`}
-                    />
-                  )}
-                  <span className="relative z-10">{item.label}</span>
-                </button>
-              );
-            })}
-          </div>
-        </div>
-
-        {/* Animated Scorecard Panel */}
-        <div className="bg-white rounded-3xl border border-purple-100 shadow-[0_16px_44px_-16px_rgba(18,6,36,0.1)] p-5 sm:p-8 max-w-4xl mx-auto">
-          <AnimatePresence mode="wait">
-            <motion.div
-              key={selected}
-              initial={{ opacity: 0, y: 8 }}
-              animate={{ opacity: 1, y: 0 }}
-              exit={{ opacity: 0, y: -8 }}
-              transition={{ duration: 0.22 }}
-            >
-              {/* Verdict Header */}
-              <div
-                className={`flex items-start gap-3 p-4 rounded-2xl mb-6 border ${
-                  active.verdictTone === "violet"
-                    ? "bg-purple-50/90 border-purple-200 text-[#120624]"
-                    : active.verdictTone === "amber"
-                    ? "bg-amber-50/80 border-amber-200 text-amber-950"
-                    : "bg-rose-50/80 border-rose-200 text-rose-950"
-                }`}
-              >
-                {active.verdictTone === "violet" ? (
-                  <CheckCircle2 className="w-5 h-5 text-[#994BFF] shrink-0 mt-0.5" />
-                ) : (
-                  <AlertTriangle
-                    className={`w-5 h-5 shrink-0 mt-0.5 ${
-                      active.verdictTone === "amber" ? "text-amber-600" : "text-rose-600"
-                    }`}
-                  />
-                )}
-                <p className="text-sm font-semibold leading-snug">{active.verdict}</p>
-              </div>
-
-              {/* 4 Animated Metric Bars */}
-              <div className="grid grid-cols-1 md:grid-cols-2 gap-5">
-                {active.metrics.map((metric) => (
-                  <div
-                    key={metric.name}
-                    className="p-4 rounded-2xl bg-[#FAF8FF] border border-purple-100/80"
-                  >
-                    <div className="flex items-center justify-between gap-2 mb-1.5">
-                      <span className="text-xs font-bold uppercase tracking-wider text-[#120624]">
-                        {metric.name}
-                      </span>
-                      <span
-                        className={`text-xs font-bold ${
-                          metric.good ? "text-emerald-600" : "text-rose-600"
-                        }`}
-                      >
-                        {metric.good ? "High" : "Risk"}
-                      </span>
-                    </div>
-                    <p className="text-xs sm:text-sm text-zinc-700 leading-relaxed mb-3">
-                      {metric.value}
-                    </p>
-                    <div className="h-2 w-full rounded-full bg-purple-100 overflow-hidden">
-                      <motion.div
-                        initial={{ scaleX: 0 }}
-                        animate={{ scaleX: metric.score / 100 }}
-                        transition={{ type: "spring", stiffness: 220, damping: 26 }}
-                        className={`h-full rounded-full origin-left ${
-                          selected === "spinzo"
-                            ? "bg-gradient-to-r from-[#994BFF] to-emerald-500"
-                            : metric.good
-                            ? "bg-emerald-500"
-                            : "bg-rose-400"
-                        }`}
-                      />
-                    </div>
+                  <div>
+                    <span className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-[#FEF3C7]/15 border border-[#F59E0B]/40 text-[#FBBF24] font-spec text-[11px] font-bold">
+                      <WarningCircleIcon size={15} weight="fill" />
+                      BOREWELL &amp; BULK APPS · 620 PPM
+                    </span>
                   </div>
-                ))}
-              </div>
-            </motion.div>
-          </AnimatePresence>
 
-          {/* Bottom Risk-Reversal Whisper */}
-          <div className="mt-7 pt-6 border-t border-purple-100 flex flex-col sm:flex-row items-center justify-between gap-4">
-            <p className="text-xs sm:text-sm text-zinc-600 text-center sm:text-left">
-              <strong className="text-[#120624]">Still unsure?</strong> Test us with 3 everyday tees first. Pay after delivery — zero lock-in.
-            </p>
-            <a
-              href={webAppUrl}
-              target="_blank"
-              rel="noopener noreferrer"
-              onClick={() => trackBookingConversion("Skeptic Lab Try Small Bag")}
-              className="inline-flex items-center gap-1.5 px-5 py-2.5 rounded-full bg-[#120624] hover:bg-[#994BFF] text-white text-xs sm:text-sm font-bold transition-colors whitespace-nowrap shrink-0"
-            >
-              Try One Small Bag
-              <ArrowRight className="w-4 h-4" />
-            </a>
+                  <div className="max-w-[300px] text-left space-y-3">
+                    <div className="font-display text-2xl sm:text-3xl font-extrabold text-[#D6D3D1] leading-tight">
+                      Stiff fibers. Faded darks. Mixed loads.
+                    </div>
+                    <ul className="space-y-2 text-xs sm:text-[13.5px] text-[#A8A29E] font-medium">
+                      <li>✕ Strangers&apos; clothes tumbled together</li>
+                      <li>✕ Hard-water mineral residue &amp; soda</li>
+                      <li>✕ Glossy charcoal-iron scorch marks</li>
+                      <li>✕ 3–5 day monsoon rack delays</li>
+                    </ul>
+                  </div>
+
+                  <div>
+                    <span className="font-spec text-[10.5px] uppercase tracking-[0.08em] text-[#A8A29E]">
+                      TYPICAL SOUTH BLR TANKER WATER
+                    </span>
+                  </div>
+                </div>
+
+                {/* Tactile Vertical Divider & Scrub Handle */}
+                <div
+                  style={{ left: `${sliderPos}%` }}
+                  className="pointer-events-none absolute top-0 bottom-0 -translate-x-1/2 flex flex-col items-center justify-center"
+                >
+                  <div className="w-[2px] h-full bg-white/90 shadow-[0_0_14px_rgba(16,229,178,0.85)]" />
+                  <div
+                    className={`absolute w-12 h-12 rounded-full bg-white text-[#07142E] flex items-center justify-center shadow-[0_10px_28px_rgba(0,0,0,0.45),0_0_0_4px_rgba(16,229,178,0.35)] transition-transform ${
+                      isDragging ? "scale-110" : "scale-100"
+                    }`}
+                  >
+                    <ArrowsLeftRightIcon size={20} weight="bold" />
+                  </div>
+                </div>
+              </div>
+
+              {/* Bottom Action Bar */}
+              <div className="mt-5 flex flex-col sm:flex-row sm:items-center justify-between gap-4 p-4 rounded-2xl bg-white/[0.06] border border-white/10">
+                <div>
+                  <p className="text-sm font-bold text-white">
+                    Test the SpinZo difference on one everyday bag.
+                  </p>
+                  <p className="font-spec text-[11px] text-[#94A3B8] mt-0.5">
+                    2X GARMENT PROTECTION · PAY AFTER DOORSTEP WEIGH-IN
+                  </p>
+                </div>
+                <Magnetic>
+                  <a
+                    href={webAppUrl}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    onClick={() => trackBookingConversion("Ledger Try First Load")}
+                    className="spinzo-btn-light inline-flex items-center justify-center gap-2 px-5 py-2.5 rounded-full text-xs sm:text-sm font-bold whitespace-nowrap"
+                  >
+                    <span>Schedule First Pickup</span>
+                    <ArrowRightIcon size={15} weight="bold" />
+                  </a>
+                </Magnetic>
+              </div>
+            </div>
           </div>
         </div>
       </div>

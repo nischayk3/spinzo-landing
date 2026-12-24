@@ -31,13 +31,40 @@
 /locations/bellandur/premium-laundry /services/premium-laundry 301!
 /locations/bellandur/express-laundry /services/express-laundry 301!
 
-# Legacy blog slug — 301 to live steam ironing page
+# Consolidated thin/cannibalizing blog posts -> canonical money pages (301)
 /blog/steam-ironing-service-bangalore-professional-pressing /services/steam-ironing 301!
+/blog/laundry-service-koramangala-guide /locations/koramangala 301!
+/blog/laundry-service-btm-layout-bangalore-guide /locations/btm-layout 301!
+/blog/laundry-express-btm-layout-service /locations/btm-layout 301!
+/blog/btm-layout-laundry-prices-guide /locations/btm-layout 301!
+/blog/laundry-service-hsr-layout-bangalore-guide /locations/hsr-layout 301!
+/blog/hsr-layout-laundry-prices-guide /locations/hsr-layout 301!
+/blog/laundry-service-jp-nagar-bangalore-guide /locations/jp-nagar 301!
+/blog/laundry-service-sarjapur-road-bangalore-guide /locations/sarjapur-road 301!
+/blog/laundry-service-jayanagar-complete-guide /locations/jayanagar 301!
+/blog/laundry-service-bellandur-complete-guide /locations/bellandur 301!
+/blog/laundry-service-silk-board-complete-guide /locations/silk-board 301!
+/blog/laundry-service-kudlu-guide /locations/kudlu 301!
+/blog/laundry-service-bommanahalli-guide /locations/bommanahalli 301!
+/blog/laundry-service-electronic-city-guide /locations/electronic-city 301!
+/blog/laundry-service-wilson-garden-guide /locations/wilson-garden 301!
+/blog/laundry-service-shanti-nagar-guide /locations/shanti-nagar 301!
+/blog/blanket-wash-bangalore-professional-cleaning /services/blanket-wash 301!
+/blog/blanket-wash-koramangala-bangalore /locations/koramangala/blanket-wash 301!
+/blog/blanket-wash-hsr-layout-bangalore /locations/hsr-layout/blanket-wash 301!
+/blog/blanket-wash-btm-layout-bangalore /locations/btm-layout/blanket-wash 301!
+/blog/wash-and-iron-bangalore-complete-guide /services/wash-and-iron 301!
+/blog/express-laundry-bangalore-same-day-guide /services/express-laundry 301!
+/blog/premium-laundry-bangalore-delicate-care-guide /services/premium-laundry 301!
+/blog/laundry-pickup-service-bangalore-how-it-works /blog/laundry-pickup-delivery-bangalore-how-it-works 301!
+/blog/tumbledry-vs-spinzo-bangalore-comparison /compare/spinzo-vs-tumbledry 301!
+/blog/laundrokart-vs-spinzo-bangalore-comparison /compare/spinzo-vs-laundrokart 301!
+/blog/washho-vs-spinzo-bangalore-comparison /compare/spinzo-vs-washho 301!
 
-# Section index fallbacks — /services has a real hub page now (not redirected)
+# Section index fallbacks
 /locations  /service-areas  301!
 
-# Removed locations — 301 to service-areas (no direct replacement area)
+# Removed locations — 301 to service-areas
 /locations/whitefield   /service-areas  301!
 /locations/indiranagar  /service-areas  301!
 /locations/marathahalli /service-areas  301!

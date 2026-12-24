@@ -1,78 +1,114 @@
 "use client";
 import { useState } from "react";
-import { motion, AnimatePresence } from "framer-motion";
-import { Zap, Clock, CheckCircle2, ArrowRight, Moon, Sun, CalendarClock } from "lucide-react";
 import Link from "next/link";
+import { motion, AnimatePresence } from "framer-motion";
+import {
+  ArrowRightIcon,
+  LightningIcon,
+  ClockIcon,
+  CheckCircleIcon,
+  SunHorizonIcon,
+  MoonStarsIcon,
+  TimerIcon,
+} from "@phosphor-icons/react";
 import { useTrackedUrl } from "@/lib/useTrackedUrl";
 import { trackBookingConversion } from "@/lib/deviceRouting";
+import { HydroWaveCanvas } from "./HydroWaveCanvas";
+import { Magnetic, SPRING_SNAPPY, STUDIO_EASE } from "./MotionPrimitives";
 
-const TIME_SLOTS = {
-  now: {
-    label: "Right Now",
-    expressWindow: "Picked up in 30 mins → Back in 6–8 hrs",
-    expressNote: "Ideal for urgent flights, evening plans, or same-day fresh clothes.",
-    standardWindow: "Picked up in 30 mins → Back in 12–24 working hrs",
-    standardNote: "Crisp, folded, and delivered next working day — zero false promises.",
+const DISPATCH_WINDOWS = {
+  immediate: {
+    label: "Right Now · 30m",
+    icon: TimerIcon,
+    pickupTime: "Within 30 mins",
+    expressReturn: "Today · +6 to 8 hrs",
+    expressDetail:
+      "Priority solo-drum wash and humidity-controlled finish for same-day flights, client meetings, or evening plans.",
+    standardReturn: "Next working day · 12–24h",
+    standardDetail:
+      "Full Wash & Fold, Wash & Iron, or Vacuum Steam Press returned neatly packed the following working day.",
   },
-  tonight: {
-    label: "Tonight · 8 PM",
-    expressWindow: "Picked up ~8:30 PM → First morning priority slot",
-    expressNote: "Goes straight to the front of our morning express cycle so you wear it early.",
-    standardWindow: "Picked up ~8:30 PM → Delivered fresh tomorrow",
-    standardNote: "Book after work at 8 PM, wake up stress-free, get crisp clothes the very next day.",
+  evening: {
+    label: "Evening · 8–10 PM",
+    icon: MoonStarsIcon,
+    pickupTime: "Tonight · 8:00–10:00 PM",
+    expressReturn: "Tomorrow · First morning run",
+    expressDetail:
+      "Collected after office hours and queued into our first morning dispatch loop across BTM, HSR, Koramangala, and Kudlu.",
+    standardReturn: "Tomorrow evening · ~8 PM",
+    standardDetail:
+      "Hand over your weekly bag after work and receive crisp, folded garments back the next evening.",
   },
-  tomorrow: {
-    label: "Next Morning",
-    expressWindow: "Picked up 9:30 AM → Back by 5:30 PM same day",
-    expressNote: "Morning pickup, back before dinner — 6–8 hours guaranteed.",
-    standardWindow: "Picked up 9:30 AM → Back next morning",
-    standardNote: "Steady 12–24 working-hour turnaround for weekly loads, formals & steam press.",
+  morning: {
+    label: "Morning · 8–10 AM",
+    icon: SunHorizonIcon,
+    pickupTime: "Morning · 8:00–10:00 AM",
+    expressReturn: "Same evening · 4–6 PM",
+    expressDetail:
+      "Collected before your morning commute and returned to your flat door or security desk before dinner.",
+    standardReturn: "Next morning · 9–11 AM",
+    standardDetail:
+      "Predictable 24-hour household and office-wear cadence with live stage tracking inside your SpinZo account.",
   },
 };
 
 export const TurnaroundModes = () => {
-  const [slot, setSlot] = useState("tonight");
-  const webAppBase = useTrackedUrl("https://spinzo.in/");
-  const activeSlot = TIME_SLOTS[slot];
+  const [slot, setSlot] = useState("immediate");
+  const webAppBase = useTrackedUrl("https://spinzo.in/", { coupon: "SPINZO300" });
+  const active = DISPATCH_WINDOWS[slot];
+
+  const modeHref = (mode) =>
+    `${webAppBase}${webAppBase.includes("?") ? "&" : "?"}mode=${mode}&slot=${slot}`;
 
   return (
-    <section id="speed" className="py-16 lg:py-24 bg-[#0D051B] text-white relative overflow-hidden">
-      <div className="absolute top-0 left-1/2 -translate-x-1/2 w-[520px] h-[260px] bg-[#994BFF]/22 rounded-full blur-3xl pointer-events-none" />
-
-      <div className="max-w-6xl mx-auto px-5 md:px-8 relative z-10">
-        <div className="text-center max-w-2xl mx-auto mb-8">
-          <span className="text-[11px] font-bold uppercase tracking-[0.18em] text-[#C89BFF] mb-2.5 block">
-            Live Turnaround Simulator
+    <section
+      id="speed"
+      className="py-16 lg:py-24 bg-[#EDF5FF] text-[#08142C] relative overflow-hidden"
+    >
+      <div className="max-w-7xl mx-auto px-5 md:px-8 relative z-10">
+        {/* Centered Header + Spring-Gliding Pickup Window Selector */}
+        <div className="max-w-3xl mx-auto text-center mb-10 sm:mb-12">
+          <span className="inline-flex items-center gap-1.5 px-3.5 py-1 rounded-full bg-white text-[#0F52FF] font-spec text-[11px] font-bold uppercase tracking-[0.08em] shadow-[0_2px_10px_-2px_rgba(15,82,255,0.12)] mb-4">
+            <ClockIcon size={14} weight="fill" />
+            ON YOUR SCHEDULE
           </span>
-          <h2 className="text-3xl sm:text-4xl md:text-[44px] font-bold tracking-[-0.02em] leading-[1.12] font-display mb-3.5">
-            Honest Timelines. Zero Guesswork.
+          <h2 className="text-3xl sm:text-4xl lg:text-[48px] font-extrabold tracking-[-0.035em] leading-[1.04] text-[#08142C] font-display mb-4">
+            Back in{" "}
+            <em className="font-editorial font-normal italic text-[#0F52FF]">
+              hours,
+            </em>{" "}
+            not four rainy days.
           </h2>
-          <p className="text-sm sm:text-base text-purple-100/75 leading-relaxed">
-            Tap when you&apos;d like us to pick up — see exactly when your fresh clothes come back.
+          <p className="text-[15.5px] sm:text-[17px] text-[#3F4E6B] leading-[1.6] mb-8">
+            Because we focus strictly on fast solo-drum washing, stain care, and commercial steam pressing — with zero 5-day chemical dry-cleaning queues — your bag goes straight into an open machine.
           </p>
-        </div>
 
-        {/* Interactive Pickup Time-Slot Selector */}
-        <div className="flex justify-center mb-9">
-          <div className="inline-grid grid-cols-3 gap-1 p-1.5 rounded-2xl bg-white/[0.06] border border-white/15 w-full max-w-md">
-            {Object.entries(TIME_SLOTS).map(([key, item]) => {
+          {/* Spring-Gliding Pickup Slot Switcher */}
+          <div className="inline-flex flex-wrap justify-center gap-1 p-1.5 rounded-full bg-white shadow-[0_8px_24px_-6px_rgba(7,20,46,0.10),0_0_0_1px_rgba(15,82,255,0.08)]">
+            {Object.entries(DISPATCH_WINDOWS).map(([key, item]) => {
               const isActive = slot === key;
+              const Icon = item.icon;
               return (
                 <button
                   key={key}
                   type="button"
                   onClick={() => setSlot(key)}
-                  className={`relative py-2.5 px-2 rounded-xl text-xs sm:text-sm font-bold transition-colors cursor-pointer ${
-                    isActive ? "text-white" : "text-purple-200/70 hover:text-white"
+                  className={`relative px-4 sm:px-5 py-2.5 rounded-full text-xs sm:text-[13.5px] font-bold transition-colors flex items-center gap-1.5 ${
+                    isActive ? "text-white" : "text-[#3F4E6B] hover:text-[#08142C]"
                   }`}
                 >
                   {isActive && (
                     <motion.span
-                      layoutId="slot-pill"
-                      transition={{ type: "spring", stiffness: 360, damping: 30 }}
-                      className="absolute inset-0 rounded-xl bg-[#994BFF] shadow-md shadow-purple-900/40"
+                      layoutId="dispatch-slot-pill"
+                      transition={SPRING_SNAPPY}
+                      className="absolute inset-0 rounded-full bg-[#08142C] shadow-sm"
                     />
                   )}
+                  <Icon
+                    size={16}
+                    weight="duotone"
+                    className={`relative z-10 ${isActive ? "text-[#10E5B2]" : "text-[#0F52FF]"}`}
+                  />
                   <span className="relative z-10">{item.label}</span>
                 </button>
               );
@@ -80,142 +116,149 @@ export const TurnaroundModes = () => {
           </div>
         </div>
 
-        {/* Express vs Standard Dynamic Cards */}
-        <div className="grid grid-cols-1 md:grid-cols-2 gap-5 lg:gap-7">
-          {/* Express Card */}
-          <div className="rounded-3xl p-6 sm:p-8 flex flex-col justify-between bg-gradient-to-br from-[#994BFF] via-[#7B2CE8] to-[#5113AD] border border-white/25 shadow-[0_24px_60px_-15px_rgba(153,75,255,0.45)]">
-            <div>
-              <div className="flex items-center justify-between gap-3 mb-5">
-                <span className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full text-[11px] font-bold tracking-wider bg-white/20 text-white">
-                  <Zap className="w-3.5 h-3.5" />
-                  EXPRESS · 6–8 HRS GUARANTEED
+        {/* Two Contrasting High-Craft Speed Cards (Canvas hoisted outside AnimatePresence to prevent remount flash) */}
+        <div className="grid grid-cols-1 lg:grid-cols-2 gap-6 lg:gap-8">
+          {/* Card 1: Vibrant Electric Hydro Cobalt Express Card */}
+          <div className="relative rounded-[32px] bg-[#0B42DC] bg-gradient-to-br from-[#0F52FF] via-[#0B42DC] to-[#002FB0] text-white p-7 sm:p-9 overflow-hidden shadow-[0_28px_60px_-14px_rgba(15,82,255,0.45)] flex flex-col justify-between">
+            <HydroWaveCanvas
+              variant="cobalt"
+              className="absolute inset-0 w-full h-full opacity-75"
+            />
+
+            <div className="relative z-10">
+              <div className="flex flex-wrap items-center justify-between gap-2 mb-6">
+                <span className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-[#FFB324] text-[#08142C] font-spec text-[11px] font-extrabold uppercase tracking-[0.05em]">
+                  <LightningIcon size={14} weight="fill" />
+                  FASTEST · EXPRESS
                 </span>
-                <div className="w-10 h-10 rounded-2xl bg-white/15 flex items-center justify-center">
-                  <Sun className="w-5 h-5 text-white" />
-                </div>
+                <span className="font-spec text-xs font-bold bg-white/15 backdrop-blur-sm border border-white/25 px-3 py-1 rounded-full">
+                  Pickup: {active.pickupTime}
+                </span>
               </div>
 
-              <h3 className="text-2xl sm:text-3xl font-bold font-display mb-3">
-                Express Care
+              <h3 className="text-2xl sm:text-[32px] font-extrabold font-display tracking-[-0.03em] leading-tight mb-2">
+                6 to 8 Hour Express
               </h3>
-
               <AnimatePresence mode="wait">
                 <motion.div
-                  key={`exp-${slot}`}
+                  key={`express-${slot}`}
                   initial={{ opacity: 0, y: 6 }}
                   animate={{ opacity: 1, y: 0 }}
-                  exit={{ opacity: 0, y: -6 }}
-                  transition={{ duration: 0.2 }}
-                  className="rounded-2xl bg-black/20 border border-white/15 p-4 mb-6"
+                  exit={{ opacity: 0, y: -4 }}
+                  transition={{ duration: 0.2, ease: STUDIO_EASE }}
                 >
-                  <div className="flex items-center gap-2 text-xs font-bold text-emerald-300 mb-1">
-                    <CalendarClock className="w-4 h-4" />
-                    <span>{activeSlot.expressWindow}</span>
-                  </div>
-                  <p className="text-xs sm:text-sm text-purple-100/90 leading-relaxed">
-                    {activeSlot.expressNote}
+                  <p className="inline-block font-spec text-xs font-bold text-[#10E5B2] mb-4">
+                    RETURN ESTIMATE: {active.expressReturn.toUpperCase()}
+                  </p>
+                  <p className="text-[15px] text-white/88 leading-[1.6] mb-6">
+                    {active.expressDetail}
                   </p>
                 </motion.div>
               </AnimatePresence>
 
-              <ul className="space-y-2.5 mb-8">
-                {[
-                  "Priority 30-minute doorstep pickup",
-                  "Dedicated solo-drum RO wash & controlled dry",
-                  "Live rider & order tracking inside SpinZo app",
-                ].map((item) => (
-                  <li key={item} className="flex items-start gap-2.5 text-sm text-white/95">
-                    <CheckCircle2 className="w-4 h-4 mt-0.5 shrink-0 text-emerald-300" />
-                    <span>{item}</span>
-                  </li>
-                ))}
+              <ul className="space-y-2.5 mb-8 text-sm font-medium text-white/95">
+                <li className="flex items-center gap-2">
+                  <CheckCircleIcon size={18} weight="fill" className="text-[#10E5B2] shrink-0" />
+                  <span>Priority 30-min doorstep rider &amp; live digital weigh-in</span>
+                </li>
+                <li className="flex items-center gap-2">
+                  <CheckCircleIcon size={18} weight="fill" className="text-[#10E5B2] shrink-0" />
+                  <span>Dedicated solo drum + humidity-controlled finish</span>
+                </li>
+                <li className="flex items-center gap-2">
+                  <CheckCircleIcon size={18} weight="fill" className="text-[#10E5B2] shrink-0" />
+                  <span>Real-time updates inside SpinZo Web &amp; App</span>
+                </li>
               </ul>
             </div>
 
-            <a
-              href={`${webAppBase}${webAppBase.includes("?") ? "&" : "?"}mode=express&slot=${slot}`}
-              target="_blank"
-              rel="noopener noreferrer"
-              onClick={() => trackBookingConversion("Turnaround Simulator - Express", { slot })}
-              className="w-full inline-flex items-center justify-center gap-2 py-3.5 px-5 rounded-2xl font-bold text-sm sm:text-base bg-white text-[#120624] hover:bg-purple-50 shadow-lg transition-colors"
-            >
-              Lock Express Pickup
-              <ArrowRight className="w-4 h-4" />
-            </a>
+            <div className="relative z-10">
+              <Magnetic>
+                <a
+                  href={modeHref("express")}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  onClick={() =>
+                    trackBookingConversion("Dispatch Timetable - Express", { slot })
+                  }
+                  className="spinzo-btn-light w-full sm:w-auto inline-flex items-center justify-center gap-2 px-6 py-3.5 rounded-full text-sm font-extrabold"
+                >
+                  <span>Schedule Express Pickup</span>
+                  <ArrowRightIcon size={16} weight="bold" />
+                </a>
+              </Magnetic>
+            </div>
           </div>
 
-          {/* Standard Card */}
-          <div className="rounded-3xl p-6 sm:p-8 flex flex-col justify-between bg-white/[0.05] border border-white/15 backdrop-blur-md">
+          {/* Card 2: Crisp Starch White Standard Card */}
+          <div className="spinzo-card rounded-[32px] p-7 sm:p-9 flex flex-col justify-between">
             <div>
-              <div className="flex items-center justify-between gap-3 mb-5">
-                <span className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full text-[11px] font-bold tracking-wider bg-white/10 text-purple-200">
-                  <Clock className="w-3.5 h-3.5" />
-                  STANDARD · 12–24 WORKING HRS
+              <div className="flex flex-wrap items-center justify-between gap-2 mb-6">
+                <span className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-[#D1FAE5] text-[#064E3B] font-spec text-[11px] font-extrabold uppercase tracking-[0.05em]">
+                  EVERYDAY CADENCE
                 </span>
-                <div className="w-10 h-10 rounded-2xl bg-white/10 flex items-center justify-center">
-                  <Moon className="w-5 h-5 text-white" />
-                </div>
+                <span className="font-spec text-xs font-bold bg-[#EDF5FF] text-[#0F52FF] px-3 py-1 rounded-full">
+                  Pickup: {active.pickupTime}
+                </span>
               </div>
 
-              <h3 className="text-2xl sm:text-3xl font-bold font-display mb-3">
-                Standard Care
+              <h3 className="text-2xl sm:text-[32px] font-extrabold font-display tracking-[-0.03em] text-[#08142C] leading-tight mb-2">
+                12 to 24 Hr Standard Care
               </h3>
-
               <AnimatePresence mode="wait">
                 <motion.div
-                  key={`std-${slot}`}
+                  key={`standard-${slot}`}
                   initial={{ opacity: 0, y: 6 }}
                   animate={{ opacity: 1, y: 0 }}
-                  exit={{ opacity: 0, y: -6 }}
-                  transition={{ duration: 0.2 }}
-                  className="rounded-2xl bg-white/[0.05] border border-white/12 p-4 mb-6"
+                  exit={{ opacity: 0, y: -4 }}
+                  transition={{ duration: 0.2, ease: STUDIO_EASE }}
                 >
-                  <div className="flex items-center gap-2 text-xs font-bold text-[#C89BFF] mb-1">
-                    <CalendarClock className="w-4 h-4" />
-                    <span>{activeSlot.standardWindow}</span>
-                  </div>
-                  <p className="text-xs sm:text-sm text-purple-100/80 leading-relaxed">
-                    {activeSlot.standardNote}
+                  <p className="inline-block font-spec text-xs font-bold text-[#0F52FF] mb-4">
+                    RETURN ESTIMATE: {active.standardReturn.toUpperCase()}
+                  </p>
+                  <p className="text-[15px] text-[#3F4E6B] leading-[1.6] mb-6">
+                    {active.standardDetail}
                   </p>
                 </motion.div>
               </AnimatePresence>
 
-              <ul className="space-y-2.5 mb-8">
-                {[
-                  "Free 30-min doorstep pickup & next-day drop",
-                  "Wash & Fold, Wash & Iron, Steam Press & Premium Care",
-                  "Pay per order — zero prepaid wallet lock-in",
-                ].map((item) => (
-                  <li key={item} className="flex items-start gap-2.5 text-sm text-white/90">
-                    <CheckCircle2 className="w-4 h-4 mt-0.5 shrink-0 text-[#C89BFF]" />
-                    <span>{item}</span>
-                  </li>
-                ))}
+              <ul className="space-y-2.5 mb-8 text-sm font-medium text-[#08142C]">
+                <li className="flex items-center gap-2">
+                  <CheckCircleIcon size={18} weight="fill" className="text-[#0F52FF] shrink-0" />
+                  <span>Wash &amp; Fold, Wash &amp; Steam Iron, or Pressing Only</span>
+                </li>
+                <li className="flex items-center gap-2">
+                  <CheckCircleIcon size={18} weight="fill" className="text-[#0F52FF] shrink-0" />
+                  <span>Pay per order via UPI or card — zero wallet lock-in</span>
+                </li>
+                <li className="flex items-center gap-2">
+                  <CheckCircleIcon size={18} weight="fill" className="text-[#0F52FF] shrink-0" />
+                  <span>2x garment protection on every sealed bag</span>
+                </li>
               </ul>
             </div>
 
-            <a
-              href={`${webAppBase}${webAppBase.includes("?") ? "&" : "?"}mode=standard&slot=${slot}`}
-              target="_blank"
-              rel="noopener noreferrer"
-              onClick={() => trackBookingConversion("Turnaround Simulator - Standard", { slot })}
-              className="w-full inline-flex items-center justify-center gap-2 py-3.5 px-5 rounded-2xl font-bold text-sm sm:text-base bg-[#994BFF] text-white hover:bg-[#A862FF] transition-colors"
-            >
-              Schedule Standard Pickup
-              <ArrowRight className="w-4 h-4" />
-            </a>
+            <div className="flex flex-wrap items-center gap-4">
+              <a
+                href={modeHref("standard")}
+                target="_blank"
+                rel="noopener noreferrer"
+                onClick={() =>
+                  trackBookingConversion("Dispatch Timetable - Standard", { slot })
+                }
+                className="spinzo-btn-primary w-full sm:w-auto inline-flex items-center justify-center gap-2 px-6 py-3.5 rounded-full text-sm font-bold"
+              >
+                <span>Schedule Standard Pickup</span>
+                <ArrowRightIcon size={16} weight="bold" />
+              </a>
+              <Link
+                href="/pricing"
+                className="text-xs font-bold text-[#3F4E6B] hover:text-[#0F52FF] transition-colors"
+              >
+                Full rate card →
+              </Link>
+            </div>
           </div>
-        </div>
-
-        <div className="text-center mt-10">
-          <Link
-            href="/pricing"
-            className="inline-flex items-center gap-2 text-sm font-semibold text-purple-200 hover:text-white transition-colors"
-          >
-            Want to check per-kg or per-piece rates?
-            <span className="underline underline-offset-4 text-[#C89BFF]">View Transparent Rate Card</span>
-            <ArrowRight className="w-4 h-4 text-[#C89BFF]" />
-          </Link>
         </div>
       </div>
     </section>

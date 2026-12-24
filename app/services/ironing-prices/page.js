@@ -1,204 +1,196 @@
-import { SERVICES } from "@/lib/services";
 import Link from "next/link";
 import { Navbar } from "@/components/Navbar";
 import { Footer } from "@/components/Footer";
 import { FinalCTA } from "@/components/FinalCTA";
+import { BookingCTA } from "@/components/BookingCTA";
 
 export const metadata = {
-  title: 'Ironing Prices Bangalore: ₹18/Shirt, ₹49/Saree',
-  description: 'Steam ironing charges in Bangalore: ₹18 per shirt, ₹22 kurta, ₹49 saree. Free 30-min doorstep pickup. Professional steam press.',
-  alternates: { canonical: 'https://spinzonow.com/services/ironing-prices' },
+  title: "Steam Ironing Prices Bangalore: ₹10/Piece, Doorstep Pickup | Spinzo",
+  description:
+    "Steam ironing (istri) charges in Bangalore: ₹10 per shirt/trouser, ₹30 long kurti, ₹50 saree or blazer steam press. Min 10 pieces, free 30-min pickup on 20+ pieces.",
+  alternates: { canonical: "https://spinzonow.com/services/ironing-prices" },
   openGraph: {
-    title: 'Ironing Prices in Bangalore — ₹18/shirt, Free Pickup | Spinzo',
-    description: 'Complete ironing price list for Bangalore: per-piece steam ironing rates, istri charges comparison vs local dhobi shops, and doorstep service.',
-    url: 'https://spinzonow.com/services/ironing-prices',
-    siteName: 'Spinzo',
-    locale: 'en_IN',
-    type: 'website',
+    title: "Steam Ironing Prices in Bangalore — ₹10/Piece | Spinzo",
+    description:
+      "Complete steam ironing rate card for South Bangalore: ₹10/piece for shirts & trousers, zero coal-iron shine marks, and doorstep pickup.",
+    url: "https://spinzonow.com/services/ironing-prices",
+    siteName: "Spinzo",
+    locale: "en_IN",
+    type: "website",
   },
 };
 
 const IRONING_RATES = [
-  { garment: 'Shirts & T-Shirts', ourRate: '₹18/piece', localRate: '₹10–15/piece', turnaround: '12–24 hrs' },
-  { garment: 'Trousers, Jeans & Chinos', ourRate: '₹18/piece', localRate: '₹12–15/piece', turnaround: '12–24 hrs' },
-  { garment: 'Kurtas & Kurtis', ourRate: '₹22/piece', localRate: '₹15–20/piece', turnaround: '12–24 hrs' },
-  { garment: 'Sarees (Steam Press)', ourRate: '₹49/piece', localRate: '₹30–50/piece', turnaround: '24 hrs' },
-  { garment: 'Blazers (Steam Press)', ourRate: '₹99/piece', localRate: '₹50–80/piece', turnaround: '24–48 hrs' },
-  { garment: 'Dress / Gown', ourRate: '₹69/piece', localRate: '₹40–60/piece', turnaround: '24–48 hrs' },
+  {
+    garment: "Shirts, T-Shirts, Trousers, Chinos & Jeans",
+    ourRate: "₹10 / piece",
+    localRate: "₹10–15 / piece (walk-in)",
+    turnaround: "12–24 working hrs",
+  },
+  {
+    garment: "Long Kurtis, Kurtas & Ethnic Tops",
+    ourRate: "₹30 / piece",
+    localRate: "₹20–30 / piece (walk-in)",
+    turnaround: "12–24 working hrs",
+  },
+  {
+    garment: "Sarees & Unstructured Blazers (Steam Press)",
+    ourRate: "₹50 / piece",
+    localRate: "₹40–70 / piece (walk-in)",
+    turnaround: "24 working hrs",
+  },
 ];
 
 const PRICING_FAQS = [
-  { q: 'How much does ironing a shirt cost in Bangalore?', a: 'Spinzo charges ₹18 per shirt for professional steam ironing with free doorstep pickup across South Bangalore. Local iron shops typically charge ₹10–15 but require drop-off and carry risk of fabric damage from coal irons.' },
-  { q: 'Is ₹18 per piece expensive for ironing?', a: 'No. ₹18 per piece includes free pickup and delivery from your doorstep. Local dhobis charge ₹10–15 but you must carry your clothes to the shop and back. When you factor in the time and transport, Spinzo is actually cheaper and more convenient.' },
-  { q: 'Do you iron sarees? How much?', a: 'Yes. We professionally steam press sarees — including silk, Kanjeevaram, and cotton sarees — for ₹49 per piece. Our steam press eliminates creases without crushing the fabric unlike traditional charcoal irons.' },
-  { q: 'What is steam ironing vs dry ironing?', a: 'Steam ironing uses pressurised steam to relax fabric fibres and remove creases without direct plate contact. This prevents "iron shine" — the glossy burn mark that coal and dry irons leave on dark clothes. Steam ironing also lasts longer because the steam sets the fabric.' },
-  { q: 'Do you offer ironing-only service (no wash)?', a: 'Yes. Our Steam Ironing service is for clothes that are already clean but need pressing. ₹18 per piece with free pickup on 20+ pieces. Minimum order: 5 pieces.' },
-  { q: 'What areas do you cover for ironing pickup?', a: 'We cover 20 South Bangalore neighborhoods including BTM Layout, Koramangala, HSR Layout, Jayanagar, JP Nagar, Bellandur, Sarjapur Road, Electronic City, and more. Check our service areas page for the full list.' },
+  {
+    q: "How much does steam ironing a shirt cost in Bangalore with Spinzo?",
+    a: "Spinzo charges ₹10 per piece for shirts, t-shirts, trousers, chinos, and jeans using pressurized commercial vacuum-table steam presses. Minimum order is 10 pieces, with free doorstep pickup and delivery on 20+ pieces.",
+  },
+  {
+    q: "How does Spinzo match local ₹10 istri shop rates while offering steam pressing?",
+    a: "Because we operate our own centralized steam-pressing tables at our Silk Board / BTM 1st Stage hub rather than outsourcing to third-party vendors, you get commercial steam pressing at ₹10/piece without carrying clothes down the street or risking coal-iron burn shine.",
+  },
+  {
+    q: "Do you steam press sarees and kurtas?",
+    a: "Yes. Long kurtas and ethnic tops are ₹30 per piece, and cotton, linen, chiffon, or daily sarees are steam pressed at ₹50 per piece with zero safety-pin holes.",
+  },
+  {
+    q: "What is vacuum-table steam ironing vs a roadside coal or dry iron?",
+    a: "Pressurized steam relaxes cotton and linen fibers without crushing them under an overheated metal plate. That eliminates permanent glossy shine marks on dark formal trousers, prevents soot stains, and holds a crisp crease 2 to 3 times longer.",
+  },
+  {
+    q: "What is the minimum order for ironing-only pickups?",
+    a: "Our Steam Ironing service has a 10-piece minimum order, and doorstep pickup and delivery are completely free on orders of 20+ pieces (or when combined with any Wash & Fold load or active Spinzo Pass).",
+  },
+  {
+    q: "Which South Bangalore neighborhoods do you cover for steam ironing?",
+    a: "We serve all 20 South Bangalore zones including BTM Layout (1st & 2nd Stage), HSR Layout, Koramangala, Kudlu, Jayanagar, JP Nagar, Silk Board, Bommanahalli, Bellandur, Sarjapur Road, and Electronic City.",
+  },
 ];
 
 export default function IroningPricesPage() {
   const breadcrumbLd = {
-    '@context': 'https://schema.org',
-    '@type': 'BreadcrumbList',
+    "@context": "https://schema.org",
+    "@type": "BreadcrumbList",
     itemListElement: [
-      { '@type': 'ListItem', position: 1, name: 'Home', item: 'https://spinzonow.com' },
-      { '@type': 'ListItem', position: 2, name: 'Services', item: 'https://spinzonow.com/services' },
-      { '@type': 'ListItem', position: 3, name: 'Ironing Prices Bangalore', item: 'https://spinzonow.com/services/ironing-prices' }
-    ]
+      { "@type": "ListItem", position: 1, name: "Home", item: "https://spinzonow.com" },
+      { "@type": "ListItem", position: 2, name: "Services", item: "https://spinzonow.com/services" },
+      {
+        "@type": "ListItem",
+        position: 3,
+        name: "Steam Ironing Prices Bangalore",
+        item: "https://spinzonow.com/services/ironing-prices",
+      },
+    ],
   };
 
   const faqLd = {
-    '@context': 'https://schema.org',
-    '@type': 'FAQPage',
-    mainEntity: PRICING_FAQS.map(faq => ({
-      '@type': 'Question',
+    "@context": "https://schema.org",
+    "@type": "FAQPage",
+    mainEntity: PRICING_FAQS.map((faq) => ({
+      "@type": "Question",
       name: faq.q,
-      acceptedAnswer: { '@type': 'Answer', text: faq.a }
-    }))
+      acceptedAnswer: { "@type": "Answer", text: faq.a },
+    })),
   };
 
   return (
-    <div className="flex flex-col min-h-screen">
-      <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(breadcrumbLd) }} />
-      <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(faqLd) }} />
+    <div className="flex flex-col min-h-screen bg-[#FAF8F3]">
+      <script
+        type="application/ld+json"
+        dangerouslySetInnerHTML={{ __html: JSON.stringify(breadcrumbLd).replace(/</g, "\\u003c") }}
+      />
+      <script
+        type="application/ld+json"
+        dangerouslySetInnerHTML={{ __html: JSON.stringify(faqLd).replace(/</g, "\\u003c") }}
+      />
       <Navbar />
       <main>
-        <section className="relative pt-28 pb-12 md:pt-36 md:pb-16 bg-gradient-to-b from-[#994BFF]/5 to-white">
-          <div className="max-w-4xl mx-auto px-6 md:px-8 text-center">
-            <span className="text-sm font-bold uppercase tracking-widest text-[#994BFF] mb-3 block">
-              Ironing Prices Bangalore
+        <section className="pt-12 pb-12 md:pt-16 md:pb-16 bg-[#FAF8F3] border-b border-[#E4E0D8]">
+          <div className="max-w-4xl mx-auto px-5 md:px-8">
+            <span className="font-spec text-xs font-semibold uppercase tracking-[0.12em] text-[#0F52FF] mb-3 block">
+              STEAM IRONING RATE CARD · BENGALURU
             </span>
-            <h1 className="text-4xl md:text-5xl font-bold tracking-tighter text-[#1F0B3F] mb-4 font-display">
-              Ironing Prices in Bangalore: <span className="text-[#994BFF]">₹18/Shirt</span>
+            <h1 className="text-4xl md:text-5xl font-bold tracking-[-0.03em] text-[#141316] mb-4 font-display">
+              Commercial Steam Ironing from ₹10 / Piece
             </h1>
-            <p className="text-lg md:text-xl text-zinc-600 leading-relaxed max-w-2xl mx-auto mb-6">
-              Professional steam ironing delivered to your doorstep. Free pickup in 30 minutes.
-              No coal irons. No burnt collars. No carrying clothes to the shop.
+            <p className="text-base md:text-lg text-[#57534E] leading-relaxed max-w-2xl mb-6">
+              Pressurized vacuum-table steam finishing picked up from your flat door. Zero charcoal-iron shine marks on dark trousers, zero burnt collars, and zero plastic tag pins.
             </p>
-            <div className="flex flex-wrap justify-center gap-3">
-              <span className="text-sm bg-white px-4 py-2 rounded-full border border-purple-200 font-medium text-zinc-700">Shirts: ₹18</span>
-              <span className="text-sm bg-white px-4 py-2 rounded-full border border-purple-200 font-medium text-zinc-700">Trousers: ₹18</span>
-              <span className="text-sm bg-white px-4 py-2 rounded-full border border-purple-200 font-medium text-zinc-700">Kurtas: ₹22</span>
-              <span className="text-sm bg-white px-4 py-2 rounded-full border border-purple-200 font-medium text-zinc-700">Sarees: ₹49</span>
+            <div className="flex flex-wrap items-center gap-3 mb-7 font-spec text-xs">
+              <span className="bg-white px-3.5 py-2 rounded-sm border border-[#D6D1C7] font-semibold text-[#141316]">
+                SHIRTS &amp; TROUSERS: ₹10/PC
+              </span>
+              <span className="bg-white px-3.5 py-2 rounded-sm border border-[#D6D1C7] font-semibold text-[#141316]">
+                LONG KURTAS: ₹30/PC
+              </span>
+              <span className="bg-white px-3.5 py-2 rounded-sm border border-[#D6D1C7] font-semibold text-[#141316]">
+                SAREES: ₹50/PC
+              </span>
+              <span className="bg-[#EFECE4] px-3.5 py-2 rounded-sm border border-[#D6D1C7] text-[#57534E]">
+                MIN 10 PCS · FREE PICKUP ON 20+ PCS
+              </span>
             </div>
+
+            <BookingCTA
+              href="https://spinzo.in/?service=steam-ironing&coupon=SPINZO300"
+              planName="Ironing Prices Hero Web"
+              extra={{ service: "steam-ironing" }}
+              className="inline-flex items-center gap-2 px-6 py-3.5 rounded-lg bg-[#0F52FF] hover:bg-[#0B3FD2] text-white font-semibold text-sm transition-colors"
+            >
+              Schedule Steam Ironing Pickup →
+            </BookingCTA>
           </div>
         </section>
 
-        <section className="py-14 bg-white">
-          <div className="max-w-4xl mx-auto px-6 md:px-8">
-            <h2 className="text-2xl md:text-3xl font-bold text-[#1F0B3F] mb-4 text-center font-display">
-              Ironing Charges — Complete Price List
+        <section className="py-14 bg-white border-b border-[#E4E0D8]">
+          <div className="max-w-4xl mx-auto px-5 md:px-8">
+            <h2 className="text-2xl md:text-3xl font-bold text-[#141316] mb-3 font-display">
+              Itemized Steam Ironing Charges
             </h2>
-            <p className="text-zinc-600 text-center mb-8 max-w-2xl mx-auto">
-              All prices include free doorstep pickup and delivery across South Bangalore. Professional steam press, not coal iron.
+            <p className="text-[#57534E] text-sm mb-6">
+              Consistent pricing across all 20 South Bangalore neighborhoods. Minimum 10 pieces per order.
             </p>
-            <div className="overflow-x-auto border border-purple-100/60 rounded-2xl shadow-sm">
+            <div className="overflow-x-auto border border-[#D6D1C7] rounded-sm">
               <table className="w-full text-sm bg-white">
                 <thead>
-                  <tr className="bg-purple-50 border-b border-purple-200">
-                    <th className="py-3.5 px-5 text-left font-bold text-zinc-700">Garment Type</th>
-                    <th className="py-3.5 px-5 text-left font-bold text-[#994BFF]">Spinzo Steam Iron</th>
-                    <th className="py-3.5 px-5 text-left font-bold text-zinc-500">Local Istri Shop</th>
-                    <th className="py-3.5 px-5 text-left font-bold text-zinc-700">Turnaround</th>
+                  <tr className="bg-[#EFECE4] border-b border-[#D6D1C7] font-spec text-xs uppercase">
+                    <th className="py-3.5 px-5 text-left font-bold text-[#141316]">Garment Category</th>
+                    <th className="py-3.5 px-5 text-left font-bold text-[#0F52FF]">SpinZo Steam Press</th>
+                    <th className="py-3.5 px-5 text-left font-bold text-[#57534E]">Corner Coal Shop</th>
+                    <th className="py-3.5 px-5 text-left font-bold text-[#141316]">Turnaround</th>
                   </tr>
                 </thead>
-                <tbody>
+                <tbody className="divide-y divide-[#E4E0D8]">
                   {IRONING_RATES.map((r) => (
-                    <tr key={r.garment} className="border-b border-zinc-100 hover:bg-purple-50/30">
-                      <td className="py-3.5 px-5 font-semibold text-zinc-900">{r.garment}</td>
-                      <td className="py-3.5 px-5 font-bold text-[#994BFF]">{r.ourRate}</td>
-                      <td className="py-3.5 px-5 text-zinc-500">{r.localRate}</td>
-                      <td className="py-3.5 px-5 text-zinc-600">{r.turnaround}</td>
+                    <tr key={r.garment}>
+                      <td className="py-3.5 px-5 font-semibold text-[#141316]">{r.garment}</td>
+                      <td className="py-3.5 px-5 font-spec font-bold text-[#0F52FF]">{r.ourRate}</td>
+                      <td className="py-3.5 px-5 text-[#57534E]">{r.localRate}</td>
+                      <td className="py-3.5 px-5 font-spec text-xs text-[#57534E]">{r.turnaround}</td>
                     </tr>
                   ))}
                 </tbody>
               </table>
             </div>
-            <p className="text-xs text-zinc-400 text-center mt-4">Local istri shop prices are estimates — actual rates vary by area and shop. They do not include pickup or delivery.</p>
-          </div>
-        </section>
-
-        <section className="py-12 bg-gradient-to-b from-purple-50/30 to-white border-y border-purple-100">
-          <div className="max-w-4xl mx-auto px-6 md:px-8">
-            <h2 className="text-2xl md:text-3xl font-bold text-[#1F0B3F] mb-4 text-center font-display">
-              Steam Iron vs Local Iron Shop
-            </h2>
-            <p className="text-zinc-600 text-center mb-8 max-w-2xl mx-auto">
-              Not all ironing is equal. Here&apos;s what you&apos;re actually paying for.
-            </p>
-            <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
-              <div className="bg-white rounded-2xl p-6 border border-green-100 shadow-sm">
-                <h3 className="font-bold text-green-700 text-base mb-3 flex items-center gap-2">
-                  <span className="w-6 h-6 rounded-full bg-green-100 text-green-700 flex items-center justify-center text-xs font-bold">✓</span>
-                  Steam Iron (Spinzo)
-                </h3>
-                <ul className="space-y-2 text-sm text-zinc-600">
-                  <li className="flex gap-2"><span className="text-green-500 shrink-0">→</span>Pressurised steam relaxes fibres — no direct plate contact</li>
-                  <li className="flex gap-2"><span className="text-green-500 shrink-0">→</span>No &quot;iron shine&quot; on dark trousers or shirts</li>
-                  <li className="flex gap-2"><span className="text-green-500 shrink-0">→</span>Free doorstep pickup + delivery — zero travel time</li>
-                  <li className="flex gap-2"><span className="text-green-500 shrink-0">→</span>Crisp finish lasts 2–3× longer than dry iron</li>
-                  <li className="flex gap-2"><span className="text-green-500 shrink-0">→</span>Safe on all fabrics — silk, cotton, linen, synthetics</li>
-                </ul>
-              </div>
-              <div className="bg-white rounded-2xl p-6 border border-amber-100 shadow-sm">
-                <h3 className="font-bold text-amber-700 text-base mb-3 flex items-center gap-2">
-                  <span className="w-6 h-6 rounded-full bg-amber-100 text-amber-700 flex items-center justify-center text-xs font-bold">✗</span>
-                  Local Iron Shop (Istri Wala)
-                </h3>
-                <ul className="space-y-2 text-sm text-zinc-600">
-                  <li className="flex gap-2"><span className="text-amber-500 shrink-0">→</span>Coal iron or dry iron — direct heat crushes fabric fibres</li>
-                  <li className="flex gap-2"><span className="text-amber-500 shrink-0">→</span>Permanent &quot;iron shine&quot; on dark colours from overheated plates</li>
-                  <li className="flex gap-2"><span className="text-amber-500 shrink-0">→</span>Must carry clothes to shop and back — no pickup</li>
-                  <li className="flex gap-2"><span className="text-amber-500 shrink-0">→</span>Delayed during monsoon — coal irons don&apos;t heat in damp weather</li>
-                  <li className="flex gap-2"><span className="text-amber-500 shrink-0">→</span>Risk of burns, soot stains, and crushed buttons</li>
-                </ul>
-              </div>
+            <div className="mt-6">
+              <Link href="/pricing" className="text-sm font-semibold text-[#0F52FF] hover:underline">
+                View Full Per-Kg Wash &amp; Fold and Wash &amp; Iron Rate Card →
+              </Link>
             </div>
           </div>
         </section>
 
-        <section className="py-14 bg-white">
-          <div className="max-w-4xl mx-auto px-6 md:px-8">
-            <div className="bg-purple-50/50 rounded-3xl p-8 md:p-10 border border-purple-100">
-              <h2 className="text-2xl font-bold text-[#1F0B3F] mb-4 font-display text-center">
-                How It Works
-              </h2>
-              <div className="grid grid-cols-1 md:grid-cols-3 gap-6 mt-6">
-                <div className="text-center">
-                  <div className="w-12 h-12 rounded-full bg-[#994BFF] text-white text-lg font-bold flex items-center justify-center mx-auto mb-3">1</div>
-                  <h3 className="font-bold text-zinc-900 text-sm mb-1">Book Online</h3>
-                  <p className="text-xs text-zinc-500">Schedule ironing pickup through the app or web. 30-min average arrival.</p>
-                </div>
-                <div className="text-center">
-                  <div className="w-12 h-12 rounded-full bg-[#994BFF] text-white text-lg font-bold flex items-center justify-center mx-auto mb-3">2</div>
-                  <h3 className="font-bold text-zinc-900 text-sm mb-1">We Pickup</h3>
-                  <p className="text-xs text-zinc-500">Rider collects from your doorstep. Clothes steam pressed at our facility.</p>
-                </div>
-                <div className="text-center">
-                  <div className="w-12 h-12 rounded-full bg-[#994BFF] text-white text-lg font-bold flex items-center justify-center mx-auto mb-3">3</div>
-                  <h3 className="font-bold text-zinc-900 text-sm mb-1">Delivered Fresh</h3>
-                  <p className="text-xs text-zinc-500">Back within 12-24 hours. Crisp, crease-free, and ready to wear.</p>
-                </div>
-              </div>
-              <div className="text-center mt-8">
-                <a href="/pricing" className="inline-flex items-center gap-1.5 text-sm font-semibold text-[#994BFF] hover:underline">
-                  View Complete Rate Card &rarr;
-                </a>
-              </div>
-            </div>
-          </div>
-        </section>
-
-        <section className="py-12 bg-white border-t border-zinc-100">
-          <div className="max-w-3xl mx-auto px-6 md:px-8">
-            <h2 className="text-2xl md:text-3xl font-bold text-[#1F0B3F] mb-6 text-center font-display">
-              Frequently Asked Questions
+        <section className="py-14 bg-[#FAF8F3]">
+          <div className="max-w-3xl mx-auto px-5 md:px-8">
+            <h2 className="text-2xl md:text-3xl font-bold text-[#141316] mb-6 font-display">
+              Steam Ironing Questions
             </h2>
-            <div className="space-y-4">
+            <div className="space-y-3">
               {PRICING_FAQS.map((faq) => (
-                <div key={faq.q} className="bg-purple-50/30 rounded-2xl p-5 border border-purple-100/60">
-                  <h3 className="font-bold text-zinc-900 text-sm mb-2">{faq.q}</h3>
-                  <p className="text-sm text-zinc-600 leading-relaxed">{faq.a}</p>
+                <div key={faq.q} className="bg-white rounded-sm p-5 border border-[#D6D1C7]">
+                  <h3 className="font-bold text-[#141316] text-sm mb-1.5">{faq.q}</h3>
+                  <p className="text-sm text-[#57534E] leading-relaxed">{faq.a}</p>
                 </div>
               ))}
             </div>

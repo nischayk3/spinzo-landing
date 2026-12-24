@@ -31,44 +31,44 @@ const SPEED = [
 
 const locationSpecificContent = {
   'jayanagar': {
-    subtitle: 'Jayanagar is one of Bangalore\'s oldest and most well-planned neighborhoods, home to families, professionals, and students alike. Spinzo brings premium laundry pickup and delivery right to your doorstep — whether you\'re in 3rd Block, 4th Block, or the quieter streets of Dollars Colony.',
-    highlights: ['Family-friendly residential area with multi-generational households', 'Home to Jayanagar 4th Block shopping complex and commercial hubs', 'Close to BTM Layout, JP Nagar, and Wilson Garden'],
-    nearbyDesc: 'serving Jayanagar 3rd & 4th Block, KR Garden, Dollars Colony, and surrounding areas',
+    subtitle: 'Jayanagar is one of Bangalore\'s oldest and most well-planned family neighborhoods. Spinzo brings RO-softened water wash, crisp commercial steam ironing, and 30-minute doorstep pickup across 3rd Block, 4th Block, 7th Block, and Dollars Colony — with zero wallet lock-ins and direct phone and app support.',
+    highlights: ['Dedicated 1-order = 1-drum family wash (zero mixing with strangers\' clothes)', 'Crisp commercial steam ironing for cottons, formals & kurtas without coal-iron shine marks', 'Covers Jayanagar 1st–9th Block, Ashoka Pillar, JSS Circle & Dollars Colony (8 AM – 10 PM)'],
+    nearbyDesc: 'serving Jayanagar 3rd, 4th & 7th Block, KR Garden, Ashoka Pillar, and Dollars Colony',
   },
   'jp-nagar': {
-    subtitle: 'JP Nagar is a sprawling residential locality popular with working professionals and families. Spinzo covers all phases of JP Nagar with 30-minute pickup and delivery within hours.',
-    highlights: ['Large residential area with multiple phases (1st to 5th)', 'High concentration of working professionals and dual-income families', 'Adjacent to Jayanagar and close to BTM Layout'],
-    nearbyDesc: 'serving all phases of JP Nagar including 1st through 5th Phase',
+    subtitle: 'JP Nagar\'s gated apartments and independent homes across Phases 1 through 7 count on Spinzo for reliable weekly Wash & Iron, blanket deep-cleans, and 30-minute doorstep pickup — backed by live digital weighing and flexible Spinzo Pass plans with vacation pause.',
+    highlights: ['Weekly & bi-weekly family loads with RO-softened water that keeps whites bright', 'Gated-community friendly doorstep & MyGate-coordinated pickups across Phases 1–7', 'Covers Brigade Millennium, Puttenahalli, Ranga Shankara, Central Mall & 6th–7th Phase'],
+    nearbyDesc: 'serving all phases of JP Nagar (1st through 7th Phase), Puttenahalli & Brigade Millennium',
   },
   'btm-layout': {
-    subtitle: 'BTM Layout is a bustling hub for tech professionals and students. Our 30-minute pickup guarantee is perfect for busy schedules — we pick up your laundry while you work.',
-    highlights: ['Popular residential area near tech parks and offices', 'High density of working professionals and students', 'Excellent connectivity to Koramangala, JP Nagar, and HSR Layout'],
-    nearbyDesc: 'serving BTM 1st & 2nd Stage, Kasuvenahalli, Srirampura, and nearby areas',
+    subtitle: 'BTM Layout (1st & 2nd Stage) is right next to our Silk Board dark store — giving PG residents, students, and IT professionals our fastest 25-minute pickup, 6–12 hour delivery, and zero shared-washer hygiene hassles.',
+    highlights: ['Skip broken or queued PG washing machines across BTM 1st & 2nd Stage, Mico Layout & Tavarekere', '6–8 hour Express delivery + late evening pickup slots up to 10 PM', 'Live digital weighing at your gate with zero hidden charges or forced prepaid wallets'],
+    nearbyDesc: 'serving BTM 1st & 2nd Stage, Mico Layout, Udupi Garden, BTM Lake & Tavarekere',
   },
   'koramangala': {
-    subtitle: 'Koramangala is the heart of Bangalore\'s startup and tech scene. Spinzo is the perfect laundry partner for professionals who value their time.',
-    highlights: ['Bangalore\'s most vibrant startup and restaurant hub', 'High density of young professionals and working couples', '80 Ft Road, Sony World Junction, and multiple commercial centres'],
-    nearbyDesc: 'serving all 8 blocks of Koramangala, Jakkasandra, KHB Colony, and 80 Ft Road area',
+    subtitle: 'Koramangala\'s startup teams, tech professionals, and coliving residents rely on Spinzo for 24-minute pickup, 6–12 hour turnaround, zero plastic tag pin-holes in shirt collars, and late-evening delivery slots up to 10 PM.',
+    highlights: ['Zero plastic tag pins punched into collars + 1-order = 1-drum individual wash', 'Same-day 6–8 hour Express Wash & Fold + ₹10/pc crisp Steam Ironing', 'Covers Koramangala Blocks 1–8, NGV, Sony World, 80 Ft Road & Jakkasandra'],
+    nearbyDesc: 'serving all 8 blocks of Koramangala, NGV, Jakkasandra, KHB Colony, and 80 Ft Road',
   },
   'hsr-layout': {
-    subtitle: 'HSR Layout is one of South Bangalore\'s most sought-after residential areas. Spinzo covers every sector with our fast 30-minute pickup service.',
-    highlights: ['Well-planned layout with Sectors 1-7', 'Popular among tech professionals and families', 'Excellent social and dining scene makes residents busy and time-pressed'],
-    nearbyDesc: 'serving all sectors of HSR Layout from Sector 1 to 7, plus SS Colony and Hosapalya',
+    subtitle: 'HSR Layout Sectors 1–7 are packed with busy startup professionals and families who can\'t wait 3 days for laundry. Spinzo delivers 27-minute pickup, RO-softened water wash (fighting borewell hardness), and crisp ₹10/pc steam press across every sector.',
+    highlights: ['RO-softened water wash protects office whites from HSR borewell/hard-water yellowing', 'Morning (before 9 AM) & late-evening (up to 10 PM) pickup loops across 27th Main & Sectors 1–7', 'Covers Agara, Parangi Palya, BDA Complex, NIFT, Sobha Daffodil & coliving hubs'],
+    nearbyDesc: 'serving HSR Layout Sectors 1–7, 27th Main, Agara, SS Colony & Hosapalya',
   },
   'silk-board': {
-    subtitle: 'Silk Board is the transport heartbeat of South Bangalore — and our fastest pickup zone. Our dark store is located right here, so we can reach most addresses in under 20 minutes.',
-    highlights: ['Our South Bangalore dark store is located right at Silk Board', 'Fastest pickup zone in the entire Spinzo network (18 mins average)', 'Gives us a speed advantage that competitors with centralised plants can\'t match'],
-    nearbyDesc: 'serving Central Silk Board Colony, BTM 2nd Stage, Madiwala and nearby areas',
+    subtitle: 'Silk Board is the transport heartbeat of South Bangalore — and our fastest pickup zone. Our dark store is located right here on Outer Ring Road (BTM 1st Stage), reaching most addresses in 18 minutes.',
+    highlights: ['Our South Bangalore dark store is right at Silk Board / BTM 1st Stage (18-min avg pickup)', 'Zero 3-day centralized plant delays — washed, dried, and delivered in 6–12 hours', 'Direct service lanes bypassing Silk Board junction traffic'],
+    nearbyDesc: 'serving Central Silk Board Colony, BTM 1st & 2nd Stage, Madiwala & HSR Sector 6',
   },
   'kudlu': {
-    subtitle: 'Kudlu and HSR Extension are rapidly growing residential areas. Spinzo brings professional laundry care to this developing neighborhood with the same speed and quality.',
-    highlights: ['Fast-growing residential extension off HSR Layout', 'Conveniently located near Hosur Main Road and Wipro Junction', 'Popular with families moving to South Bangalore'],
-    nearbyDesc: 'serving Kudlu Main Road, Kudlu Gate, HSR Extension, Gottigere, and surrounding areas',
+    subtitle: 'Kudlu, Kudlu Gate, and Haralur gated communities deal with severe tanker & borewell hard water that stiffens cottons and turns whites grey. Spinzo brings RO-softened commercial laundry, crisp steam ironing, and 26-minute MyGate-friendly pickup right to your society.',
+    highlights: ['RO-softened water wash eliminates tanker/borewell hard-water stiffness & fabric greying', 'Serving Sattva/Salarpuria, SNN Estates, Puravankara, Assetz & Sun City gated societies', 'Convenient for Namma Metro Yellow Line (Kudlu Gate) & Electronic City/ORR commuters'],
+    nearbyDesc: 'serving Kudlu Main Road, Kudlu Gate, HSR Extension, Singasandra, Haralur & Hosa Road',
   },
   'bommanahalli': {
-    subtitle: 'Bommanahalli is a key Southern suburb connecting Bangalore to Electronic City. Spinzo covers Bommanahalli and nearby Begur with our 30-minute pickup.',
-    highlights: ['Strategic location on the Hosur Road corridor to Electronic City', 'Growing residential community with many new apartments', 'Close to industrial and IT zones'],
-    nearbyDesc: 'serving Bommanahalli Main Road, Begur, Chowdeshwari Layout, and Devarachikkanna Layout',
+    subtitle: 'Bommanahalli and the Hosur Road corridor connect South Bangalore directly to Electronic City. Spinzo delivers 28-minute doorstep pickup, individual-drum RO-water washing, and same-day turnaround for apartments and PGs.',
+    highlights: ['RO-water wash & hygienic commercial tumble drying (zero monsoon musty odor)', 'Scheduled outside 8–10 AM Hosur Road rush for reliable 30-min pickups', 'Covers Bommanahalli Metro, Mangammanapalya, Garvebhavipalya & Chowdeshwari Layout'],
+    nearbyDesc: 'serving Bommanahalli Main Road, Bommanahalli Metro, Mangammanapalya & Garvebhavipalya',
   },
   'wilson-garden': {
     subtitle: 'Wilson Garden is a well-established neighborhood in South Bangalore known for its leafy streets and tight-knit community. Spinzo provides reliable laundry service to every home here.',
@@ -137,38 +137,36 @@ function SpeedComparisonTable({ area }) {
     ? `How ${area} Competitors Compare on Speed`
     : 'How Bangalore Laundry Services Compare';
   return (
-    <section className="py-12 bg-gradient-to-b from-purple-50/30 to-white border-y border-purple-100">
-      <div className="max-w-5xl mx-auto px-6 md:px-8 text-center">
-        <span className="inline-block text-sm font-bold uppercase tracking-widest text-[#994BFF] mb-3">
-          Speed Comparison
+    <section className="py-16 bg-[#EDF5FF] border-y border-[#08142C]/6">
+      <div className="max-w-5xl mx-auto px-5 md:px-8 text-center">
+        <span className="inline-block font-spec text-[11px] font-bold uppercase tracking-[0.08em] text-[#0F52FF] bg-white px-3.5 py-1 rounded-full mb-3">
+          SPEED BENCHMARK
         </span>
-        <h2 className="text-2xl md:text-3xl font-bold text-[#1F0B3F] mb-2 font-display">
+        <h2 className="text-2xl sm:text-3xl font-extrabold text-[#08142C] mb-2 font-display">
           {title}
         </h2>
-        <p className="text-zinc-500 text-sm mb-8 max-w-xl mx-auto">
-          Pickup-to-delivery turnaround for standard wash &amp; fold. Verified against public listings (Oct 2026).
+        <p className="text-[#3F4E6B] text-sm mb-8 max-w-xl mx-auto">
+          Pickup-to-delivery turnaround for standard wash &amp; fold across South Bangalore.
         </p>
-        <div className="overflow-x-auto">
-          <table className="w-full max-w-2xl mx-auto text-sm">
+        <div className="overflow-x-auto spinzo-card rounded-[24px] max-w-2xl mx-auto">
+          <table className="w-full text-sm bg-white">
             <thead>
-              <tr className="border-b-2 border-purple-200">
-                <th className="py-3 px-4 text-left font-bold text-zinc-500 text-xs uppercase tracking-wider">Rank</th>
-                <th className="py-3 px-4 text-left font-bold text-zinc-500 text-xs uppercase tracking-wider">Service</th>
-                <th className="py-3 px-4 text-left font-bold text-zinc-500 text-xs uppercase tracking-wider">Pickup</th>
-                <th className="py-3 px-4 text-left font-bold text-zinc-500 text-xs uppercase tracking-wider">Delivery</th>
+              <tr className="bg-[#07142E] text-white">
+                <th className="py-3.5 px-4 text-left font-bold text-xs uppercase tracking-wider">Rank</th>
+                <th className="py-3.5 px-4 text-left font-bold text-xs uppercase tracking-wider">Service</th>
+                <th className="py-3.5 px-4 text-left font-bold text-xs uppercase tracking-wider">Pickup</th>
+                <th className="py-3.5 px-4 text-left font-bold text-xs uppercase tracking-wider">Delivery</th>
               </tr>
             </thead>
-            <tbody>
+            <tbody className="divide-y divide-[#E4E8F0]">
               {SPEED.map((s) => (
                 <tr
                   key={s.name}
-                  className={`border-b border-gray-100 ${
-                    s.ours ? 'bg-purple-50 font-semibold' : ''
-                  }`}
+                  className={s.ours ? 'bg-[#EDF5FF] font-bold' : ''}
                 >
-                  <td className="py-3 px-4 text-zinc-400 text-xs">
+                  <td className="py-3 px-4 text-[#64748B] text-xs text-left">
                     {s.ours ? (
-                      <span className="inline-flex items-center justify-center w-6 h-6 rounded-full bg-[#994BFF] text-white text-xs font-bold">
+                      <span className="inline-flex items-center justify-center w-6 h-6 rounded-full bg-[#0F52FF] text-white text-xs font-bold">
                         {s.rank}
                       </span>
                     ) : (
@@ -176,14 +174,14 @@ function SpeedComparisonTable({ area }) {
                     )}
                   </td>
                   <td className="py-3 px-4 text-left">
-                    <span className={s.ours ? 'text-[#994BFF] font-bold' : 'text-zinc-700'}>
+                    <span className={s.ours ? 'text-[#0F52FF] font-extrabold' : 'text-[#08142C]'}>
                       {s.name}
                     </span>
-                    {s.note && <span className="text-xs text-zinc-400 ml-1">({s.note})</span>}
+                    {s.note && <span className="text-xs text-[#64748B] ml-1">({s.note})</span>}
                   </td>
-                  <td className="py-3 px-4 text-zinc-600">{s.pickup}</td>
-                  <td className="py-3 px-4">
-                    <span className={`font-semibold ${s.ours ? 'text-green-600' : 'text-zinc-600'}`}>
+                  <td className="py-3 px-4 text-[#3F4E6B] text-left">{s.pickup}</td>
+                  <td className="py-3 px-4 text-left">
+                    <span className={`font-bold ${s.ours ? 'text-[#059669]' : 'text-[#3F4E6B]'}`}>
                       {s.delivery}
                     </span>
                   </td>
@@ -192,8 +190,8 @@ function SpeedComparisonTable({ area }) {
             </tbody>
           </table>
         </div>
-        <p className="text-xs text-zinc-400 mt-6 max-w-lg mx-auto">
-          The only other service within 24 hours is Fab Fresh (Silk Board only). Spinzo is 4–20× faster than every on-demand laundry service in South Bangalore.
+        <p className="text-xs text-[#64748B] mt-6 max-w-lg mx-auto">
+          SpinZo is 4–20× faster than every on-demand laundry service in South Bangalore.
         </p>
       </div>
     </section>
@@ -225,7 +223,36 @@ function getUniqueFAQs(name) {
   ];
 }
 
+const GEO_NEIGHBORS = {
+  'btm-layout': ['hsr-layout', 'koramangala', 'jp-nagar', 'jayanagar', 'silk-board', 'tavarekere'],
+  'hsr-layout': ['btm-layout', 'kudlu', 'koramangala', 'silk-board', 'bommanahalli', 'harlur', 'bellandur'],
+  'kudlu': ['hsr-layout', 'bommanahalli', 'harlur', 'begur', 'btm-layout', 'electronic-city'],
+  'koramangala': ['btm-layout', 'hsr-layout', 'madiwala', 'adugodi', 'sg-palya', 'silk-board'],
+  'jayanagar': ['jp-nagar', 'btm-layout', 'wilson-garden', 'shanti-nagar', 'sg-palya'],
+  'jp-nagar': ['jayanagar', 'btm-layout', 'bommanahalli', 'begur', 'silk-board'],
+  'silk-board': ['btm-layout', 'hsr-layout', 'madiwala', 'bommanahalli', 'koramangala', 'kudlu'],
+  'bommanahalli': ['kudlu', 'hsr-layout', 'btm-layout', 'silk-board', 'begur', 's-r-layout'],
+  'wilson-garden': ['jayanagar', 'shanti-nagar', 'adugodi', 'koramangala'],
+  'shanti-nagar': ['wilson-garden', 'jayanagar', 'adugodi', 'koramangala'],
+  'adugodi': ['koramangala', 'sg-palya', 'wilson-garden', 'madiwala'],
+  'sg-palya': ['koramangala', 'tavarekere', 'madiwala', 'btm-layout'],
+  'tavarekere': ['btm-layout', 'sg-palya', 'madiwala', 'koramangala'],
+  'madiwala': ['silk-board', 'koramangala', 'tavarekere', 'btm-layout', 'hsr-layout'],
+  's-r-layout': ['bommanahalli', 'silk-board', 'btm-layout', 'kudlu'],
+  'harlur': ['hsr-layout', 'kudlu', 'bellandur', 'sarjapur-road'],
+  'begur': ['kudlu', 'bommanahalli', 'jp-nagar', 'electronic-city'],
+  'sarjapur-road': ['bellandur', 'harlur', 'hsr-layout', 'kudlu'],
+  'electronic-city': ['kudlu', 'begur', 'bommanahalli', 'hsr-layout'],
+  'bellandur': ['hsr-layout', 'harlur', 'sarjapur-road', 'koramangala'],
+};
+
 function getNearbyLinks(slug) {
+  const neighborSlugs = GEO_NEIGHBORS[slug];
+  if (neighborSlugs) {
+    return neighborSlugs
+      .map((s) => SERVICE_LOCATIONS.find((l) => l.slug === s))
+      .filter(Boolean);
+  }
   const currentIndex = SERVICE_LOCATIONS.findIndex(l => l.slug === slug);
   const nearby = [];
   if (currentIndex > 0) nearby.push(SERVICE_LOCATIONS[currentIndex - 1]);
@@ -290,7 +317,7 @@ export async function generateMetadata({ params }) {
     },
     openGraph: {
       title: `Laundry Service in ${locationName} | Spinzo`,
-      description: `Get laundry picked up in ${pickup} in ${locationName}. Wash & Fold ₹85/kg, Steam Ironing & Dry Cleaning delivered to your door.`,
+      description: `Get laundry picked up in ${pickup} in ${locationName}. Wash & Fold ₹85/kg, Wash & Iron ₹140/kg & Steam Ironing ₹10/pc delivered to your door.`,
       url: `https://spinzonow.com/locations/${location}`,
       siteName: 'Spinzo',
       locale: 'en_IN',
@@ -345,7 +372,7 @@ export default async function LocationPage({ params }) {
       {
         '@type': 'OpeningHoursSpecification',
         dayOfWeek: ['Monday', 'Tuesday', 'Wednesday', 'Thursday', 'Friday', 'Saturday', 'Sunday'],
-        opens: '09:00',
+        opens: '08:00',
         closes: '22:00',
       },
     ],
@@ -361,19 +388,13 @@ export default async function LocationPage({ params }) {
       '@type': 'Place',
       name: nearby.slice(0, 5).join(', ')
     },
-    description: `Professional laundry, dry cleaning, and ironing service in ${name}, Bangalore. 30 min pickup and 6 hour delivery.`,
-    aggregateRating: {
-      '@type': 'AggregateRating',
-      ratingValue: '4.8',
-      bestRating: '5',
-      ratingCount: '2000'
-    }
+    description: `Professional laundry, wash & fold, steam ironing, and gentle stain-care service in ${name}, Bangalore. 30-min pickup and 6-12 hour delivery.`,
   };
 
   const faqSchema = {
     '@context': 'https://schema.org',
     '@type': 'FAQPage',
-    mainEntity: uniqueFAQs.slice(0, 4).map(faq => ({
+    mainEntity: uniqueFAQs.map(faq => ({
       '@type': 'Question',
       name: faq.question,
       acceptedAnswer: {
@@ -399,76 +420,69 @@ export default async function LocationPage({ params }) {
       <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(breadcrumbLd) }} />
 
       <Navbar />
-      <main>
+      <main className="bg-[#FAF8F3] text-[#08142C]">
         {/* Hero Section with location name */}
-        <section className="relative pt-24 pb-12 md:pt-28 md:pb-16 bg-gradient-to-b from-[#994BFF]/5 to-white overflow-hidden">
-          <div className="absolute top-0 right-0 w-1/3 h-full bg-gradient-to-l from-[#994BFF]/5 to-transparent pointer-events-none" />
-          <div className="max-w-7xl mx-auto px-6 md:px-8 relative">
+        <section className="relative pt-10 pb-14 md:pt-14 md:pb-20 overflow-hidden">
+          <div className="max-w-7xl mx-auto px-5 md:px-8 relative">
             <div className="max-w-3xl">
-              <div className="flex items-center gap-3 mb-4">
-                <div className="w-10 h-10 rounded-full bg-[#994BFF]/10 flex items-center justify-center">
-                  <svg className="w-5 h-5 text-[#994BFF]" fill="none" viewBox="0 0 24 24" stroke="currentColor" strokeWidth={1.5}>
-                    <path strokeLinecap="round" strokeLinejoin="round" d="M15 10.5a3 3 0 11-6 0 3 3 0 016 0z" />
-                    <path strokeLinecap="round" strokeLinejoin="round" d="M19.5 10.5c0 7.142-7.5 11.25-7.5 11.25S4.5 17.642 4.5 10.5a7.5 7.5 0 1115 0z" />
-                  </svg>
-                </div>
-                <span className="text-sm font-medium text-[#994BFF] bg-[#994BFF]/5 px-3 py-1 rounded-full">Premium Laundry Service</span>
+              <div className="flex items-center gap-2.5 mb-4">
+                <span className="inline-flex items-center gap-2 font-spec text-[11px] font-bold uppercase tracking-[0.08em] text-[#0F52FF] bg-[#EDF5FF] px-3.5 py-1.5 rounded-full">
+                  <span className="w-1.5 h-1.5 rounded-full bg-[#10E5B2]" />
+                  {pincode ? `${name.toUpperCase()} · ${pincode}` : `${name.toUpperCase()} DISPATCH ZONE`}
+                </span>
               </div>
-              <h1 className="text-4xl md:text-5xl lg:text-6xl font-bold tracking-tighter text-[#1F0B3F] mb-4 font-display">
-                Laundry Service in {name}
+              <h1 className="text-4xl sm:text-5xl lg:text-[56px] font-extrabold tracking-[-0.035em] leading-[1.02] text-[#08142C] mb-4 font-display">
+                Laundry Service in{" "}
+                <em className="font-editorial font-normal italic text-[#0F52FF]">
+                  {name}
+                </em>
               </h1>
-              <p className="text-lg md:text-xl text-zinc-600 leading-relaxed mb-4">
+              <p className="text-base sm:text-lg text-[#3F4E6B] leading-[1.65] mb-4">
                 {content.subtitle}
               </p>
-              <p className="text-zinc-500 mb-2">
-                <span className="font-medium">📍 Serving {content.nearbyDesc}.</span>
+              <p className="text-sm font-semibold text-[#08142C] mb-1.5">
+                Serving {content.nearbyDesc}.
               </p>
-              {pincode && (
-                <p className="text-sm text-zinc-400">
-                  <span className="font-medium">Pincode:</span> {pincode}
-                </p>
-              )}
               {landmarks && (
-                <p className="text-sm text-zinc-500 mt-1">
-                  <span className="font-medium">Local landmarks:</span> {landmarks.join(', ')}
+                <p className="text-xs sm:text-sm text-[#64748B]">
+                  <span className="font-semibold text-[#3F4E6B]">Local landmarks:</span> {landmarks.join(', ')}
                 </p>
               )}
 
-              {/* Hub note — only for Silk Board and others that have it */}
+              {/* Hub note */}
               {hubNote && (
-                <div className="mt-4 p-4 bg-[#994BFF]/5 border border-[#994BFF]/20 rounded-xl">
-                  <p className="text-sm text-[#1F0B3F] font-semibold">📍 {hubNote}</p>
+                <div className="mt-4 p-4 bg-[#EDF5FF] border border-[#0F52FF]/20 rounded-2xl">
+                  <p className="text-sm text-[#08142C] font-bold">{hubNote}</p>
                 </div>
               )}
 
               {/* Key USPs strip */}
-              <div className="flex flex-wrap gap-3 mt-6">
-                <span className="text-xs font-semibold text-zinc-600 bg-white px-3 py-1.5 rounded-full border border-purple-200 shadow-sm">⏱ {pickupTime || '30-min'} pickup</span>
-                <span className="text-xs font-semibold text-zinc-600 bg-white px-3 py-1.5 rounded-full border border-purple-200 shadow-sm">🚚 Free doorstep delivery</span>
-                <span className="text-xs font-semibold text-zinc-600 bg-white px-3 py-1.5 rounded-full border border-purple-200 shadow-sm">📱 Track in app</span>
+              <div className="flex flex-wrap gap-2.5 mt-6">
+                <span className="font-spec text-xs font-bold text-[#0F52FF] bg-white px-3.5 py-1.5 rounded-full border border-[#E4E8F0] shadow-xs">
+                  {pickupTime || '30-min'} pickup
+                </span>
+                <span className="font-spec text-xs font-bold text-[#064E3B] bg-[#D1FAE5] px-3.5 py-1.5 rounded-full">
+                  Free doorstep delivery
+                </span>
+                <span className="font-spec text-xs font-bold text-[#08142C] bg-white px-3.5 py-1.5 rounded-full border border-[#E4E8F0] shadow-xs">
+                  1 Order = 1 Solo Drum
+                </span>
               </div>
 
-              {/* Keywords + CTA */}
-              <div className="mt-8">
+              {/* CTA */}
+              <div className="mt-6">
                 <LocationHeroCTA slug={loc.slug} name={name} />
-                <div className="flex flex-wrap gap-2 mt-4">
-                  {keywords.slice(0, 3).map((kw) => (
-                    <span key={kw} className="text-xs text-zinc-400 bg-white px-2.5 py-1 rounded-md border border-zinc-100">
-                      {kw}
-                    </span>
-                  ))}
-                </div>
               </div>
             </div>
 
             {/* Nearby areas card */}
-            <div className="mt-10 p-5 bg-white rounded-2xl border border-purple-100/60 shadow-sm max-w-xl">
-              <p className="text-xs font-bold uppercase tracking-wider text-[#994BFF] mb-3">
-                Areas We Serve in {name}
+            <div className="mt-10 p-6 spinzo-card rounded-[24px] max-w-2xl">
+              <p className="font-spec text-[11px] font-bold uppercase tracking-[0.08em] text-[#0F52FF] mb-3">
+                STREETS &amp; POCKETS WE COVER IN {name.toUpperCase()}
               </p>
               <div className="flex flex-wrap gap-2">
                 {nearby.slice(0, 6).map((area) => (
-                  <span key={area} className="text-sm bg-purple-50 text-zinc-700 px-3 py-1.5 rounded-md border border-purple-100/50">
+                  <span key={area} className="text-xs sm:text-sm font-semibold bg-[#EDF5FF] text-[#08142C] px-3.5 py-1.5 rounded-full">
                     {area}
                   </span>
                 ))}
@@ -479,18 +493,20 @@ export default async function LocationPage({ params }) {
 
         {/* Local Proof Section */}
         {localReview && (
-          <section className="py-8 bg-purple-50/30 border-y border-purple-100">
-            <div className="max-w-7xl mx-auto px-6 md:px-8">
-              <div className="flex items-center gap-4 bg-white p-6 rounded-2xl shadow-sm border border-purple-100">
-                <div className="flex-shrink-0 flex items-center justify-center w-12 h-12 bg-purple-100 text-purple-700 rounded-full font-bold text-xl">
+          <section className="py-8 bg-[#EDF5FF] border-y border-[#08142C]/6">
+            <div className="max-w-7xl mx-auto px-5 md:px-8">
+              <div className="flex items-start sm:items-center gap-4 spinzo-card p-6 rounded-[24px]">
+                <div className="flex-shrink-0 flex items-center justify-center w-12 h-12 bg-[#0F52FF] text-white rounded-full font-extrabold text-lg font-display">
                   {localReview.name.charAt(0)}
                 </div>
                 <div>
-                  <div className="flex text-yellow-400 text-sm mb-1">
+                  <div className="flex text-[#FFB324] text-sm mb-1">
                     ★★★★★
                   </div>
-                  <p className="text-zinc-700 italic">"{localReview.text}"</p>
-                  <p className="text-xs text-zinc-500 mt-1">— {localReview.name}, {name} Resident</p>
+                  <p className="text-[#08142C] font-medium">&ldquo;{localReview.text}&rdquo;</p>
+                  <p className="font-spec text-xs text-[#64748B] mt-1.5 uppercase tracking-[0.04em]">
+                    — {localReview.name}, {name} Resident
+                  </p>
                 </div>
               </div>
             </div>
@@ -498,24 +514,24 @@ export default async function LocationPage({ params }) {
         )}
 
         {/* Why This Area Section */}
-        <section className="py-12 md:py-16 bg-white">
-          <div className="max-w-7xl mx-auto px-6 md:px-8">
+        <section className="py-14 md:py-18 bg-white">
+          <div className="max-w-7xl mx-auto px-5 md:px-8">
             <div className="max-w-3xl">
-              <h2 className="text-2xl md:text-3xl font-bold text-[#1F0B3F] mb-6 font-display">
-                Why {name} Residents Choose Spinzo
+              <h2 className="text-2xl sm:text-3xl font-extrabold text-[#08142C] mb-6 font-display">
+                Why {name} Residents Choose SpinZo
               </h2>
             </div>
-            <div className="grid grid-cols-1 md:grid-cols-3 gap-4">
+            <div className="grid grid-cols-1 md:grid-cols-3 gap-5">
               {content.highlights.map((h, i) => (
-                <div key={i} className="p-5 bg-purple-50/40 rounded-xl border border-purple-100/50 hover:border-[#994BFF]/20 transition-colors">
-                  <p className="text-zinc-700 leading-relaxed">{h}</p>
+                <div key={i} className="p-6 bg-[#FAF8F3] rounded-[22px] border border-[#E4E8F0]">
+                  <p className="text-[#3F4E6B] text-sm sm:text-[15px] leading-relaxed font-medium">{h}</p>
                 </div>
               ))}
             </div>
             {accessNote && (
-              <div className="mt-6 max-w-3xl p-5 bg-purple-50/20 rounded-xl border border-purple-100/40">
-                <p className="text-sm text-zinc-600 leading-relaxed">
-                  <span className="font-semibold">Rider note:</span> {accessNote}
+              <div className="mt-6 max-w-3xl p-5 bg-[#EDF5FF] rounded-2xl border border-[#0F52FF]/15">
+                <p className="text-sm text-[#08142C] leading-relaxed">
+                  <span className="font-bold text-[#0F52FF]">Rider note:</span> {accessNote}
                 </p>
               </div>
             )}
@@ -529,15 +545,15 @@ export default async function LocationPage({ params }) {
         <Services />
 
         {/* Location-specific pricing */}
-        <section className="py-16 bg-gradient-to-b from-white to-purple-50/20">
-          <div className="max-w-7xl mx-auto px-6 md:px-8">
-            <h2 className="text-3xl font-bold text-[#1F0B3F] mb-2 text-center font-display">
+        <section className="py-16 bg-white border-t border-[#E4E8F0]">
+          <div className="max-w-7xl mx-auto px-5 md:px-8">
+            <h2 className="text-3xl font-extrabold text-[#08142C] mb-2 text-center font-display">
               Laundry Service Prices in {name}
             </h2>
-            <p className="text-zinc-500 text-center mb-10 max-w-2xl mx-auto">
-              Transparent weight-based pricing. No hidden charges. Free pickup and delivery in {name}.
+            <p className="text-[#3F4E6B] text-center mb-10 max-w-2xl mx-auto text-sm sm:text-base">
+              Transparent weight-based pricing. Live digital weighing at your door. Free pickup and delivery in {name}.
             </p>
-            <div className="grid grid-cols-2 lg:grid-cols-4 gap-4 max-w-5xl mx-auto">
+            <div className="grid grid-cols-2 lg:grid-cols-4 gap-4 sm:gap-5 max-w-6xl mx-auto">
               {SERVICES.map((item) => {
                 const targetUrl = hasIntersectionPage(loc.slug, item.slug)
                   ? `/locations/${loc.slug}/${item.slug}`
@@ -546,27 +562,27 @@ export default async function LocationPage({ params }) {
                   <a
                     key={item.slug}
                     href={targetUrl}
-                    className="group bg-white rounded-2xl p-5 border border-purple-100/60 shadow-sm text-center hover:shadow-lg hover:border-[#994BFF]/40 hover:-translate-y-1 transition-all duration-300 block"
+                    className="group spinzo-card spinzo-card-hover rounded-[24px] p-5 text-center block"
                   >
-                    <div className="text-xs font-bold text-[#994BFF] uppercase tracking-wider mb-1">
+                    <div className="font-spec text-[10.5px] font-bold text-[#0F52FF] uppercase tracking-[0.06em] mb-1.5">
                       {item.turnaround || 'Express'}
                     </div>
-                    <h3 className="font-bold text-zinc-900 group-hover:text-[#994BFF] transition-colors">
-                      {item.name}
+                    <h3 className="font-extrabold text-[#08142C] group-hover:text-[#0F52FF] transition-colors font-display text-base">
+                      {item.shortName || item.name}
                     </h3>
-                    <p className="text-2xl font-extrabold text-[#1F0B3F] mt-2 mb-3">
+                    <p className="text-2xl font-extrabold text-[#08142C] mt-2 mb-3 font-display">
                       {item.price}
                     </p>
-                    <span className="inline-flex items-center gap-1 text-xs font-semibold text-[#994BFF] group-hover:gap-1.5 transition-all">
+                    <span className="inline-flex items-center gap-1 text-xs font-bold text-[#0F52FF]">
                       {hasIntersectionPage(loc.slug, item.slug) ? `${item.shortName} in ${name} →` : `View details →`}
                     </span>
                   </a>
                 );
               })}
             </div>
-            <div className="text-center mt-6">
-              <a href="/pricing" className="inline-flex items-center gap-1.5 text-sm font-semibold text-[#994BFF] hover:underline">
-                View Full Rate Card &rarr; Wash &amp; Fold &#x20B9;85/kg &middot; Ironing &#x20B9;18/pc
+            <div className="text-center mt-8">
+              <a href="/pricing" className="inline-flex items-center gap-1.5 text-sm font-bold text-[#0F52FF] hover:underline">
+                View Full Rate Card · Wash &amp; Fold ₹85/kg · Steam Ironing ₹10/pc →
               </a>
             </div>
           </div>
@@ -577,19 +593,15 @@ export default async function LocationPage({ params }) {
 
         {/* Near Me SEO Block */}
         <section className="py-12 bg-white">
-          <div className="max-w-3xl mx-auto px-6 md:px-8 text-center">
-            <p className="text-zinc-600 text-sm leading-relaxed">
-              <strong>Looking for &ldquo;laundry service near me&rdquo; in {name}?</strong> You&apos;ve found it.
-              Spinzo is the fastest laundry pickup and delivery service in {name}, Bangalore.
-              We pick up your clothes within 30 minutes and deliver them fresh within hours.
-              Whether you need Wash & Fold, Wash & Iron, Steam Ironing, or Blanket Wash —
-              we handle everything with premium care. <strong>Free doorstep pickup and delivery</strong> across {name}.
+          <div className="max-w-3xl mx-auto px-5 md:px-8 text-center">
+            <p className="text-[#3F4E6B] text-sm leading-relaxed">
+              <strong>Looking for &ldquo;laundry service near me&rdquo; in {name}?</strong> SpinZo is South Bangalore&apos;s fastest solo-drum laundry pickup and delivery service in {name}.
+              We pick up your clothes within 30 minutes and return them fresh within hours — Wash &amp; Fold, Wash &amp; Iron, Steam Ironing, or Blanket Wash — with <strong>free doorstep pickup and delivery</strong> across {name}.
             </p>
           </div>
         </section>
 
         <HowItWorks />
-        <OurProcess />
         <Testimonials />
 
         {/* Location-specific FAQ */}
@@ -597,19 +609,19 @@ export default async function LocationPage({ params }) {
 
         {/* Nearby Locations Internal Links */}
         {nearbyLocations.length > 0 && (
-          <section className="py-12 bg-gray-50">
-            <div className="max-w-7xl mx-auto px-6 md:px-8">
-              <h2 className="text-2xl font-bold text-zinc-900 mb-6 font-display text-center">
+          <section className="py-14 bg-[#EDF5FF] border-t border-[#08142C]/6">
+            <div className="max-w-7xl mx-auto px-5 md:px-8">
+              <h2 className="text-2xl font-extrabold text-[#08142C] mb-6 font-display text-center">
                 Also Serving Nearby Areas
               </h2>
-              <div className="flex flex-wrap justify-center gap-3">
+              <div className="flex flex-wrap justify-center gap-2.5">
                 {nearbyLocations.map((n) => (
                   <a
                     key={n.slug}
                     href={`/locations/${n.slug}`}
-                    className="px-5 py-2.5 bg-white rounded-full border border-zinc-200 text-zinc-700 hover:text-[#994BFF] hover:border-[#994BFF]/30 transition-all text-sm font-medium"
+                    className="px-4 py-2 bg-white rounded-full border border-[#E4E8F0] text-[#08142C] hover:bg-[#0F52FF] hover:text-white hover:border-[#0F52FF] transition-all text-xs sm:text-sm font-bold"
                   >
-                    Laundry Service in {n.name} &rarr;
+                    Laundry Service in {n.name} →
                   </a>
                 ))}
               </div>

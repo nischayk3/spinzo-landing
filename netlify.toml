@@ -162,10 +162,172 @@
   status = 301
   force = true
 
-# Legacy blog slug — 301 to live steam ironing page
+# Legacy & consolidated cannibalizing blog slugs — 301 to canonical money pages
 [[redirects]]
   from = "/blog/steam-ironing-service-bangalore-professional-pressing"
   to = "/services/steam-ironing"
+  status = 301
+  force = true
+
+[[redirects]]
+  from = "/blog/laundry-service-koramangala-guide"
+  to = "/locations/koramangala"
+  status = 301
+  force = true
+
+[[redirects]]
+  from = "/blog/laundry-service-btm-layout-bangalore-guide"
+  to = "/locations/btm-layout"
+  status = 301
+  force = true
+
+[[redirects]]
+  from = "/blog/laundry-express-btm-layout-service"
+  to = "/locations/btm-layout"
+  status = 301
+  force = true
+
+[[redirects]]
+  from = "/blog/btm-layout-laundry-prices-guide"
+  to = "/locations/btm-layout"
+  status = 301
+  force = true
+
+[[redirects]]
+  from = "/blog/laundry-service-hsr-layout-bangalore-guide"
+  to = "/locations/hsr-layout"
+  status = 301
+  force = true
+
+[[redirects]]
+  from = "/blog/hsr-layout-laundry-prices-guide"
+  to = "/locations/hsr-layout"
+  status = 301
+  force = true
+
+[[redirects]]
+  from = "/blog/laundry-service-jp-nagar-bangalore-guide"
+  to = "/locations/jp-nagar"
+  status = 301
+  force = true
+
+[[redirects]]
+  from = "/blog/laundry-service-sarjapur-road-bangalore-guide"
+  to = "/locations/sarjapur-road"
+  status = 301
+  force = true
+
+[[redirects]]
+  from = "/blog/laundry-service-jayanagar-complete-guide"
+  to = "/locations/jayanagar"
+  status = 301
+  force = true
+
+[[redirects]]
+  from = "/blog/laundry-service-bellandur-complete-guide"
+  to = "/locations/bellandur"
+  status = 301
+  force = true
+
+[[redirects]]
+  from = "/blog/laundry-service-silk-board-complete-guide"
+  to = "/locations/silk-board"
+  status = 301
+  force = true
+
+[[redirects]]
+  from = "/blog/laundry-service-kudlu-guide"
+  to = "/locations/kudlu"
+  status = 301
+  force = true
+
+[[redirects]]
+  from = "/blog/laundry-service-bommanahalli-guide"
+  to = "/locations/bommanahalli"
+  status = 301
+  force = true
+
+[[redirects]]
+  from = "/blog/laundry-service-electronic-city-guide"
+  to = "/locations/electronic-city"
+  status = 301
+  force = true
+
+[[redirects]]
+  from = "/blog/laundry-service-wilson-garden-guide"
+  to = "/locations/wilson-garden"
+  status = 301
+  force = true
+
+[[redirects]]
+  from = "/blog/laundry-service-shanti-nagar-guide"
+  to = "/locations/shanti-nagar"
+  status = 301
+  force = true
+
+[[redirects]]
+  from = "/blog/blanket-wash-bangalore-professional-cleaning"
+  to = "/services/blanket-wash"
+  status = 301
+  force = true
+
+[[redirects]]
+  from = "/blog/blanket-wash-koramangala-bangalore"
+  to = "/locations/koramangala/blanket-wash"
+  status = 301
+  force = true
+
+[[redirects]]
+  from = "/blog/blanket-wash-hsr-layout-bangalore"
+  to = "/locations/hsr-layout/blanket-wash"
+  status = 301
+  force = true
+
+[[redirects]]
+  from = "/blog/blanket-wash-btm-layout-bangalore"
+  to = "/locations/btm-layout/blanket-wash"
+  status = 301
+  force = true
+
+[[redirects]]
+  from = "/blog/wash-and-iron-bangalore-complete-guide"
+  to = "/services/wash-and-iron"
+  status = 301
+  force = true
+
+[[redirects]]
+  from = "/blog/express-laundry-bangalore-same-day-guide"
+  to = "/services/express-laundry"
+  status = 301
+  force = true
+
+[[redirects]]
+  from = "/blog/premium-laundry-bangalore-delicate-care-guide"
+  to = "/services/premium-laundry"
+  status = 301
+  force = true
+
+[[redirects]]
+  from = "/blog/laundry-pickup-service-bangalore-how-it-works"
+  to = "/blog/laundry-pickup-delivery-bangalore-how-it-works"
+  status = 301
+  force = true
+
+[[redirects]]
+  from = "/blog/tumbledry-vs-spinzo-bangalore-comparison"
+  to = "/compare/spinzo-vs-tumbledry"
+  status = 301
+  force = true
+
+[[redirects]]
+  from = "/blog/laundrokart-vs-spinzo-bangalore-comparison"
+  to = "/compare/spinzo-vs-laundrokart"
+  status = 301
+  force = true
+
+[[redirects]]
+  from = "/blog/washho-vs-spinzo-bangalore-comparison"
+  to = "/compare/spinzo-vs-washho"
   status = 301
   force = true
 

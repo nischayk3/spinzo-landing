@@ -1,15 +1,32 @@
 "use client";
 import { useTrackedUrl } from "@/lib/useTrackedUrl";
+import { trackBookingConversion } from "@/lib/deviceRouting";
 
 export function BlogCtaButton({ url, external, children }) {
-  const trackedUrl = useTrackedUrl(url);
+  const isSpinzoBooking =
+    typeof url === "string" && (url.includes("spinzo.in") || url.includes("onelink.me"));
+  const isAppLink = typeof url === "string" && url.includes("onelink.me");
+  const trackedUrl = useTrackedUrl(
+    url,
+    isAppLink
+      ? { deep_link_value: "SPINZO300" }
+      : isSpinzoBooking
+      ? { coupon: "SPINZO300" }
+      : {}
+  );
 
   return (
     <a
       href={trackedUrl}
-      target={external ? '_blank' : undefined}
-      rel={external ? 'noopener noreferrer' : undefined}
-      className="inline-flex px-6 py-3 bg-[#8B5CF6] text-white rounded-full font-semibold text-sm hover:bg-purple-500 transition-colors shadow-lg shadow-purple-500/20"
+      target={external ? "_blank" : undefined}
+      rel={external ? "noopener noreferrer" : undefined}
+      {...(isAppLink ? { "data-appsflyer-link": "true" } : {})}
+      onClick={() => {
+        if (isSpinzoBooking) {
+          trackBookingConversion("Blog Inline CTA");
+        }
+      }}
+      className={`${isAppLink ? "store-download-btn " : ""}inline-flex px-6 py-3 bg-[#0F52FF] text-white rounded-lg font-semibold text-sm hover:bg-[#0B3FD2] transition-colors`}
     >
       {children}
     </a>

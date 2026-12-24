@@ -2,6 +2,7 @@ import Link from 'next/link';
 import { Navbar } from "@/components/Navbar";
 import { Footer } from "@/components/Footer";
 import { PricingSection } from "@/components/PricingSection";
+import { FinalCTA } from "@/components/FinalCTA";
 import { ServiceAreasCTA } from "@/components/ServiceAreasCTA";
 import { SERVICE_LOCATIONS, CORE_SERVICE_AREAS, INTERSECTION_SERVICES } from "@/lib/locations";
 import { SERVICES } from "@/lib/services";
@@ -31,11 +32,6 @@ export const metadata = {
 };
 
 export default function ServiceAreasPage() {
-  const nearbyMap = SERVICE_LOCATIONS.map((loc) => ({
-    ...loc,
-    combinedNearby: loc.nearby.slice(0, 4).join(', '),
-  }));
-
   const breadcrumbLd = {
     '@context': 'https://schema.org',
     '@type': 'BreadcrumbList',
@@ -46,92 +42,160 @@ export default function ServiceAreasPage() {
   };
 
   return (
-    <div className="flex flex-col min-h-screen">
+    <div className="flex flex-col min-h-screen bg-[#FAF8F3] text-[#08142C]">
       <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(breadcrumbLd) }} />
       <Navbar />
-      <main className="flex-1 pt-28 pb-20">
-        <div className="max-w-4xl mx-auto px-6 md:px-8">
-          <h1 className="text-4xl md:text-5xl font-bold tracking-tighter text-zinc-900 mb-4 font-display">
-            Laundry Service Areas in South Bangalore
-          </h1>
-          <p className="text-lg text-zinc-600 mb-8 max-w-3xl">
-            Spinzo provides fast, premium laundry pickup and delivery across 20 neighborhoods in South Bangalore.
-            If you live or work in any of these areas, we&apos;ll pick up your clothes within 30 minutes and deliver them fresh within hours.
-          </p>
 
-          <div className="grid grid-cols-1 md:grid-cols-2 gap-4 mb-12">
-            {SERVICE_LOCATIONS.map((loc) => (
-              <Link
-                key={loc.slug}
-                href={`/locations/${loc.slug}`}
-                className="block p-5 bg-white rounded-2xl border border-gray-100 shadow-sm hover:shadow-md hover:border-purple-200 transition-all group"
-              >
-                <h2 className="text-lg font-bold text-zinc-900 group-hover:text-[#8B5CF6] transition-colors font-display">
-                  Laundry Service in {loc.name}
-                </h2>
-                <p className="text-sm text-zinc-500 mt-1">
-                  Free pickup & delivery · {loc.nearby.slice(0, 3).join(', ')}
-                </p>
-              </Link>
-            ))}
+      <main className="flex-1">
+        {/* Sunlit Hero Header */}
+        <section className="pt-10 pb-12 sm:pt-14 sm:pb-16">
+          <div className="max-w-7xl mx-auto px-5 md:px-8">
+            <div className="max-w-3xl">
+              <span className="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-[#EDF5FF] text-[#0F52FF] font-spec text-[11px] font-bold uppercase tracking-[0.08em] mb-4">
+                <span className="w-2 h-2 rounded-full bg-[#10E5B2]" />
+                20 SOUTH BENGALURU ZONES · SILK BOARD HUB
+              </span>
+              <h1 className="text-4xl sm:text-5xl lg:text-[56px] font-extrabold tracking-[-0.035em] leading-[1.02] text-[#08142C] mb-5 font-display">
+                Doorstep laundry across{" "}
+                <em className="font-editorial font-normal italic text-[#0F52FF]">
+                  20 neighborhoods.
+                </em>
+              </h1>
+              <p className="text-base sm:text-lg text-[#3F4E6B] leading-[1.65] mb-7 max-w-2xl">
+                Dispatched directly from our BTM 1st Stage / Silk Board hub. Book a 30-minute doorstep pickup and get freshly washed, steam-pressed clothes back in hours — zero mixed drums, zero wallet lock-in.
+              </p>
+              <ServiceAreasCTA />
+            </div>
           </div>
+        </section>
 
-          {/* Core Express Hubs & Dedicated Service Links */}
-          <div className="mb-12 p-8 bg-gradient-to-br from-purple-50/50 to-white rounded-3xl border border-purple-100 shadow-sm">
-            <span className="text-xs font-bold uppercase tracking-widest text-[#994BFF] mb-2 block">
-              Direct Service Matrix
-            </span>
-            <h2 className="text-2xl md:text-3xl font-bold text-zinc-900 mb-4 font-display">
-              Popular Express Services by Neighborhood
-            </h2>
-            <p className="text-sm text-zinc-600 mb-6 leading-relaxed">
-              Explore specialized laundry, steam ironing, and dry cleaning landing pages for our high-speed express hubs across South Bangalore:
-            </p>
+        {/* All 20 Neighborhood Directory Grid */}
+        <section className="pb-16">
+          <div className="max-w-7xl mx-auto px-5 md:px-8">
+            <div className="flex flex-wrap items-end justify-between gap-4 mb-8">
+              <div>
+                <p className="font-spec text-[11px] font-bold uppercase tracking-[0.08em] text-[#0F52FF] mb-1.5">
+                  ACTIVE RIDER ROUTES
+                </p>
+                <h2 className="text-2xl sm:text-3xl font-extrabold tracking-[-0.03em] text-[#08142C] font-display">
+                  All 20 South Bangalore Service Areas
+                </h2>
+              </div>
+              <span className="font-spec text-xs font-bold text-[#059669] bg-[#D1FAE5] px-3.5 py-1.5 rounded-full">
+                OPEN DAILY · 08:00 – 22:00
+              </span>
+            </div>
+
+            <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4 sm:gap-5">
+              {SERVICE_LOCATIONS.map((loc) => (
+                <Link
+                  key={loc.slug}
+                  href={`/locations/${loc.slug}`}
+                  className="spinzo-card spinzo-card-hover rounded-[22px] p-5 flex flex-col justify-between group"
+                >
+                  <div>
+                    <div className="flex items-center justify-between gap-2 mb-2.5">
+                      <span className="font-spec text-[10.5px] font-bold text-[#0F52FF] bg-[#EDF5FF] px-2.5 py-0.5 rounded-full">
+                        {loc.pincode}
+                      </span>
+                      <span className="font-spec text-[10.5px] font-bold text-[#059669]">
+                        {loc.pickupTime || '30-min'}
+                      </span>
+                    </div>
+                    <h3 className="text-lg font-extrabold text-[#08142C] group-hover:text-[#0F52FF] transition-colors font-display mb-1.5">
+                      {loc.name}
+                    </h3>
+                    <p className="text-xs text-[#64748B] leading-relaxed">
+                      {loc.nearby.slice(0, 3).join(' · ')}
+                    </p>
+                  </div>
+                  <div className="pt-3.5 mt-4 border-t border-[#E4E8F0] flex items-center justify-between text-xs font-bold text-[#08142C] group-hover:text-[#0F52FF]">
+                    <span>View local route</span>
+                    <span>→</span>
+                  </div>
+                </Link>
+              ))}
+            </div>
+          </div>
+        </section>
+
+        {/* Core Express Hubs & Dedicated Service Links */}
+        <section className="py-16 bg-[#EDF5FF] border-y border-[#08142C]/6">
+          <div className="max-w-7xl mx-auto px-5 md:px-8">
+            <div className="max-w-2xl mb-10">
+              <span className="font-spec text-[11px] font-bold uppercase tracking-[0.08em] text-[#0F52FF] mb-2 block">
+                DIRECT SERVICE MATRIX
+              </span>
+              <h2 className="text-3xl sm:text-4xl font-extrabold tracking-[-0.03em] text-[#08142C] mb-3 font-display">
+                Express Hubs by{" "}
+                <em className="font-editorial font-normal italic text-[#0F52FF]">
+                  Neighborhood
+                </em>
+              </h2>
+              <p className="text-sm sm:text-base text-[#3F4E6B] leading-relaxed">
+                Jump straight to Wash &amp; Fold, Steam Ironing, Blanket Wash, or Gentle Wet-Wash in our highest-speed dispatch zones:
+              </p>
+            </div>
 
             <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6">
               {SERVICE_LOCATIONS.filter(l => CORE_SERVICE_AREAS.includes(l.slug)).map((loc) => (
-                <div key={loc.slug} className="bg-white p-5 rounded-2xl border border-purple-100/80 shadow-sm">
-                  <h3 className="font-bold text-zinc-900 font-display text-base mb-3 flex items-center justify-between">
-                    <span>{loc.name}</span>
-                    <span className="text-[11px] font-semibold text-[#994BFF] bg-purple-50 px-2 py-0.5 rounded-full">
+                <div key={loc.slug} className="spinzo-card rounded-[26px] p-6">
+                  <div className="flex items-center justify-between gap-2 pb-3.5 mb-4 border-b border-[#E4E8F0]">
+                    <h3 className="font-extrabold text-[#08142C] font-display text-lg">
+                      {loc.name}
+                    </h3>
+                    <span className="font-spec text-[11px] font-bold text-[#0F52FF] bg-[#EDF5FF] px-2.5 py-1 rounded-full">
                       {loc.pickupTime || '30-min'}
                     </span>
-                  </h3>
-                  <div className="space-y-1.5 text-xs">
+                  </div>
+                  <div className="space-y-2 text-[13.5px]">
                     {SERVICES.filter(s => CORE_SERVICE_AREAS.includes(loc.slug) && INTERSECTION_SERVICES.includes(s.slug)).map((s) => (
                       <Link
                         key={s.slug}
                         href={`/locations/${loc.slug}/${s.slug}`}
-                        className="block text-zinc-600 hover:text-[#994BFF] hover:translate-x-0.5 transition-all"
+                        className="flex items-center justify-between text-[#3F4E6B] hover:text-[#0F52FF] font-medium transition-colors py-0.5"
                       >
-                        {s.name} in {loc.name} &rarr;
+                        <span>{s.shortName || s.name} in {loc.name}</span>
+                        <span className="text-xs opacity-60">→</span>
                       </Link>
                     ))}
                     <Link
                       href={`/locations/${loc.slug}`}
-                      className="block text-[#994BFF] font-semibold pt-1 hover:underline"
+                      className="inline-flex items-center gap-1 text-[#0F52FF] font-bold pt-2 text-xs hover:underline"
                     >
-                      View all {loc.name} services &rarr;
+                      View all {loc.name} services →
                     </Link>
                   </div>
                 </div>
               ))}
             </div>
           </div>
+        </section>
 
-          <div className="bg-purple-50 rounded-3xl p-8 md:p-12 mb-12">
-            <h2 className="text-2xl font-bold text-zinc-900 mb-4 font-display">Don&apos;t see your area?</h2>
-            <p className="text-zinc-700 mb-6">
-              We&apos;re expanding rapidly across Bangalore. If your area isn&apos;t listed,
-              download the app and check — we may have just launched near you.
-              You can also reach out and we&apos;ll prioritize your neighborhood.
-            </p>
-            <ServiceAreasCTA />
+        {/* Full-Width Pricing Section (No longer trapped in narrow max-w-4xl!) */}
+        <PricingSection />
+
+        {/* Expansion Request Banner */}
+        <section className="py-10 px-5 md:px-8">
+          <div className="max-w-7xl mx-auto rounded-[32px] bg-white p-8 sm:p-12 shadow-[0_16px_40px_-12px_rgba(7,20,46,0.10),0_0_0_1px_rgba(15,82,255,0.08)] flex flex-col lg:flex-row lg:items-center justify-between gap-6">
+            <div className="max-w-2xl">
+              <span className="font-spec text-[11px] font-bold uppercase tracking-[0.08em] text-[#0F52FF] mb-2 block">
+                EXPANDING FAST ACROSS BENGALURU
+              </span>
+              <h2 className="text-2xl sm:text-3xl font-extrabold text-[#08142C] mb-2 font-display">
+                Don&apos;t see your apartment or pin code?
+              </h2>
+              <p className="text-sm sm:text-base text-[#3F4E6B] leading-relaxed">
+                Check your pin code directly in the SpinZo app or web booking flow — we open new South Bangalore streets every month.
+              </p>
+            </div>
+            <div className="shrink-0">
+              <ServiceAreasCTA />
+            </div>
           </div>
+        </section>
 
-          {/* Pricing */}
-          <PricingSection />
-        </div>
+        <FinalCTA />
       </main>
       <Footer />
     </div>

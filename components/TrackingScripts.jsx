@@ -1,8 +1,27 @@
 "use client";
 
+import { useEffect, useRef } from 'react';
+import { usePathname } from 'next/navigation';
 import Script from 'next/script';
 
 export const TrackingScripts = () => {
+  const pathname = usePathname();
+  const initialMount = useRef(true);
+
+  // Fire Meta Pixel PageView on Next.js App Router SPA navigations
+  // (initial load PageView is already fired by the inline pixel bootstrap)
+  useEffect(() => {
+    if (initialMount.current) {
+      initialMount.current = false;
+      return;
+    }
+    try {
+      if (typeof window !== 'undefined' && typeof window.fbq === 'function') {
+        window.fbq('track', 'PageView');
+      }
+    } catch (e) {}
+  }, [pathname]);
+
   const initAppsFlyer = () => {
     if (typeof window === 'undefined' || !window.AF_SMART_SCRIPT) return;
 
@@ -21,27 +40,23 @@ export const TrackingScripts = () => {
             { paramKey: 'af_sub4', keys: ['wbraid'] },
             { paramKey: 'af_sub5', keys: ['ttclid', 'msclkid'] },
             { paramKey: 'af_ad', keys: ['utm_content', 'af_ad'] },
+            { paramKey: 'deep_link_value', keys: ['coupon', 'promo'], defaultValue: 'SPINZO300' },
           ],
         },
       });
 
       if (result && result.clickURL) {
-        // 1. Update all store download buttons directly in the DOM
-        document.querySelectorAll('.store-download-btn, [data-appsflyer-link="true"]').forEach((el) => {
-          el.setAttribute('href', result.clickURL);
-        });
+        // 1. Cache generated OneLink in sessionStorage
+        try {
+          sessionStorage.setItem('spinzo_tracked_onelink', result.clickURL);
+        } catch (e) {}
 
-        // 2. Dispatch custom event for React state synchronization
+        // 2. Dispatch custom event so useTrackedUrl merges page-specific overrideParams
         window.dispatchEvent(
           new CustomEvent('spinzo:onelink_updated', {
             detail: { url: result.clickURL },
           })
         );
-
-        // 3. Cache generated OneLink in sessionStorage
-        try {
-          sessionStorage.setItem('spinzo_tracked_onelink', result.clickURL);
-        } catch (e) {}
       }
     } catch (err) {
       console.warn('AppsFlyer Smart Script execution warning:', err);
@@ -65,7 +80,6 @@ export const TrackingScripts = () => {
             function gtag(){dataLayer.push(arguments);}
             gtag('js', new Date());
             gtag('config', 'G-YXS771G4ZJ', {
-              page_path: window.location.pathname,
               linker: {
                 domains: ['spinzonow.com', 'spinzo.in']
               }

@@ -1,159 +1,115 @@
-import Link from 'next/link';
+import Link from "next/link";
 import { Navbar } from "@/components/Navbar";
 import { Footer } from "@/components/Footer";
+import { FinalCTA } from "@/components/FinalCTA";
+import { BlogFilterGrid } from "@/components/BlogFilterGrid";
 import blogPosts from "@/lib/blog-posts";
 
 export const metadata = {
-  title: 'Laundry Tips & Guides | Spinzo Blog',
-  description: 'Expert laundry tips, fabric care guides & insights on wash & fold, dry cleaning and steam ironing in South Bangalore from Spinzo.',
+  title: "Fabric Care, Hard-Water & Stain Removal Guides | Spinzo Bengaluru",
+  description:
+    "Textile chemistry, Bangalore hard-water laundry solutions, emergency Indian stain protocols, and dry-clean vs wet-wash guides from Spinzo South Bangalore.",
   alternates: {
-    canonical: 'https://spinzonow.com/blog',
+    canonical: "https://spinzonow.com/blog",
   },
   openGraph: {
-    title: 'Laundry Tips & Guides | Spinzo Blog',
-    description: 'Expert laundry tips, fabric care guides, and insights about laundry services in South Bangalore.',
-    url: 'https://spinzonow.com/blog',
-    siteName: 'Spinzo',
-    locale: 'en_IN',
-    type: 'website',
+    title: "Fabric Care, Hard-Water & Stain Removal Guides | Spinzo Bengaluru",
+    description:
+      "Practical guides on Bangalore borewell hard water, filter coffee and haldi stain removal, steam pressing, and garment care.",
+    url: "https://spinzonow.com/blog",
+    siteName: "Spinzo",
+    locale: "en_IN",
+    type: "website",
     images: [
       {
-        url: 'https://spinzonow.com/SpinZo.png',
+        url: "https://spinzonow.com/SpinZo.png",
         width: 512,
         height: 512,
-        alt: 'Spinzo Blog - Laundry Tips and Guides',
+        alt: "Spinzo Fabric Care & Stain Guides",
       },
     ],
   },
 };
 
-const categoryColors = {
-  'Guides': 'bg-blue-50 text-blue-700 border-blue-100',
-  'Tips': 'bg-emerald-50 text-emerald-700 border-emerald-100',
-  'How It Works': 'bg-amber-50 text-amber-700 border-amber-100',
-  'Services': 'bg-purple-50 text-purple-700 border-purple-100',
-  'Local Guide': 'bg-rose-50 text-rose-700 border-rose-100',
-  'Care Guides': 'bg-cyan-50 text-cyan-700 border-cyan-100',
-  'Fabric Care': 'bg-teal-50 text-teal-700 border-teal-100',
-  'Home Care': 'bg-orange-50 text-orange-700 border-orange-100',
-  'Lifestyle': 'bg-pink-50 text-pink-700 border-pink-100',
-  'Pricing': 'bg-green-50 text-green-700 border-green-100',
-};
-
 export default function BlogPage() {
+  const featured = blogPosts[0];
+
   return (
-    <div className="flex flex-col min-h-screen">
-      <script type="application/ld+json" dangerouslySetInnerHTML={{
-        __html: JSON.stringify({
-          '@context': 'https://schema.org',
-          '@type': 'BreadcrumbList',
-          itemListElement: [
-            { '@type': 'ListItem', position: 1, name: 'Home', item: 'https://spinzonow.com' },
-            { '@type': 'ListItem', position: 2, name: 'Blog', item: 'https://spinzonow.com/blog' }
-          ]
-        })
-      }} />
-      <script type="application/ld+json" dangerouslySetInnerHTML={{
-        __html: JSON.stringify({
-          '@context': 'https://schema.org',
-          '@type': 'CollectionPage',
-          name: 'Laundry Tips & Guides | Spinzo Blog',
-          description: 'Expert laundry tips, fabric care guides, and insights about laundry services in South Bangalore.',
-          url: 'https://spinzonow.com/blog',
-          isPartOf: { '@type': 'WebSite', name: 'Spinzo', url: 'https://spinzonow.com' }
-        })
-      }} />
+    <div className="flex flex-col min-h-screen bg-[#FAF8F3] text-[#08142C]">
+      <script
+        type="application/ld+json"
+        dangerouslySetInnerHTML={{
+          __html: JSON.stringify({
+            "@context": "https://schema.org",
+            "@type": "BreadcrumbList",
+            itemListElement: [
+              { "@type": "ListItem", position: 1, name: "Home", item: "https://spinzonow.com" },
+              { "@type": "ListItem", position: 2, name: "Guides", item: "https://spinzonow.com/blog" },
+            ],
+          }).replace(/</g, "\\u003c"),
+        }}
+      />
+      <script
+        type="application/ld+json"
+        dangerouslySetInnerHTML={{
+          __html: JSON.stringify({
+            "@context": "https://schema.org",
+            "@type": "CollectionPage",
+            name: "Fabric Care, Hard-Water & Stain Removal Guides | Spinzo",
+            description:
+              "Practical guides on Bangalore hard-water laundry, emergency stain removal, and steam pressing.",
+            url: "https://spinzonow.com/blog",
+            isPartOf: { "@type": "WebSite", name: "Spinzo", url: "https://spinzonow.com" },
+          }).replace(/</g, "\\u003c"),
+        }}
+      />
       <Navbar />
-      <main className="flex-1 pt-28 pb-20">
-        <div className="max-w-6xl mx-auto px-6 md:px-8">
-          {/* Header */}
-          <div className="max-w-3xl mb-14">
-            <span className="text-sm font-bold uppercase tracking-widest text-[#8B5CF6] mb-3 block font-sans">
-              Blog
+      <main className="flex-1 pt-10 pb-16">
+        <div className="max-w-7xl mx-auto px-5 md:px-8">
+          <div className="max-w-3xl pb-8 mb-10 border-b border-[#E4E8F0]">
+            <span className="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-[#EDF5FF] text-[#0F52FF] font-spec text-[11px] font-bold uppercase tracking-[0.08em] mb-4">
+              SPINZO GARMENT CARE JOURNAL
             </span>
-            <h1 className="text-4xl md:text-5xl font-bold tracking-tighter text-zinc-900 mb-4 font-display">
-              Laundry Tips & Guides
+            <h1 className="text-4xl sm:text-5xl font-extrabold tracking-[-0.035em] leading-[1.03] text-[#08142C] mb-4 font-display">
+              Fabric care, stain &amp;{" "}
+              <em className="font-editorial font-normal italic text-[#0F52FF]">
+                Bangalore
+              </em>{" "}
+              water guides.
             </h1>
-            <p className="text-lg text-zinc-600 leading-relaxed">
-              Expert advice on fabric care, laundry tips, and everything you need to know about
-              professional laundry services in Bangalore. From wash and fold to dry cleaning,
-              we cover it all.
+            <p className="text-base sm:text-lg text-[#3F4E6B] leading-relaxed">
+              Practical textile notes written for Bangalore apartments, gated communities, and PGs: solving borewell hard-water greying, monsoon drying odor, coal-iron shine marks, and everyday food stains.
             </p>
           </div>
 
-          {/* Featured Post */}
-          <div className="mb-14">
-            <div className="bg-gradient-to-br from-purple-50 to-white rounded-3xl border border-purple-100/50 p-8 md:p-10 shadow-sm">
-              <div className="flex items-center gap-3 mb-4">
-                <span className={`text-xs font-bold px-3 py-1.5 rounded-full border ${categoryColors[blogPosts[0].category] || 'bg-gray-50 text-gray-700 border-gray-200'}`}>
-                  {blogPosts[0].category}
+          {/* Flagship Featured Study */}
+          {featured && (
+            <div className="mb-12 rounded-[30px] bg-[#07142E] text-white p-7 sm:p-10 shadow-[0_24px_56px_-12px_rgba(7,20,46,0.38)]">
+              <div className="flex flex-wrap items-center gap-3 mb-4 font-spec text-[11px] uppercase tracking-[0.08em]">
+                <span className="px-3 py-1 bg-[#10E5B2] text-[#064E3B] font-extrabold rounded-full">
+                  FEATURED GUIDE
                 </span>
-                <span className="text-sm text-zinc-400">{blogPosts[0].date}</span>
-                <span className="text-sm text-zinc-400">·</span>
-                <span className="text-sm text-zinc-400">{blogPosts[0].readTime}</span>
+                <span className="text-[#10E5B2] font-bold">{featured.category}</span>
+                <span className="text-[#94A3B8]">· {featured.date} · {featured.readTime}</span>
               </div>
-              <Link href={`/blog/${blogPosts[0].slug}`} className="block group">
-                <h2 className="text-2xl md:text-3xl font-bold text-zinc-900 group-hover:text-[#8B5CF6] transition-colors font-display mb-3">
-                  {blogPosts[0].title}
+              <Link href={`/blog/${featured.slug}`} className="block group">
+                <h2 className="text-2xl sm:text-3xl font-extrabold text-white group-hover:text-[#10E5B2] transition-colors font-display mb-3 tracking-[-0.025em]">
+                  {featured.title}
                 </h2>
-                <p className="text-zinc-600 leading-relaxed max-w-2xl">
-                  {blogPosts[0].excerpt}
+                <p className="text-[#CBD5E1] leading-relaxed max-w-3xl mb-5 text-sm sm:text-base">
+                  {featured.excerpt}
                 </p>
-                <span className="inline-flex items-center gap-1 mt-4 text-sm font-semibold text-[#8B5CF6] group-hover:gap-2 transition-all">
-                  Read article →
+                <span className="inline-flex items-center gap-1.5 font-spec text-xs font-bold uppercase tracking-[0.08em] text-[#FFB324] group-hover:text-[#10E5B2] transition-colors">
+                  Read Full Guide →
                 </span>
               </Link>
             </div>
-          </div>
+          )}
 
-          {/* Category Filters */}
-          <div className="mb-10">
-            <h3 className="text-sm font-semibold text-zinc-500 uppercase tracking-wider mb-3">Browse by Topic</h3>
-            <div className="flex flex-wrap gap-2">
-              {['All', ...new Set(blogPosts.map(p => p.category))].map((cat) => (
-                <span
-                  key={cat}
-                  className="text-xs font-semibold px-4 py-2 rounded-full bg-white border border-zinc-200 text-zinc-600 hover:border-purple-300 hover:text-purple-600 transition-colors cursor-pointer"
-                >
-                  {cat}
-                </span>
-              ))}
-            </div>
-          </div>
-
-          {/* Blog Grid */}
-          <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
-            {blogPosts.slice(1).map((post, i) => (
-              <Link
-                key={post.slug}
-                href={`/blog/${post.slug}`}
-                className="group bg-white rounded-2xl border border-zinc-100 shadow-sm hover:shadow-lg hover:-translate-y-1 transition-all duration-300 overflow-hidden"
-              >
-                <div className="p-6">
-                  <div className="flex items-center gap-3 mb-3">
-                    <span className={`text-[10px] font-bold px-2.5 py-1 rounded-full border ${categoryColors[post.category] || 'bg-gray-50 text-gray-700 border-gray-200'}`}>
-                      {post.category}
-                    </span>
-                  </div>
-                  <h2 className="text-lg font-bold text-zinc-900 group-hover:text-[#8B5CF6] transition-colors font-display leading-snug mb-2">
-                    {post.title}
-                  </h2>
-                  <p className="text-sm text-zinc-500 leading-relaxed line-clamp-3 mb-4">
-                    {post.excerpt}
-                  </p>
-                  <div className="flex items-center gap-3 text-xs text-zinc-400">
-                    <span>{post.date}</span>
-                    <span>·</span>
-                    <span>{post.readTime}</span>
-                  </div>
-                </div>
-              </Link>
-            ))}
-          </div>
-
-          {/* Empty state never shows since we have posts */}
+          <BlogFilterGrid posts={blogPosts.slice(1)} />
         </div>
       </main>
+      <FinalCTA />
       <Footer />
     </div>
   );

@@ -1,144 +1,146 @@
 "use client";
-import { motion } from "framer-motion";
-import { Star, ArrowLeft, ArrowRight, BadgeCheck } from "lucide-react";
-import React from "react";
 import useEmblaCarousel from "embla-carousel-react";
+import AutoScroll from "embla-carousel-auto-scroll";
+import { StarIcon, QuotesIcon, MapPinIcon } from "@phosphor-icons/react";
 
-const testimonials = [
+const DISPATCH_NOTES = [
   {
-    name: "Ananya S.",
-    location: "BTM 2nd Stage, Bangalore",
-    service: "Wash & Fold",
-    initial: "A",
-    text: "Best laundry in BTM! They picked up in 20 minutes from 2nd Stage and returned everything neatly folded and smelling fresh the same evening.",
+    zone: "BTM 2nd Stage",
+    pin: "560068",
+    lot: "Weekly Wash & Fold",
+    author: "Kavya N.",
+    quote:
+      "Haven't unfolded my balcony drying rack since October. They pick up at 9 AM and everything is back folded before dinner — even when it pours all afternoon.",
   },
   {
-    name: "Vikram D.",
-    location: "Koramangala NGV, Bangalore",
-    service: "Steam Ironing",
-    initial: "V",
-    text: "Life saver for NGV residents. Steam ironing is crisp with zero shine marks on formal trousers — way better than the local istri shop.",
+    zone: "Koramangala NGV",
+    pin: "560034",
+    lot: "Office Shirts & Chinos",
+    author: "Vishwa P.",
+    quote:
+      "Quit our corner ironing guy after two black trousers got that shiny coal-iron patch. SpinZo's steam press keeps everything matte and ready to hang straight in the closet.",
   },
   {
-    name: "Priya K.",
-    location: "Jayanagar 4th Block, Bangalore",
-    service: "Saree Dry Cleaning",
-    initial: "P",
-    text: "Fast pickup near Ashoka Pillar. Took great care with my Kanjeevaram silk sarees and returned them in protective covers with roll press finish.",
+    zone: "HSR Sector 2",
+    pin: "560102",
+    lot: "Same-Day Express",
+    author: "Rakesh T.",
+    quote:
+      "Realized at 10 AM I had zero clean shirts for a Delhi flight the next morning. Booked near 27th Main, weighed at my flat door, and hanging crisp by 5:30 PM.",
   },
   {
-    name: "Karthik R.",
-    location: "Silk Board Metro, Bangalore",
-    service: "Express 6-Hr Laundry",
-    initial: "K",
-    text: "They picked up from right outside Silk Board metro in 15 minutes and I had everything back the same evening. Lifesaver before a flight.",
+    zone: "Kudlu Gate",
+    pin: "560068",
+    lot: "White Linens & Tees",
+    author: "Arjun P.",
+    quote:
+      "Tanker water in our society was turning white tees dull grey in a month. Switching my weekly load to SpinZo fixed it immediately — and gate handoff on MyGate is effortless.",
   },
   {
-    name: "Neha V.",
-    location: "HSR Layout 27th Main, Bangalore",
-    service: "Wash & Iron",
-    initial: "N",
-    text: "Always rely on Spinzo. Live digital weighing at the doorstep builds instant trust — transparent pricing with zero surprise charges.",
+    zone: "Jayanagar 4th Block",
+    pin: "560041",
+    lot: "Family Cottons & Kurtas",
+    author: "Bishal N.",
+    quote:
+      "My mom refused outside laundry for years because she hated mixed loads. Once she saw how clean and neatly pressed the kurtas came back, she started booking weekly herself.",
   },
   {
-    name: "Arjun M.",
-    location: "JP Nagar, Bangalore",
-    service: "Blanket Wash",
-    initial: "A",
-    text: "Sent two heavy double comforters and they came back ultra-fluffy, sanitized, and packed cleanly. Highly recommend for winter bedding.",
+    zone: "JP Nagar 6th Phase",
+    pin: "560078",
+    lot: "Winter Comforters",
+    author: "Suresh R.",
+    quote:
+      "Sent two heavy double quilts from Brigade Millennium that never fit a home machine. Came back fluffy, completely dry to the core, and smelling genuinely fresh.",
   },
 ];
 
-const TestimonialCard = ({ testimonial, colorClass }) => (
-  <div className="flex-shrink-0 w-[305px] sm:w-[345px] md:w-[390px] bg-white p-6 md:p-7 rounded-3xl shadow-sm hover:shadow-md transition-shadow border border-purple-100 select-none flex flex-col justify-between">
-    <div>
-      <div className="flex items-center justify-between gap-3 mb-4">
-        <div className="flex items-center gap-3.5">
-          <div className={`w-11 h-11 rounded-full flex items-center justify-center font-bold text-base text-white shrink-0 ${colorClass}`}>
-            {testimonial.initial}
-          </div>
-          <div>
-            <div className="flex items-center gap-1.5">
-              <h4 className="font-bold text-[#1F0B3F] text-base">{testimonial.name}</h4>
-              <BadgeCheck className="w-4 h-4 text-[#994BFF] shrink-0" />
-            </div>
-            <p className="text-xs text-zinc-600">{testimonial.location}</p>
-          </div>
-        </div>
-      </div>
-      <p className="text-sm md:text-[15px] text-zinc-700 leading-relaxed mb-6">
-        &ldquo;{testimonial.text}&rdquo;
-      </p>
-    </div>
-    <div className="flex justify-between items-center border-t border-purple-100/80 pt-4">
-      <span className="text-xs font-semibold text-[#994BFF] bg-purple-50 px-3 py-1 rounded-full border border-purple-100">
-        {testimonial.service}
-      </span>
-      <div className="flex gap-0.5 text-amber-400" aria-label="5 out of 5 stars">
-        {[...Array(5)].map((_, i) => (
-          <Star key={i} size={15} fill="currentColor" />
-        ))}
-      </div>
-    </div>
-  </div>
-);
-
 export const Testimonials = () => {
-  const [emblaRef, emblaApi] = useEmblaCarousel({
-    loop: true,
-    align: "start",
-    slidesToScroll: 1,
-  });
-
-  const bgColors = ["bg-[#994BFF]", "bg-[#1F0B3F]", "bg-purple-600", "bg-[#994BFF]", "bg-[#1F0B3F]", "bg-purple-600"];
+  const [emblaRef] = useEmblaCarousel(
+    { loop: true, dragFree: true, align: "start" },
+    [
+      AutoScroll({
+        speed: 0.75,
+        stopOnInteraction: false,
+        stopOnMouseEnter: true,
+      }),
+    ]
+  );
 
   return (
-    <section id="testimonials" className="py-16 lg:py-24 bg-[#FAF7FF] border-y border-purple-100/70 overflow-hidden">
-      <div className="max-w-7xl mx-auto px-5 md:px-8">
-        <motion.div
-          initial={{ opacity: 0, y: 16 }}
-          whileInView={{ opacity: 1, y: 0 }}
-          viewport={{ once: true, amount: 0.4 }}
-          transition={{ duration: 0.5 }}
-          className="text-center mb-12 max-w-3xl mx-auto"
-        >
-          <span className="text-xs sm:text-sm font-bold uppercase tracking-widest text-[#994BFF] mb-2.5 block">
-            Verified Neighborhood Reviews
-          </span>
-          <h2 className="text-3xl sm:text-4xl md:text-5xl font-bold tracking-tight text-[#1F0B3F] mb-4 font-display">
-            Loved Across South Bangalore
-          </h2>
-          <p className="text-base md:text-lg text-zinc-700 leading-relaxed">
-            Real feedback from residents across Koramangala, BTM Layout, HSR Layout, Jayanagar, and JP Nagar.
+    <section
+      id="testimonials"
+      className="py-16 lg:py-24 bg-[#FAF8F3] text-[#08142C] overflow-hidden"
+    >
+      <div className="max-w-7xl mx-auto px-5 md:px-8 mb-10 sm:mb-12">
+        <div className="flex flex-col md:flex-row md:items-end justify-between gap-4">
+          <div className="max-w-2xl">
+            <span className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-[#FEF3C7] text-[#92400E] font-spec text-[11px] font-bold uppercase tracking-[0.08em] mb-3.5">
+              <StarIcon size={13} weight="fill" className="text-[#F59E0B]" />
+              NEIGHBORHOOD NOTES
+            </span>
+            <h2 className="text-3xl sm:text-4xl lg:text-[46px] font-extrabold tracking-[-0.035em] leading-[1.04] text-[#08142C] font-display">
+              Loved by apartments &amp; homes on our{" "}
+              <em className="font-editorial font-normal italic text-[#0F52FF]">
+                daily
+              </em>{" "}
+              route.
+            </h2>
+          </div>
+          <p className="font-spec text-xs font-bold uppercase tracking-[0.08em] text-[#64748B]">
+            HOVER OR DRAG TO PAUSE · SOUTH BENGALURU
           </p>
-        </motion.div>
+        </div>
       </div>
 
-      <div className="relative max-w-7xl mx-auto px-5 md:px-8">
-        <div className="overflow-hidden py-3 cursor-grab active:cursor-grabbing" ref={emblaRef}>
-          <div className="flex gap-5">
-            {testimonials.map((t, i) => (
-              <TestimonialCard key={t.name} testimonial={t} colorClass={bgColors[i % bgColors.length]} />
+      {/* Smooth Infinite Auto-Scrolling Editorial Review Strip */}
+      <div className="marquee-mask">
+        <div ref={emblaRef} className="overflow-hidden cursor-grab active:cursor-grabbing">
+          <div className="flex">
+            {[...DISPATCH_NOTES, ...DISPATCH_NOTES].map((item, idx) => (
+              <article
+                key={`${item.zone}-${item.author}-${idx}`}
+                className="flex-[0_0_84%] sm:flex-[0_0_46%] lg:flex-[0_0_34%] min-w-0 pl-5 sm:pl-6 py-2"
+              >
+                <div className="spinzo-card spinzo-card-hover h-full rounded-[28px] p-6 sm:p-7 flex flex-col justify-between">
+                  <div>
+                    <div className="flex items-center justify-between gap-2 mb-5">
+                      <span className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-[#EDF5FF] text-[#0F52FF] font-spec text-[10.5px] font-bold">
+                        <MapPinIcon size={12} weight="fill" />
+                        {item.zone} · {item.pin}
+                      </span>
+                      <div
+                        className="flex gap-0.5 text-[#FFB324]"
+                        aria-label="5 out of 5 stars"
+                      >
+                        {[...Array(5)].map((_, sIdx) => (
+                          <StarIcon key={sIdx} size={14} weight="fill" />
+                        ))}
+                      </div>
+                    </div>
+
+                    <QuotesIcon
+                      size={28}
+                      weight="duotone"
+                      className="text-[#0F52FF]/25 mb-2"
+                    />
+                    <p className="text-[15px] text-[#08142C] leading-[1.65] font-medium mb-6">
+                      {item.quote}
+                    </p>
+                  </div>
+
+                  <div className="pt-4 border-t border-[#E4E8F0] flex items-center justify-between gap-2">
+                    <span className="text-sm font-extrabold text-[#08142C] font-display">
+                      {item.author}
+                    </span>
+                    <span className="font-spec text-[10px] font-semibold uppercase tracking-[0.05em] text-[#64748B] truncate">
+                      {item.lot}
+                    </span>
+                  </div>
+                </div>
+              </article>
             ))}
           </div>
         </div>
-      </div>
-
-      <div className="flex justify-center gap-3 mt-8">
-        <button
-          onClick={() => emblaApi && emblaApi.scrollPrev()}
-          className="w-11 h-11 rounded-full border border-purple-200 flex items-center justify-center text-[#1F0B3F] bg-white hover:bg-purple-50 hover:border-[#994BFF] transition-colors duration-200 shadow-sm cursor-pointer"
-          aria-label="Previous testimonial"
-        >
-          <ArrowLeft size={18} />
-        </button>
-        <button
-          onClick={() => emblaApi && emblaApi.scrollNext()}
-          className="w-11 h-11 rounded-full border border-purple-200 flex items-center justify-center text-[#1F0B3F] bg-white hover:bg-purple-50 hover:border-[#994BFF] transition-colors duration-200 shadow-sm cursor-pointer"
-          aria-label="Next testimonial"
-        >
-          <ArrowRight size={18} />
-        </button>
       </div>
     </section>
   );

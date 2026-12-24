@@ -1,35 +1,40 @@
 "use client";
 import Link from "next/link";
 import { useTrackedUrl } from "@/lib/useTrackedUrl";
+import { trackBookingConversion } from "@/lib/deviceRouting";
 
 export function BlogBottomCTA() {
-  const appDownloadUrl = useTrackedUrl("https://spinzonow.onelink.me/SVxb/89uz4xf3");
-  const webAppUrl = useTrackedUrl("https://spinzo.in/");
+  const appDownloadUrl = useTrackedUrl("https://spinzonow.onelink.me/SVxb/89uz4xf3", {
+    deep_link_value: "SPINZO300",
+  });
+  const webAppUrl = useTrackedUrl("https://spinzo.in/", { coupon: "SPINZO300" });
 
   return (
-    <div className="flex flex-wrap justify-center gap-4">
+    <div className="flex flex-wrap justify-center gap-3">
+      <a
+        href={webAppUrl}
+        target="_blank"
+        rel="noopener noreferrer"
+        onClick={() => trackBookingConversion("Blog Bottom Schedule Web")}
+        className="spinzo-btn-primary px-6 py-3.5 rounded-full font-bold text-sm"
+      >
+        Schedule 30-Min Pickup →
+      </a>
       <a
         href={appDownloadUrl}
         target="_blank"
         rel="noopener noreferrer"
         data-appsflyer-link="true"
-        className="store-download-btn px-6 py-3 bg-zinc-900 text-white rounded-full font-semibold hover:bg-zinc-800 transition-all text-sm shadow-md hover:scale-105 active:scale-95 duration-200"
+        onClick={() => trackBookingConversion("Blog Bottom Download App")}
+        className="store-download-btn px-6 py-3.5 bg-[#07142E] text-white rounded-full font-bold hover:bg-[#0F52FF] transition-colors text-sm"
       >
-        📱 Download App
-      </a>
-      <a
-        href={webAppUrl}
-        target="_blank"
-        rel="noopener noreferrer"
-        className="px-6 py-3 bg-[#994BFF] text-white rounded-full font-semibold hover:bg-[#8828FF] transition-all text-sm shadow-md hover:scale-105 active:scale-95 duration-200"
-      >
-        Book on Web
+        Get iOS &amp; Android App
       </a>
       <Link
         href="/services"
-        className="px-6 py-3 bg-white text-zinc-900 rounded-full font-semibold border border-zinc-200 hover:border-purple-300 transition-all text-sm"
+        className="px-6 py-3.5 bg-white text-[#08142C] rounded-full font-bold border border-[#E4E8F0] hover:border-[#0F52FF] hover:text-[#0F52FF] transition-colors text-sm"
       >
-        View All Services
+        Explore Services
       </Link>
     </div>
   );

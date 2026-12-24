@@ -1,68 +1,44 @@
 "use client";
 import { useState, useEffect } from "react";
 import { usePathname } from "next/navigation";
-import { motion, AnimatePresence } from "framer-motion";
-import { Menu, X, Smartphone, Phone } from "lucide-react";
-import Image from "next/image";
 import Link from "next/link";
-import logo from "../assets/SpinZo.png";
+import Image from "next/image";
+import { motion, AnimatePresence } from "framer-motion";
+import {
+  PhoneIcon,
+  ArrowUpRightIcon,
+  DeviceMobileIcon,
+  ListIcon,
+  XIcon,
+} from "@phosphor-icons/react";
 import { useTrackedUrl } from "../lib/useTrackedUrl";
-import { trackBookingConversion } from "../lib/deviceRouting";
+import { trackBookingConversion, trackPhoneClick } from "../lib/deviceRouting";
+import { SPRING_SNAPPY, STUDIO_EASE } from "./MotionPrimitives";
 
 const navLinks = [
-  { label: "Services", href: "/services", isRoute: true },
-  { label: "Pricing", href: "/pricing", isRoute: true },
-  { label: "Spinzo Pass", href: "/subscriptions", isRoute: true },
-  { label: "Areas", href: "/service-areas", isRoute: true },
-  { label: "Blog", href: "/blog", isRoute: true },
+  { label: "Services", href: "/services" },
+  { label: "Rate Card", href: "/pricing" },
+  { label: "Spinzo Pass", href: "/subscriptions" },
+  { label: "Areas", href: "/service-areas" },
+  { label: "Guides", href: "/blog" },
 ];
 
 export const Navbar = () => {
   const pathname = usePathname();
-  const isHome = pathname === "/";
   const [mobileOpen, setMobileOpen] = useState(false);
   const [scrolled, setScrolled] = useState(false);
-  const webAppUrl = useTrackedUrl("https://spinzo.in/");
-  const appDownloadUrl = useTrackedUrl("https://spinzonow.onelink.me/SVxb/89uz4xf3");
+  const [hoveredLink, setHoveredLink] = useState(null);
+  const webAppUrl = useTrackedUrl("https://spinzo.in/", { coupon: "SPINZO300" });
+  const appDownloadUrl = useTrackedUrl("https://spinzonow.onelink.me/SVxb/89uz4xf3", {
+    deep_link_value: "SPINZO300",
+  });
 
   useEffect(() => {
-    const getScrollY = () =>
-      window.scrollY ||
-      document.documentElement.scrollTop ||
-      document.body.scrollTop ||
-      0;
-
-    const onScroll = () => setScrolled(getScrollY() > 40);
+    const onScroll = () => setScrolled((window.scrollY || 0) > 28);
     onScroll();
-
     window.addEventListener("scroll", onScroll, { passive: true });
-    document.body.addEventListener("scroll", onScroll, { passive: true });
-
-    // Bulletproof fallback: observe #hero visibility directly
-    let observer;
-    const heroEl = document.getElementById("hero");
-    if (heroEl && typeof IntersectionObserver !== "undefined") {
-      observer = new IntersectionObserver(
-        ([entry]) => {
-          if (!entry.isIntersecting) {
-            setScrolled(true);
-          } else {
-            setScrolled(getScrollY() > 40);
-          }
-        },
-        { threshold: 0.08 }
-      );
-      observer.observe(heroEl);
-    }
-
-    return () => {
-      window.removeEventListener("scroll", onScroll);
-      document.body.removeEventListener("scroll", onScroll);
-      if (observer) observer.disconnect();
-    };
+    return () => window.removeEventListener("scroll", onScroll);
   }, [pathname]);
-
-  const isDarkSurface = isHome && !scrolled && !mobileOpen;
 
   const handleBrandClick = (e) => {
     if (typeof window !== "undefined" && window.location.pathname === "/") {
@@ -78,179 +54,180 @@ export const Navbar = () => {
 
   return (
     <>
-      <nav
-        style={{
-          backgroundColor: isDarkSurface
-            ? "rgba(13, 5, 27, 0.92)"
-            : "rgba(255, 255, 255, 0.96)",
-          borderBottom: isDarkSurface
-            ? "1px solid rgba(255, 255, 255, 0.10)"
-            : "1px solid rgba(18, 6, 36, 0.08)",
-        }}
-        className="fixed top-0 left-0 right-0 z-50 backdrop-blur-xl transition-all duration-300 shadow-[0_4px_24px_-8px_rgba(18,6,36,0.12)]"
-      >
-        <div className="max-w-7xl mx-auto px-5 md:px-8 flex items-center justify-between h-18 sm:h-20 relative">
-          {/* Left: Logo & Brand Name */}
+      <header className="fixed top-0 left-0 right-0 z-50 px-3 sm:px-6 pt-3 pointer-events-none">
+        <div
+          className={`pointer-events-auto max-w-7xl mx-auto transition-all duration-300 ease-out rounded-full ${
+            scrolled || mobileOpen
+              ? "bg-white/88 backdrop-blur-xl shadow-[0_8px_32px_-8px_rgba(7,20,46,0.14),0_0_0_1px_rgba(15,82,255,0.10)] px-3.5 sm:px-5 h-15"
+              : "bg-white/65 backdrop-blur-md shadow-[0_2px_12px_-4px_rgba(7,20,46,0.06),0_0_0_1px_rgba(8,20,44,0.06)] px-4 sm:px-6 h-16"
+          } flex items-center justify-between`}
+        >
+          {/* Left: Authentic SpinZo Brand Icon + Wordmark */}
           <Link
             href="/"
             onClick={handleBrandClick}
-            className="flex items-center gap-2.5 cursor-pointer select-none group focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#994BFF] rounded-full pr-2"
+            className="inline-flex items-center gap-2.5 select-none group focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#0F52FF] rounded-full pr-2"
           >
-            <div
-              className={`flex items-center justify-center p-1 rounded-full overflow-hidden shrink-0 transition-transform duration-300 group-hover:scale-105 ${
-                isDarkSurface
-                  ? "bg-white/10 border border-white/20"
-                  : "bg-white border border-[#994BFF]/25 shadow-sm"
-              }`}
-            >
+            <span className="relative w-9 h-9 rounded-xl overflow-hidden shadow-[0_4px_12px_-2px_rgba(8,20,44,0.16)] transition-transform duration-300 group-hover:scale-105 shrink-0">
               <Image
-                src={logo}
-                alt="SpinZo Logo"
-                width={32}
-                height={32}
-                priority
-                className="object-cover scale-110 rounded-full"
+                src="/SpinZo.png"
+                alt="SpinZo logo"
+                fill
+                sizes="36px"
+                className="object-cover"
               />
-            </div>
-            <span
-              style={{ color: isDarkSurface ? "#FFFFFF" : "#120624" }}
-              className="font-extrabold text-xl sm:text-2xl tracking-tight font-display transition-colors duration-300"
-            >
-              Spin<span style={{ color: isDarkSurface ? "#C89BFF" : "#994BFF" }}>Zo</span>
             </span>
+            <div className="flex items-baseline gap-2">
+              <span className="font-extrabold text-[21px] tracking-[-0.04em] text-[#08142C] font-display">
+                SpinZo
+              </span>
+              <span className="hidden sm:inline-flex items-center gap-1 font-spec text-[10px] font-semibold uppercase tracking-[0.1em] text-[#0F52FF] bg-[#EDF5FF] px-2 py-0.5 rounded-full">
+                <span className="w-1.5 h-1.5 rounded-full bg-[#10E5B2]" />
+                BLR
+              </span>
+            </div>
           </Link>
 
-          {/* Center: Clean 5-Link Navigation */}
-          <div className="hidden lg:flex items-center gap-1">
-            {navLinks.map((link) => (
-              <Link
-                key={link.label}
-                href={link.href}
-                className={`px-4 py-2 text-sm font-medium rounded-full transition-colors duration-200 ${
-                  isDarkSurface
-                    ? "text-purple-100/85 hover:text-white hover:bg-white/10"
-                    : "text-zinc-700 hover:text-[#120624] hover:bg-purple-50"
-                }`}
-              >
-                {link.label}
-              </Link>
-            ))}
-          </div>
+          {/* Center: Spring-Gliding Pill Navigation */}
+          <nav
+            aria-label="Primary"
+            className="hidden lg:flex items-center gap-0.5 bg-[#FAF8F3]/90 p-1 rounded-full border border-[#08142C]/6"
+            onMouseLeave={() => setHoveredLink(null)}
+          >
+            {navLinks.map((link) => {
+              const isActive =
+                pathname === link.href ||
+                (link.href !== "/" && pathname?.startsWith(link.href));
+              const showPill = hoveredLink === link.href || (!hoveredLink && isActive);
+              return (
+                <Link
+                  key={link.label}
+                  href={link.href}
+                  aria-current={isActive ? "page" : undefined}
+                  onMouseEnter={() => setHoveredLink(link.href)}
+                  className={`relative px-4 py-1.5 text-[13.5px] font-semibold rounded-full transition-colors ${
+                    showPill ? "text-[#08142C]" : "text-[#3F4E6B] hover:text-[#08142C]"
+                  }`}
+                >
+                  {showPill && (
+                    <motion.span
+                      layoutId="nav-pill"
+                      transition={SPRING_SNAPPY}
+                      className="absolute inset-0 bg-white rounded-full shadow-[0_2px_8px_rgba(7,20,46,0.08),0_0_0_1px_rgba(15,82,255,0.08)]"
+                    />
+                  )}
+                  <span className="relative z-10">{link.label}</span>
+                </Link>
+              );
+            })}
+          </nav>
 
-          {/* Right: Subtle Phone + Primary CTA */}
-          <div className="hidden lg:flex items-center gap-3">
+          {/* Right: Direct Phone Desk + Tactile Diamorphic Cobalt CTA */}
+          <div className="hidden lg:flex items-center gap-2.5">
             <a
               href="tel:+917676878832"
-              className={`inline-flex items-center gap-1.5 px-3 py-2 text-sm font-semibold rounded-full transition-colors ${
-                isDarkSurface
-                  ? "text-purple-200 hover:text-white hover:bg-white/10"
-                  : "text-zinc-700 hover:text-[#994BFF]"
-              }`}
-              aria-label="Call Spinzo Support"
+              onClick={() => trackPhoneClick("navbar_desktop")}
+              className="inline-flex items-center gap-1.5 px-3 py-2 rounded-full text-xs font-semibold text-[#3F4E6B] hover:text-[#0F52FF] hover:bg-[#EDF5FF] transition-colors font-spec"
+              aria-label="Call Spinzo Support Desk"
             >
-              <Phone className="w-4 h-4 text-[#994BFF]" />
+              <PhoneIcon size={15} weight="duotone" className="text-[#0F52FF]" />
               <span className="hidden xl:inline">+91 76768 78832</span>
             </a>
-            <motion.a
+            <a
               href={webAppUrl}
               target="_blank"
               rel="noopener noreferrer"
               onClick={() => trackBookingConversion("Schedule Pickup Navbar")}
-              whileHover={{ scale: 1.03 }}
-              whileTap={{ scale: 0.97 }}
-              className="px-5 py-2.5 text-sm font-bold text-white bg-[#994BFF] hover:bg-[#A862FF] rounded-full shadow-[0_6px_20px_-4px_rgba(153,75,255,0.5)] transition-colors whitespace-nowrap"
+              className="spinzo-btn-primary inline-flex items-center gap-1.5 px-5 py-2.5 text-[13.5px] font-bold rounded-full whitespace-nowrap"
             >
-              Schedule Pickup
-            </motion.a>
+              <span>Schedule Pickup</span>
+              <ArrowUpRightIcon size={15} weight="bold" />
+            </a>
           </div>
 
-          {/* Mobile & Tablet: Call + Menu Toggle */}
+          {/* Mobile Controls (44x44px touch targets) */}
           <div className="lg:hidden flex items-center gap-2">
             <a
               href="tel:+917676878832"
-              style={{
-                backgroundColor: isDarkSurface ? "rgba(255, 255, 255, 0.12)" : "#F5EEFF",
-                color: isDarkSurface ? "#E9D5FF" : "#994BFF",
-                borderColor: isDarkSurface ? "rgba(255, 255, 255, 0.2)" : "#E9D5FF",
-              }}
-              className="w-10 h-10 rounded-full flex items-center justify-center border transition-colors"
-              aria-label="Call Spinzo"
+              onClick={() => trackPhoneClick("navbar_mobile")}
+              className="w-11 h-11 rounded-full bg-[#EDF5FF] text-[#0F52FF] flex items-center justify-center hover:bg-[#0F52FF] hover:text-white transition-colors"
+              aria-label="Call SpinZo"
             >
-              <Phone className="w-4 h-4" />
+              <PhoneIcon size={18} weight="duotone" />
             </a>
             <button
               type="button"
-              style={{
-                color: isDarkSurface ? "#FFFFFF" : "#120624",
-                backgroundColor: isDarkSurface ? "rgba(255, 255, 255, 0.08)" : "rgba(18, 6, 36, 0.05)",
-              }}
-              className="w-10 h-10 rounded-full flex items-center justify-center transition-colors"
+              className="w-11 h-11 rounded-full bg-[#08142C] text-white flex items-center justify-center"
               onClick={() => setMobileOpen(!mobileOpen)}
-              aria-label="Toggle menu"
+              aria-label="Toggle navigation menu"
               aria-expanded={mobileOpen}
             >
-              {mobileOpen ? <X size={22} /> : <Menu size={22} />}
+              {mobileOpen ? <XIcon size={19} weight="bold" /> : <ListIcon size={19} weight="bold" />}
             </button>
           </div>
         </div>
 
-        {/* Mobile Dropdown Menu */}
+        {/* Animated Mobile Drawer */}
         <AnimatePresence>
           {mobileOpen && (
             <motion.div
-              initial={{ opacity: 0, height: 0 }}
-              animate={{ opacity: 1, height: "auto" }}
-              exit={{ opacity: 0, height: 0 }}
-              transition={{ duration: 0.22, ease: "easeInOut" }}
-              className="lg:hidden bg-white border-t border-purple-900/10 overflow-hidden shadow-2xl"
+              initial={{ opacity: 0, y: -12, scale: 0.98 }}
+              animate={{ opacity: 1, y: 0, scale: 1 }}
+              exit={{ opacity: 0, y: -10, scale: 0.98 }}
+              transition={{ duration: 0.24, ease: STUDIO_EASE }}
+              className="pointer-events-auto lg:hidden max-w-7xl mx-auto mt-2.5 bg-white/96 backdrop-blur-xl rounded-[24px] shadow-[0_24px_48px_-12px_rgba(7,20,46,0.20),0_0_0_1px_rgba(15,82,255,0.10)] overflow-hidden"
             >
-              <div className="px-5 py-5 flex flex-col gap-1">
-                {navLinks.map((link) => (
-                  <Link
-                    key={link.label}
-                    href={link.href}
-                    className="text-base font-semibold text-[#120624] py-3 px-3 rounded-xl transition-colors hover:bg-purple-50 block"
-                    onClick={() => setMobileOpen(false)}
-                  >
-                    {link.label}
-                  </Link>
-                ))}
-                <div className="grid grid-cols-2 gap-2.5 mt-4">
+              <div className="p-5 divide-y divide-[#E4E8F0]">
+                <div className="flex flex-col pb-3">
+                  {navLinks.map((link) => (
+                    <Link
+                      key={link.label}
+                      href={link.href}
+                      className="py-3 text-[16px] font-bold text-[#08142C] hover:text-[#0F52FF] transition-colors flex items-center justify-between font-display"
+                      onClick={() => setMobileOpen(false)}
+                    >
+                      <span>{link.label}</span>
+                      <ArrowUpRightIcon size={16} className="text-[#0F52FF]" />
+                    </Link>
+                  ))}
+                </div>
+                <div className="pt-4 grid grid-cols-2 gap-2.5">
                   <a
                     href={appDownloadUrl}
                     target="_blank"
                     rel="noopener noreferrer"
                     data-appsflyer-link="true"
-                    className="store-download-btn px-4 py-3 text-sm font-semibold text-[#120624] bg-purple-50 hover:bg-purple-100 border border-purple-200 rounded-xl flex items-center justify-center gap-1.5"
+                    className="store-download-btn px-4 py-3 text-xs font-bold text-[#08142C] bg-[#EDF5FF] rounded-full flex items-center justify-center gap-1.5"
                     onClick={() => {
                       trackBookingConversion("Mobile Menu Download App");
                       setMobileOpen(false);
                     }}
                   >
-                    <Smartphone className="w-4 h-4 text-[#994BFF]" />
-                    Get App
+                    <DeviceMobileIcon size={16} weight="duotone" className="text-[#0F52FF]" />
+                    <span>Get App</span>
                   </a>
                   <a
                     href={webAppUrl}
                     target="_blank"
                     rel="noopener noreferrer"
-                    className="px-4 py-3 text-sm font-bold text-white bg-[#994BFF] hover:bg-[#8233EC] rounded-xl text-center"
+                    className="spinzo-btn-primary px-4 py-3 text-xs font-bold rounded-full flex items-center justify-center gap-1"
                     onClick={() => {
                       trackBookingConversion("Mobile Menu Schedule Pickup Web");
                       setMobileOpen(false);
                     }}
                   >
-                    Book Pickup
+                    <span>Schedule Pickup</span>
+                    <ArrowUpRightIcon size={14} weight="bold" />
                   </a>
                 </div>
               </div>
             </motion.div>
           )}
         </AnimatePresence>
-      </nav>
+      </header>
 
-      {/* Only render white spacer on non-homepage routes so homepage hero bleeds seamlessly to the top */}
-      {!isHome && <div className="h-20" />}
+      {/* Fixed header spacer across all routes */}
+      <div className="h-20 sm:h-22" />
     </>
   );
 };

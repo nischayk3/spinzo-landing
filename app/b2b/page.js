@@ -2,6 +2,7 @@ import Link from "next/link";
 import { Navbar } from "@/components/Navbar";
 import { FinalCTA } from "@/components/FinalCTA";
 import { Footer } from "@/components/Footer";
+import { BookingCTA } from "@/components/BookingCTA";
 import { SERVICE_LOCATIONS } from "@/lib/locations";
 
 export const metadata = {
@@ -51,7 +52,7 @@ const faqLd = {
     {
       '@type': 'Question',
       name: 'What is the minimum order for B2B laundry?',
-      acceptedAnswer: { '@type': 'Answer', text: 'B2B plans start at 50 kg/week for regular bulk accounts. We offer custom pricing based on volume, frequency, and service type. Contact us via WhatsApp for a quote.' }
+      acceptedAnswer: { '@type': 'Answer', text: 'B2B plans start at 50 kg/week for regular bulk accounts. We offer custom pricing based on volume, frequency, and service type. Call our commercial desk at +91 76768 78832 or book an assessment online.' }
     },
   ]
 };
@@ -78,13 +79,16 @@ export default function B2BPage() {
                 Reliable, high-quality linen and bulk laundry for PGs, co-living spaces, Airbnbs, hotels, gyms, and salons. We handle the laundry so your business stays guest-ready — with scheduled pickups, commercial-grade cleaning, and volume discounts.
               </p>
               <div className="flex flex-wrap gap-3">
-                <a href="https://wa.me/917676878832?text=Hi,%20I%20am%20looking%20for%20B2B%20laundry%20services%20for%20my%20business." target="_blank" rel="noopener noreferrer"
-                   className="px-6 py-3 text-sm font-semibold text-white bg-[#1F0B3F] hover:bg-[#2d125c] rounded-full shadow-lg transition-all inline-flex items-center gap-2">
-                  Get a Quote on WhatsApp →
-                </a>
+                <BookingCTA
+                  href="https://spinzo.in/?intent=b2b&coupon=SPINZO300"
+                  planName="B2B Commercial Quote Hero"
+                  className="px-6 py-3 text-sm font-semibold text-white bg-[#141316] hover:bg-[#6D28D9] rounded-lg transition-colors inline-flex items-center gap-2"
+                >
+                  Request Commercial Schedule →
+                </BookingCTA>
                 <a href="tel:+917676878832"
-                   className="px-6 py-3 text-sm font-semibold text-zinc-700 bg-white border border-zinc-200 hover:border-[#994BFF]/30 rounded-full transition-all">
-                  Call +91 76768 78832
+                   className="px-6 py-3 text-sm font-semibold text-zinc-800 bg-white border border-zinc-300 hover:border-zinc-900 rounded-lg transition-colors">
+                  Call Commercial Desk: +91 76768 78832
                 </a>
               </div>
             </div>
@@ -198,19 +202,47 @@ export default function B2BPage() {
           </div>
         </section>
 
-        {/* CTA */}
-        <section className="py-16 bg-gradient-to-b from-white to-purple-50/30 text-center">
+        {/* Visible B2B FAQs (1:1 matched with FAQPage JSON-LD) */}
+        <section className="py-14 bg-white border-t border-zinc-200">
           <div className="max-w-3xl mx-auto px-6 md:px-8">
-            <h2 className="text-3xl font-bold text-[#1F0B3F] mb-4 font-display">
-              Ready to Simplify Your Laundry Operations?
+            <h2 className="text-2xl md:text-3xl font-bold text-[#141316] mb-6 text-center font-display">
+              Commercial Laundry FAQs
+            </h2>
+            <div className="space-y-4">
+              {faqLd.mainEntity.map((item) => (
+                <div key={item.name} className="p-5 bg-zinc-50 rounded-lg border border-zinc-200">
+                  <h3 className="font-bold text-zinc-900 text-sm mb-1.5">{item.name}</h3>
+                  <p className="text-sm text-zinc-600 leading-relaxed">{item.acceptedAnswer.text}</p>
+                </div>
+              ))}
+            </div>
+          </div>
+        </section>
+
+        {/* CTA */}
+        <section className="py-16 bg-[#F7F5F0] border-t border-[#E4E0D8] text-center">
+          <div className="max-w-3xl mx-auto px-6 md:px-8">
+            <h2 className="text-3xl font-bold text-[#141316] mb-4 font-display">
+              Ready to Simplify Your Property&apos;s Linen Operations?
             </h2>
             <p className="text-zinc-600 mb-8 max-w-xl mx-auto">
-              Get a custom quote for your business in under 5 minutes. We&apos;ll tailor a plan to your volume, frequency, and service needs.
+              Speak directly with our Silk Board hub operations lead or book an initial trial pickup online.
             </p>
-            <a href="https://wa.me/917676878832?text=Hi,%20I%20am%20looking%20for%20B2B%20laundry%20services%20for%20my%20business." target="_blank" rel="noopener noreferrer"
-               className="inline-flex items-center gap-2 px-8 py-3.5 bg-[#1F0B3F] text-white font-semibold rounded-full hover:bg-[#2d125c] shadow-lg transition-all">
-              Get a Quote on WhatsApp →
-            </a>
+            <div className="flex flex-wrap justify-center gap-3">
+              <BookingCTA
+                href="https://spinzo.in/?intent=b2b&coupon=SPINZO300"
+                planName="B2B Commercial Quote Bottom"
+                className="inline-flex items-center gap-2 px-7 py-3.5 bg-[#6D28D9] text-white font-semibold rounded-lg hover:bg-[#5B21B6] transition-colors"
+              >
+                Schedule B2B Trial Pickup →
+              </BookingCTA>
+              <a
+                href="tel:+917676878832"
+                className="inline-flex items-center gap-2 px-7 py-3.5 bg-white border border-zinc-300 text-zinc-900 font-semibold rounded-lg hover:border-zinc-900 transition-colors"
+              >
+                Call +91 76768 78832
+              </a>
+            </div>
           </div>
         </section>
 

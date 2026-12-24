@@ -1,25 +1,47 @@
 "use client";
+import { useEffect, useState } from "react";
+import { ReactLenis, useLenis } from "lenis/react";
+import "lenis/dist/lenis.css";
 
-import { useEffect } from "react";
-import Lenis from "lenis";
+function LenisWindowExpose() {
+  const lenis = useLenis();
+  useEffect(() => {
+    if (!lenis) return;
+    window.lenisInstance = lenis;
+    return () => {
+      if (window.lenisInstance === lenis) delete window.lenisInstance;
+    };
+  }, [lenis]);
+  return null;
+}
 
 export default function LenisProvider({ children }) {
+  const [reducedMotion, setReducedMotion] = useState(false);
+
   useEffect(() => {
-    const lenis = new Lenis();
-    window.lenisInstance = lenis;
-
-    function raf(time) {
-      lenis.raf(time);
-      requestAnimationFrame(raf);
-    }
-
-    requestAnimationFrame(raf);
-
-    return () => {
-      lenis.destroy();
-      window.lenisInstance = null;
-    };
+    const mq = window.matchMedia("(prefers-reduced-motion: reduce)");
+    setReducedMotion(mq.matches);
+    const onChange = (e) => setReducedMotion(e.matches);
+    mq.addEventListener?.("change", onChange);
+    return () => mq.removeEventListener?.("change", onChange);
   }, []);
 
-  return children;
+  if (reducedMotion) {
+    return <>{children}</>;
+  }
+
+  return (
+    <ReactLenis
+      root
+      options={{
+        autoRaf: true,
+        lerp: 0.095,
+        smoothWheel: true,
+        syncTouch: false,
+      }}
+    >
+      <LenisWindowExpose />
+      {children}
+    </ReactLenis>
+  );
 }

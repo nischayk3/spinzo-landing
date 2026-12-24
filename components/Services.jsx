@@ -1,179 +1,250 @@
 "use client";
-import { ArrowRight, Clock, Zap } from "lucide-react";
 import Image from "next/image";
 import Link from "next/link";
+import { motion } from "framer-motion";
+import {
+  ArrowRightIcon,
+  ArrowUpRightIcon,
+  LightningIcon,
+  ClockIcon,
+} from "@phosphor-icons/react";
 import { useTrackedUrl } from "@/lib/useTrackedUrl";
 import { trackBookingConversion } from "@/lib/deviceRouting";
+import { ScrollRevealGroup, STUDIO_EASE } from "./MotionPrimitives";
 
-const editorialServices = [
+const ALL_SIX_DISCIPLINES = [
   {
-    slug: "wash-and-fold",
-    title: "Wash & Fold",
-    tag: "EXPRESS 6–8 HRS",
-    isExpress: true,
-    benefit: "Washed separately, tumble dried & hotel-folded for effortless everyday wear.",
-    image: "/images/services/wash-and-fold.jpg",
-    alt: "Freshly laundered and neatly folded cotton clothes and towels by Spinzo Wash and Fold",
-  },
-  {
+    code: "01",
     slug: "wash-and-iron",
-    title: "Wash & Iron",
-    tag: "12–24 WORKING HRS",
-    isExpress: false,
-    benefit: "Deep individual wash finished with commercial steam pressing for crisp formals.",
+    title: "Wash & Steam Iron",
+    window: "12–24 hrs",
+    badge: "Most Popular",
+    badgeStyle: "bg-[#0F52FF] text-white",
+    spec: "Solo Wash · Commercial Steam Press",
+    description:
+      "Office shirts, chinos, kurtas, and structured cottons washed in your own dedicated drum and steam-pressed crisp, ready to hang straight in your closet.",
     image: "/images/services/wash-and-iron.jpg",
-    alt: "Crisp steam-pressed formal shirts hanging neatly from Spinzo Wash and Iron service",
+    alt: "Freshly laundered and steam-pressed cotton shirts on wooden hangers in natural morning daylight",
   },
   {
+    code: "02",
     slug: "steam-ironing",
-    title: "Steam Ironing",
-    tag: "12–24 WORKING HRS",
-    isExpress: false,
-    benefit: "Zero coal-iron shine or burn risk. Crisp collars & pleats delivered to your door.",
-    image: "https://images.unsplash.com/photo-1489274495757-95c7c837b101?auto=format&fit=crop&q=80&w=800",
-    alt: "Professional steam ironing and pressing for shirts, kurtas, and sarees in Bangalore",
+    title: "Steam Ironing (Istri)",
+    window: "12–24 hrs",
+    badge: null,
+    badgeStyle: "",
+    objectPos: "object-[center_55%]",
+    spec: "Pressing Only · Hanger or Fold",
+    description:
+      "Already washed at home? Send clean shirts, trousers, and cotton sarees for pressurized steam finishing that keeps dark fabrics matte and wrinkle-free.",
+    image: "/images/services/steam-ironing.jpg",
+    alt: "Stainless-steel commercial steam iron releasing fine steam beside a pressed white Oxford shirt",
   },
   {
-    slug: "premium-laundry",
-    title: "Premium Care",
-    tag: "24–48 WORKING HRS",
-    isExpress: false,
-    benefit: "Whites, silks, tailored blazers & delicates processed individually with hotel-grade finish.",
-    image: "/images/services/dry-cleaning.jpg",
-    alt: "Premium garment care for whites, tailored blazers, and delicate silk fabrics by Spinzo",
-  },
-  {
+    code: "03",
     slug: "blanket-wash",
-    title: "Blanket & Quilt Wash",
-    tag: "24–48 WORKING HRS",
-    isExpress: false,
-    benefit: "Commercial drum deep cleaning & anti-allergen fluff drying for heavy quilts and rajais.",
-    image: "/blanket-wash.png",
-    alt: "Deep cleaned and fluff-dried blankets, quilts, and comforters by Spinzo",
+    title: "Blankets, Quilts & Duvets",
+    window: "24–48 hrs",
+    badge: null,
+    badgeStyle: "",
+    objectPos: "object-[center_65%]",
+    spec: "High-Capacity Drum · Fluff Dry",
+    description:
+      "Heavy double comforters, winter rajais, and duvets deep-washed in high-extraction drums, allergen-rinsed, and returned fresh in breathable covers.",
+    image: "/images/services/blanket-wash.jpg",
+    alt: "Folded down comforter, quilted cotton blanket, and knit throw on a warm oak bench",
   },
   {
+    code: "04",
+    slug: "wash-and-fold",
+    title: "Everyday Wash & Fold",
+    window: "6–8 hr Express",
+    badge: "Same-Day Express",
+    badgeStyle: "bg-white/94 backdrop-blur-md text-[#08142C]",
+    spec: "Daily Wear · Sorted & Squared",
+    description:
+      "T-shirts, denim, gym wear, bedsheets, and bath towels washed alone in soft water, humidity-dried, and neatly stacked so unpacking takes ten seconds.",
+    image: "/images/services/wash-and-fold.jpg",
+    alt: "Neatly folded cotton t-shirts, denim jeans, and plush white bath towels on a sunlit marble table",
+  },
+  {
+    code: "05",
+    slug: "dry-cleaning",
+    title: "Gentle Wet-Wash",
+    window: "24–48 hrs",
+    badge: null,
+    badgeStyle: "",
+    spec: "Dry-Clean Alternative · Stain Care",
+    description:
+      "Breathable, odor-free care for everyday formals, linens, hoodies, and washable jackets — pre-treated for oil, filter coffee, and cuff stains.",
+    image: "/images/services/dry-cleaning.jpg",
+    alt: "Tailored blazer in breathable garment cover beside a neatly folded emerald silk saree in a sunlit wardrobe",
+  },
+  {
+    code: "06",
     slug: "shoe-cleaning",
-    title: "Shoe & Sneaker Clean",
-    tag: "24–48 WORKING HRS",
-    isExpress: false,
-    benefit: "Material-safe restoration & deodorizing for sneakers, canvas, sandals, and suede.",
-    image: "https://images.unsplash.com/photo-1549298916-b41d501d3772?auto=format&fit=crop&q=80&w=800",
-    alt: "Restored clean sneakers and footwear from Spinzo Shoe Cleaning service Bangalore",
+    title: "Sneaker & Shoe Care",
+    window: "24–48 hrs",
+    badge: null,
+    badgeStyle: "",
+    spec: "Leather · Suede · Mesh Runners",
+    description:
+      "Material-safe deep cleaning for white leather sneakers, running shoes, canvas kicks, and suede — with midsole brightening and shape-safe air drying.",
+    image: "/images/services/shoe-cleaning.jpg",
+    alt: "Spotless white leather sneakers and beige suede runners resting on a sunlit travertine bench beside a wooden shoe brush",
   },
 ];
 
-const specialtyLinks = [
-  { label: "Winter Jacket Dry Cleaning", href: "/services/jacket-dry-cleaning" },
-  { label: "Saree Roll Press (Charak)", href: "/services/saree-dry-cleaning" },
-  { label: "Express 6–8 Hr Laundry", href: "/services/express-laundry" },
-  { label: "Curtain Cleaning", href: "/services/curtain-cleaning" },
-  { label: "Sofa Cleaning", href: "/services/sofa-cleaning" },
+const SPECIALTY_INDEX = [
+  { label: "Express 6–8 Hr Same-Day", href: "/services/express-laundry" },
+  { label: "Curtain & Drape Wash", href: "/services/curtain-cleaning" },
+  { label: "Winter Jacket & Hoodie Care", href: "/services/jacket-dry-cleaning" },
+  { label: "Saree Steam & Roll Finish", href: "/services/saree-dry-cleaning" },
+  { label: "Premium Delicate Care", href: "/services/premium-laundry" },
+  { label: "PG & Hostel Laundry", href: "/pg-hostel-laundry-bangalore" },
 ];
 
 export const Services = () => {
-  const webAppBase = useTrackedUrl("https://spinzo.in/");
+  const webAppBase = useTrackedUrl("https://spinzo.in/", { coupon: "SPINZO300" });
+
+  const serviceBookingHref = (slug) =>
+    `${webAppBase}${webAppBase.includes("?") ? "&" : "?"}service=${slug}`;
 
   return (
-    <section id="services" className="py-16 lg:py-24 bg-white overflow-hidden">
+    <section id="services" className="py-16 lg:py-24 bg-[#FAF8F3] text-[#08142C]">
       <div className="max-w-7xl mx-auto px-5 md:px-8">
-        <div className="flex flex-col md:flex-row md:items-end justify-between gap-4 mb-10 md:mb-12">
+        {/* Expressive Studio Header */}
+        <div className="flex flex-col md:flex-row md:items-end justify-between gap-5 mb-12">
           <div className="max-w-2xl">
-            <span className="text-xs font-bold uppercase tracking-[0.2em] text-[#994BFF] mb-2.5 block">
-              Crafted Garment Care
+            <span className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-[#EDF5FF] text-[#0F52FF] font-spec text-[11px] font-bold uppercase tracking-[0.08em] mb-3.5">
+              <LightningIcon size={13} weight="fill" />
+              WHAT WE CARE FOR
             </span>
-            <h2 className="text-3xl sm:text-4xl md:text-5xl font-bold tracking-tight text-[#1F0B3F] font-display">
-              Every Fabric Treated Like Your Favorite.
+            <h2 className="text-3xl sm:text-4xl lg:text-[48px] font-extrabold tracking-[-0.035em] leading-[1.04] text-[#08142C] font-display">
+              Six ways we keep your{" "}
+              <em className="font-editorial font-normal italic text-[#0F52FF]">
+                wardrobe
+              </em>{" "}
+              crisp.
             </h2>
           </div>
-          <p className="text-sm text-zinc-500 md:hidden">
-            Swipe to explore all services →
-          </p>
-          <Link
-            href="/services"
-            className="hidden md:inline-flex items-center gap-1.5 text-sm font-bold text-[#994BFF] hover:text-[#7A28E0] transition-colors shrink-0"
-          >
-            Explore all 12 services
-            <ArrowRight className="w-4 h-4" />
-          </Link>
+          <div className="flex flex-wrap items-center gap-3">
+            <Link
+              href="/pricing"
+              className="px-4 py-2 rounded-full bg-white text-xs font-bold text-[#3F4E6B] hover:text-[#0F52FF] shadow-[0_2px_10px_-2px_rgba(7,20,46,0.08),0_0_0_1px_rgba(8,20,44,0.06)] transition-colors"
+            >
+              View Rate Card →
+            </Link>
+            <Link
+              href="/services"
+              className="inline-flex items-center gap-1.5 px-4 py-2 rounded-full bg-[#08142C] hover:bg-[#0F52FF] text-white text-xs font-bold transition-colors"
+            >
+              <span>All 12 Services</span>
+              <ArrowRightIcon size={14} weight="bold" />
+            </Link>
+          </div>
         </div>
 
-        {/* Mobile: Horizontal Snap Carousel | Desktop: 3-Column Editorial Visual Grid */}
-        <div className="flex overflow-x-auto snap-x snap-mandatory gap-4 -mx-5 px-5 pb-4 no-scrollbar md:grid md:grid-cols-2 lg:grid-cols-3 md:gap-6 md:mx-0 md:px-0 md:pb-0 md:overflow-visible">
-          {editorialServices.map((service) => (
+        {/* All 6 Services: Cohesive Daylight-Photographed 2x3 Editorial Grid */}
+        <ScrollRevealGroup className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6 lg:gap-7 mb-10">
+          {ALL_SIX_DISCIPLINES.map((item) => (
             <article
-              key={service.slug}
-              className="group relative snap-start shrink-0 w-[82vw] sm:w-[360px] md:w-auto rounded-3xl overflow-hidden bg-[#120624] aspect-[4/5] sm:aspect-[4/4.3] shadow-lg hover:shadow-2xl transition-all duration-300 flex flex-col justify-end"
+              key={item.slug}
+              data-reveal
+              className="group spinzo-card spinzo-card-hover rounded-[28px] p-2.5 flex flex-col justify-between"
             >
-              {/* Full-Bleed Studio Photograph */}
-              <Image
-                src={service.image}
-                alt={service.alt}
-                fill
-                sizes="(max-width: 768px) 82vw, (max-width: 1200px) 50vw, 33vw"
-                className="object-cover transition-transform duration-700 group-hover:scale-105"
-              />
-              {/* Editorial Gradient Scrim */}
-              <div className="absolute inset-0 bg-gradient-to-t from-[#120624] via-[#120624]/55 to-transparent" />
-
-              {/* Top Tag */}
-              <div className="absolute top-4 left-4 z-10">
-                <span
-                  className={`inline-flex items-center gap-1.5 px-3 py-1 rounded-full text-[11px] font-bold tracking-wider backdrop-blur-md ${
-                    service.isExpress
-                      ? "bg-[#994BFF] text-white shadow-md shadow-purple-900/40"
-                      : "bg-black/45 text-white border border-white/20"
-                  }`}
+              <div>
+                <Link
+                  href={`/services/${item.slug}`}
+                  className="block relative aspect-[4/3.2] rounded-[20px] overflow-hidden bg-[#EDF5FF]"
                 >
-                  {service.isExpress ? <Zap className="w-3 h-3" /> : <Clock className="w-3 h-3" />}
-                  {service.tag}
-                </span>
+                  <Image
+                    src={item.image}
+                    alt={item.alt}
+                    fill
+                    sizes="(max-width: 768px) 100vw, (max-width: 1200px) 50vw, 33vw"
+                    className={`object-cover ${item.objectPos || "object-center"} transition-transform duration-700 ease-out group-hover:scale-[1.05]`}
+                  />
+                  {item.badge && (
+                    <div className="absolute top-3 left-3">
+                      <span
+                        className={`px-3 py-1 rounded-full text-[11px] font-bold shadow-sm ${item.badgeStyle}`}
+                      >
+                        {item.badge}
+                      </span>
+                    </div>
+                  )}
+                </Link>
+
+                <div className="px-3.5 pt-5 pb-4">
+                  <div className="flex items-center justify-between gap-2 mb-1.5">
+                    <p className="font-spec text-[10.5px] font-bold uppercase tracking-[0.06em] text-[#0F52FF]">
+                      {item.spec}
+                    </p>
+                    <span className="inline-flex items-center gap-1 font-spec text-[10.5px] font-bold text-[#475569] shrink-0">
+                      <ClockIcon size={12} weight="bold" className="text-[#0F52FF]" />
+                      {item.window}
+                    </span>
+                  </div>
+                  <h3 className="text-xl font-extrabold tracking-[-0.025em] text-[#08142C] font-display mb-2">
+                    <Link
+                      href={`/services/${item.slug}`}
+                      className="hover:text-[#0F52FF] transition-colors"
+                    >
+                      {item.title}
+                    </Link>
+                  </h3>
+                  <p className="text-[14px] text-[#3F4E6B] leading-[1.6]">
+                    {item.description}
+                  </p>
+                </div>
               </div>
 
-              {/* Bottom Editorial Content */}
-              <div className="relative z-10 p-6 text-white">
-                <h3 className="text-2xl font-bold font-display mb-1.5 tracking-tight">
-                  <Link href={`/services/${service.slug}`} className="hover:text-[#C89BFF] transition-colors">
-                    {service.title}
-                  </Link>
-                </h3>
-                <p className="text-sm text-purple-100/85 leading-relaxed mb-5 line-clamp-2">
-                  {service.benefit}
-                </p>
-                <div className="flex items-center justify-between gap-3 pt-4 border-t border-white/15">
-                  <Link
-                    href={`/services/${service.slug}`}
-                    className="text-xs font-semibold text-purple-200 hover:text-white transition-colors"
-                  >
-                    Learn more
-                  </Link>
-                  <a
-                    href={`${webAppBase}${webAppBase.includes("?") ? "&" : "?"}service=${service.slug}`}
-                    target="_blank"
-                    rel="noopener noreferrer"
-                    onClick={() => trackBookingConversion(`Editorial Service - ${service.title}`)}
-                    className="inline-flex items-center gap-1.5 px-4 py-2 rounded-full bg-white text-[#1F0B3F] hover:bg-purple-50 text-xs font-bold transition-colors"
-                  >
-                    Book Pickup
-                    <ArrowRight className="w-3.5 h-3.5" />
-                  </a>
-                </div>
+              <div className="px-3.5 pb-3 pt-3 border-t border-[#E4E8F0] flex items-center justify-between gap-3">
+                <Link
+                  href={`/services/${item.slug}`}
+                  className="text-xs font-bold text-[#3F4E6B] hover:text-[#0F52FF] transition-colors"
+                >
+                  See process →
+                </Link>
+                <a
+                  href={serviceBookingHref(item.slug)}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  onClick={() => trackBookingConversion(`Discipline Card - ${item.title}`)}
+                  className="inline-flex items-center gap-1 px-4 py-2 rounded-full bg-[#08142C] hover:bg-[#0F52FF] text-white text-xs font-bold transition-colors"
+                >
+                  <span>Schedule</span>
+                  <ArrowUpRightIcon size={13} weight="bold" />
+                </a>
               </div>
             </article>
           ))}
-        </div>
+        </ScrollRevealGroup>
 
-        {/* Clean Specialty Care Pills */}
-        <div className="mt-10 flex flex-wrap items-center justify-center gap-2">
-          {specialtyLinks.map((item) => (
-            <Link
-              key={item.href}
-              href={item.href}
-              className="px-4 py-2 rounded-full bg-[#F7F3FF] border border-purple-100 text-xs font-semibold text-[#1F0B3F] hover:border-[#994BFF] hover:text-[#994BFF] transition-colors"
-            >
-              {item.label}
-            </Link>
-          ))}
-        </div>
+        {/* Specialty Care Directory Pills */}
+        <motion.div
+          initial={{ opacity: 0, y: 12 }}
+          whileInView={{ opacity: 1, y: 0 }}
+          viewport={{ once: true, amount: 0.4 }}
+          transition={{ duration: 0.55, ease: STUDIO_EASE }}
+          className="flex flex-wrap items-center justify-between gap-3 px-5 py-4 rounded-[22px] bg-white shadow-[0_4px_16px_-4px_rgba(7,20,46,0.06),0_0_0_1px_rgba(8,20,44,0.05)]"
+        >
+          <span className="font-spec text-[11px] font-bold uppercase tracking-[0.08em] text-[#475569]">
+            ALSO AVAILABLE:
+          </span>
+          <div className="flex flex-wrap items-center gap-2">
+            {SPECIALTY_INDEX.map((item) => (
+              <Link
+                key={item.href}
+                href={item.href}
+                className="px-3.5 py-1.5 rounded-full bg-[#FAF8F3] hover:bg-[#0F52FF] text-xs font-bold text-[#08142C] hover:text-white transition-colors"
+              >
+                {item.label}
+              </Link>
+            ))}
+          </div>
+        </motion.div>
       </div>
     </section>
   );

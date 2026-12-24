@@ -1,15 +1,18 @@
 "use client";
 import { useState, useEffect } from "react";
-import Image from "next/image";
-import { X, Sparkles } from "lucide-react";
-import logo from "../assets/SpinZo.png";
+import { XIcon } from "@phosphor-icons/react";
 import { useTrackedUrl } from "../lib/useTrackedUrl";
 import { trackBookingConversion } from "../lib/deviceRouting";
 
 export const MobileAppBanner = () => {
   const [dismissed, setDismissed] = useState(true);
   const [pastHero, setPastHero] = useState(false);
-  const appDownloadUrl = useTrackedUrl("https://spinzonow.onelink.me/SVxb/89uz4xf3");
+  const appDownloadUrl = useTrackedUrl(
+    "https://spinzonow.onelink.me/SVxb/89uz4xf3",
+    {
+      deep_link_value: "SPINZO300",
+    }
+  );
 
   useEffect(() => {
     try {
@@ -22,7 +25,7 @@ export const MobileAppBanner = () => {
     }
 
     const onScroll = () => {
-      setPastHero(window.scrollY > 480);
+      setPastHero(window.scrollY > 520);
     };
     onScroll();
     window.addEventListener("scroll", onScroll, { passive: true });
@@ -41,54 +44,49 @@ export const MobileAppBanner = () => {
   if (dismissed || !pastHero) return null;
 
   return (
-    <div
-      className="fixed bottom-0 left-0 right-0 z-50 md:hidden bg-[#120624]/95 backdrop-blur-xl border-t border-white/15 px-4 py-3 shadow-[0_-10px_30px_rgba(0,0,0,0.45)]"
-      role="banner"
-      aria-label="Download Spinzo App"
+    <aside
+      className="fixed bottom-3 inset-x-3 z-50 md:hidden"
+      aria-label="Download SpinZo Mobile App"
     >
-      <div className="flex items-center justify-between gap-2.5 max-w-lg mx-auto">
+      <div className="flex items-center justify-between gap-2.5 max-w-lg mx-auto bg-[#07142E]/96 backdrop-blur-xl border border-white/15 rounded-2xl px-3.5 py-2.5 shadow-[0_18px_40px_-8px_rgba(7,20,46,0.55)]">
         <div className="flex items-center gap-2.5 min-w-0">
-          <div className="w-9 h-9 rounded-xl bg-white/10 border border-white/15 p-0.5 flex-shrink-0 overflow-hidden">
-            <Image
-              src={logo}
-              alt="Spinzo Logo"
-              width={36}
-              height={36}
-              className="w-full h-full object-cover rounded-lg"
-            />
-          </div>
+          <span
+            aria-hidden="true"
+            className="w-9 h-9 rounded-full bg-gradient-to-br from-[#2563FF] to-[#0038D6] text-white flex items-center justify-center shrink-0 font-display font-extrabold text-sm"
+          >
+            S
+          </span>
           <div className="min-w-0">
             <p className="text-xs font-bold text-white leading-tight truncate">
-              SpinZo App
+              SpinZo for iOS &amp; Android
             </p>
-            <p className="text-[11px] text-purple-200 truncate flex items-center gap-1 mt-0.5">
-              <Sparkles size={11} className="text-amber-300 flex-shrink-0" />
-              <span>₹300 off · <strong className="text-white">SPINZO300</strong></span>
+            <p className="font-spec text-[10px] text-[#10E5B2] truncate mt-0.5">
+              LIVE DRUM TRACKING · CODE <strong className="text-white">SPINZO300</strong>
             </p>
           </div>
         </div>
 
-        <div className="flex items-center gap-1.5 flex-shrink-0">
+        <div className="flex items-center gap-1.5 shrink-0">
           <a
             href={appDownloadUrl}
             target="_blank"
             rel="noopener noreferrer"
             data-appsflyer-link="true"
             onClick={() => trackBookingConversion("Mobile Sticky Banner Install")}
-            className="store-download-btn px-3.5 py-2 bg-[#994BFF] hover:bg-[#A862FF] active:scale-95 text-white font-bold text-xs rounded-xl shadow-sm shadow-purple-500/30 transition-all whitespace-nowrap"
+            className="store-download-btn spinzo-btn-primary px-4 py-2.5 font-bold text-xs rounded-full whitespace-nowrap"
           >
             Get App
           </a>
           <button
             type="button"
             onClick={handleDismiss}
-            className="w-8 h-8 rounded-lg flex items-center justify-center text-purple-200/70 hover:text-white hover:bg-white/10 transition-colors"
-            aria-label="Dismiss banner"
+            className="w-10 h-10 rounded-full flex items-center justify-center text-[#94A3B8] hover:text-white transition-colors"
+            aria-label="Dismiss app banner"
           >
-            <X size={16} />
+            <XIcon size={16} weight="bold" />
           </button>
         </div>
       </div>
-    </div>
+    </aside>
   );
 };
