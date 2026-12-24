@@ -2,7 +2,7 @@
 import { useState, useEffect, useRef } from "react";
 import Image from "next/image";
 import Link from "next/link";
-import { motion, AnimatePresence, LayoutGroup, useMotionValue, useSpring, useTransform } from "framer-motion";
+import { motion, useMotionValue, useSpring, useTransform } from "framer-motion";
 import NumberFlow from "@number-flow/react";
 import { toast } from "sonner";
 import useEmblaCarousel from "embla-carousel-react";
@@ -19,7 +19,6 @@ import {
   ScalesIcon,
   ShieldCheckIcon,
   TagIcon,
-  CaretDownIcon,
 } from "@phosphor-icons/react";
 import { useTrackedUrl } from "../lib/useTrackedUrl";
 import { trackBookingConversion, trackCouponCopy } from "../lib/deviceRouting";
@@ -63,8 +62,6 @@ function getIstReturnPreview() {
 
 export const HeroSection = () => {
   const [copied, setCopied] = useState(false);
-  const [islandOpen, setIslandOpen] = useState(false);
-  const [pulseIdx, setPulseIdx] = useState(0);
   const [selectedAreaSlug, setSelectedAreaSlug] = useState("btm-layout");
   const [heroIntent, setHeroIntent] = useState(DEFAULT_INTENT);
   const [returnPreview, setReturnPreview] = useState(
@@ -122,24 +119,9 @@ export const HeroSection = () => {
     }
   }, []);
 
-  // Cycle Dynamic Island live pulse copy on mobile (paused while expanded or hidden)
-  useEffect(() => {
-    if (islandOpen) return;
-    const id = setInterval(() => {
-      if (!document.hidden) setPulseIdx((prev) => (prev + 1) % 3);
-    }, 3600);
-    return () => clearInterval(id);
-  }, [islandOpen]);
-
   const selectedArea =
     HERO_AREAS.find((a) => a.slug === selectedAreaSlug) || HERO_AREAS[0];
   const etaMinutes = parseInt(selectedArea?.shortEta, 10) || 25;
-
-  const mobilePulseLines = [
-    `Riders live in ${selectedArea.name} · ${selectedArea.shortEta} pickup`,
-    "4 solo express drums left in this wave",
-    "14 bags picked up nearby this morning",
-  ];
 
   const webAppUrl = useTrackedUrl("https://spinzo.in/", {
     area: selectedArea.slug,
@@ -215,129 +197,52 @@ export const HeroSection = () => {
       />
 
       {/* =====================================================================
-          MOBILE & TABLET (<lg): BESPOKE EDITORIAL HERO + DYNAMIC ISLAND PULSE
-          Everything — sunlit photo, H1, live FOMO wave, 1-row zone chips,
-          primary CTA & View Rates — locked inside the very first 390x844 view.
+          MOBILE & TABLET (<lg): CRISP, MINIMAL EDITORIAL HERO (PRONTO/SNABBIT CLARITY)
+          1 live status pill + sunlit photo card + 1-row area strip + 1 dominant CTA.
       ===================================================================== */}
       <div className="lg:hidden relative z-10 px-4 sm:px-6 pt-1 pb-7">
-        {/* 1. Tappable iOS Dynamic Island Live Neighborhood Pulse */}
-        <LayoutGroup id="mobile-live-island">
-          <div className="flex justify-center mb-3">
-            <motion.div
-              layout
-              transition={{ type: "spring", stiffness: 400, damping: 32, mass: 0.8 }}
-              className={`bg-[#07142E] text-white border border-white/14 shadow-[0_12px_28px_-6px_rgba(7,20,46,0.42)] overflow-hidden ${
-                islandOpen ? "w-full rounded-[24px] p-4" : "rounded-full px-3.5 py-2"
-              }`}
-            >
-              <button
-                type="button"
-                onClick={() => setIslandOpen((o) => !o)}
-                className="w-full flex items-center justify-between gap-2.5 text-left"
-                aria-expanded={islandOpen}
-              >
-                <div className="flex items-center gap-2 min-w-0">
-                  <span className="relative flex h-2 w-2 shrink-0">
-                    <span className="animate-ping absolute inline-flex h-full w-full rounded-full bg-[#10E5B2] opacity-80" />
-                    <span className="relative inline-flex rounded-full h-2 w-2 bg-[#10E5B2]" />
-                  </span>
-                  <AnimatePresence mode="wait">
-                    <motion.span
-                      key={pulseIdx}
-                      initial={{ opacity: 0, y: 6 }}
-                      animate={{ opacity: 1, y: 0 }}
-                      exit={{ opacity: 0, y: -6 }}
-                      transition={{ duration: 0.22 }}
-                      className="text-[11.5px] font-bold text-white/95 truncate"
-                    >
-                      {mobilePulseLines[pulseIdx]}
-                    </motion.span>
-                  </AnimatePresence>
-                </div>
-                <div className="flex items-center gap-1.5 shrink-0">
-                  <span className="font-spec text-[10.5px] font-extrabold text-[#10E5B2] bg-[#10E5B2]/15 px-2 py-0.5 rounded-full">
-                    <NumberFlow value={etaMinutes} suffix="m" />
-                  </span>
-                  <CaretDownIcon
-                    size={12}
-                    weight="bold"
-                    className={`text-white/60 transition-transform duration-200 ${islandOpen ? "rotate-180" : ""}`}
-                  />
-                </div>
-              </button>
-
-              <AnimatePresence>
-                {islandOpen && (
-                  <motion.div
-                    initial={{ opacity: 0, y: 6 }}
-                    animate={{ opacity: 1, y: 0 }}
-                    exit={{ opacity: 0, y: 4 }}
-                    transition={{ duration: 0.2 }}
-                    className="mt-3 pt-3 border-t border-white/12 space-y-3"
-                  >
-                    <div className="flex items-center justify-between text-[11px] text-[#CBD5E1]">
-                      <span>{returnPreview}</span>
-                      <span className="font-spec font-bold text-[#FFB324]">SOLO DRUM</span>
-                    </div>
-                    <div className="h-1.5 w-full rounded-full bg-white/12 overflow-hidden">
-                      <div className="h-full w-[78%] rounded-full bg-gradient-to-r from-[#0F52FF] to-[#10E5B2]" />
-                    </div>
-                    <div className="flex items-center justify-between gap-2">
-                      <span className="text-[11px] text-[#94A3B8]">
-                        Current {selectedArea.name} express batch: <strong className="text-white">78% full</strong>
-                      </span>
-                      <a
-                        href={webAppUrl}
-                        target="_blank"
-                        rel="noopener noreferrer"
-                        onClick={() => trackBookingConversion("Mobile Island Reserve Slot", { area: selectedArea.slug })}
-                        className="px-3 py-1.5 rounded-full bg-[#10E5B2] text-[#064E3B] text-[11px] font-extrabold whitespace-nowrap"
-                      >
-                        Claim Slot →
-                      </a>
-                    </div>
-                  </motion.div>
-                )}
-              </AnimatePresence>
-            </motion.div>
+        {/* 1. Clean Single-Line Live Status Pill */}
+        <div className="flex justify-center mb-3">
+          <div className="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-white/92 border border-[#E4E8F0] shadow-xs max-w-full">
+            <span className="relative flex h-2 w-2 shrink-0">
+              <span className="animate-ping absolute inline-flex h-full w-full rounded-full bg-[#10E5B2] opacity-80" />
+              <span className="relative inline-flex rounded-full h-2 w-2 bg-[#059669]" />
+            </span>
+            <span className="text-[11.5px] font-bold text-[#08142C] truncate">
+              {returnPreview}
+            </span>
           </div>
-        </LayoutGroup>
+        </div>
 
-        {/* 2. Full-Bleed Sunlit Editorial Photo Hero Card with Anchored H1 */}
+        {/* 2. Clean Sunlit Editorial Photo Card with Anchored H1 */}
         <motion.div
-          initial={{ opacity: 0, y: 12 }}
+          initial={{ opacity: 0, y: 10 }}
           animate={{ opacity: 1, y: 0 }}
-          transition={{ duration: 0.55, ease: STUDIO_EASE }}
-          className="relative h-[268px] sm:h-[310px] w-full rounded-[26px] overflow-hidden shadow-[0_20px_48px_-14px_rgba(7,20,46,0.28)] mb-3.5"
+          transition={{ duration: 0.5, ease: STUDIO_EASE }}
+          className="relative h-[264px] sm:h-[304px] w-full rounded-[24px] overflow-hidden shadow-[0_18px_44px_-14px_rgba(7,20,46,0.24)] mb-3.5"
         >
           <Image
-            src="/images/hero-doorstep.jpg"
+            src="/images/spinzo-doorstep-laundry-pickup-bangalore.jpg"
             alt="Freshly laundered and steam-pressed cotton shirts on wooden hangers beside a canvas laundry bag in South Bangalore"
             fill
             preload={true}
             sizes="100vw"
             className="object-cover object-[center_32%]"
           />
-          {/* Rich Editorial Scrim for Razor-Sharp Type Legibility */}
           <div
             aria-hidden="true"
-            className="absolute inset-0 bg-gradient-to-t from-[#07142E]/92 via-[#07142E]/35 to-[#07142E]/10"
+            className="absolute inset-0 bg-gradient-to-t from-[#07142E]/90 via-[#07142E]/30 to-transparent"
           />
 
-          {/* Top Bar Inside Photo: Social Proof + Solo Drum Trust */}
-          <div className="absolute top-3 inset-x-3 flex items-center justify-between gap-2">
+          <div className="absolute top-3 left-3">
             <span className="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full bg-[#07142E]/78 backdrop-blur-md border border-white/15 text-white font-spec text-[10px] font-bold">
-              <StarIcon size={12} weight="fill" className="text-[#FFB324]" />
-              10,000+ FRESH LOADS
-            </span>
-            <span className="inline-flex items-center gap-1 px-2.5 py-1 rounded-full bg-[#10E5B2]/92 text-[#064E3B] font-spec text-[10px] font-extrabold">
-              1 ORDER = 1 DRUM
+              <StarIcon size={11} weight="fill" className="text-[#FFB324]" />
+              10,000+ FRESH LOADS · SOLO DRUM
             </span>
           </div>
 
-          {/* Bottom Anchored Headline Over Photo */}
           <div className="absolute inset-x-4 bottom-4 text-left">
-            <h1 className="text-[31px] sm:text-[38px] font-extrabold tracking-[-0.035em] leading-[1.03] text-white font-display mb-1.5">
+            <h1 className="text-[30px] sm:text-[38px] font-extrabold tracking-[-0.035em] leading-[1.03] text-white font-display mb-1.5">
               Fresh clothes in hours,{" "}
               <em className="font-editorial font-normal italic text-[#10E5B2] pr-0.5">
                 never
@@ -345,7 +250,7 @@ export const HeroSection = () => {
               mixed with a stranger&apos;s.
             </h1>
             <p className="text-[13px] sm:text-[14px] text-white/86 leading-[1.45] max-w-[36ch]">
-              Leave a bag by the door before coffee. Back on hangers by dinner — weighed live at your door.
+              30-min doorstep pickup. Solo-drum wash &amp; steam press. Back fresh tonight.
             </p>
           </div>
         </motion.div>
@@ -632,7 +537,7 @@ export const HeroSection = () => {
             >
               <div className="relative aspect-[4/4.35] w-full rounded-[24px] overflow-hidden bg-[#EDF5FF]">
                 <Image
-                  src="/images/hero-doorstep.jpg"
+                  src="/images/spinzo-doorstep-laundry-pickup-bangalore.jpg"
                   alt="Freshly laundered and steam-pressed cotton shirts on wooden hangers beside a structured canvas laundry bag at a sunlit South Bangalore apartment doorway"
                   fill
                   preload={true}

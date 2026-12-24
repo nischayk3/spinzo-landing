@@ -23,7 +23,7 @@ const ALL_SIX_DISCIPLINES = [
     spec: "Solo Wash · Commercial Steam Press",
     description:
       "Office shirts, chinos, kurtas, and structured cottons washed in your own dedicated drum and steam-pressed crisp, ready to hang straight in your closet.",
-    image: "/images/services/wash-and-iron.jpg",
+    image: "/images/services/spinzo-wash-and-steam-iron-bangalore.jpg",
     alt: "Freshly laundered and steam-pressed cotton shirts on wooden hangers in natural morning daylight",
   },
   {
@@ -37,7 +37,7 @@ const ALL_SIX_DISCIPLINES = [
     spec: "Pressing Only · Hanger or Fold",
     description:
       "Already washed at home? Send clean shirts, trousers, and cotton sarees for pressurized steam finishing that keeps dark fabrics matte and wrinkle-free.",
-    image: "/images/services/steam-ironing.jpg",
+    image: "/images/services/spinzo-steam-ironing-istri-bangalore.jpg",
     alt: "Stainless-steel commercial steam iron releasing fine steam beside a pressed white Oxford shirt",
   },
   {
@@ -51,7 +51,7 @@ const ALL_SIX_DISCIPLINES = [
     spec: "High-Capacity Drum · Fluff Dry",
     description:
       "Heavy double comforters, winter rajais, and duvets deep-washed in high-extraction drums, allergen-rinsed, and returned fresh in breathable covers.",
-    image: "/images/services/blanket-wash.jpg",
+    image: "/images/services/spinzo-blanket-quilt-wash-bangalore.jpg",
     alt: "Folded down comforter, quilted cotton blanket, and knit throw on a warm oak bench",
   },
   {
@@ -64,7 +64,7 @@ const ALL_SIX_DISCIPLINES = [
     spec: "Daily Wear · Sorted & Squared",
     description:
       "T-shirts, denim, gym wear, bedsheets, and bath towels washed alone in soft water, humidity-dried, and neatly stacked so unpacking takes ten seconds.",
-    image: "/images/services/wash-and-fold.jpg",
+    image: "/images/services/spinzo-wash-and-fold-laundry-bangalore.jpg",
     alt: "Neatly folded cotton t-shirts, denim jeans, and plush white bath towels on a sunlit marble table",
   },
   {
@@ -77,7 +77,7 @@ const ALL_SIX_DISCIPLINES = [
     spec: "Dry-Clean Alternative · Stain Care",
     description:
       "Breathable, odor-free care for everyday formals, linens, hoodies, and washable jackets — pre-treated for oil, filter coffee, and cuff stains.",
-    image: "/images/services/dry-cleaning.jpg",
+    image: "/images/services/spinzo-gentle-wet-wash-dry-clean-alternative-bangalore.jpg",
     alt: "Tailored blazer in breathable garment cover beside a neatly folded emerald silk saree in a sunlit wardrobe",
   },
   {
@@ -90,7 +90,7 @@ const ALL_SIX_DISCIPLINES = [
     spec: "Leather · Suede · Mesh Runners",
     description:
       "Material-safe deep cleaning for white leather sneakers, running shoes, canvas kicks, and suede — with midsole brightening and shape-safe air drying.",
-    image: "/images/services/shoe-cleaning.jpg",
+    image: "/images/services/spinzo-sneaker-shoe-cleaning-bangalore.jpg",
     alt: "Spotless white leather sneakers and beige suede runners resting on a sunlit travertine bench beside a wooden shoe brush",
   },
 ];
