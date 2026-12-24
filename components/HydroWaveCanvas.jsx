@@ -37,19 +37,19 @@ export function HydroWaveCanvas({ variant = "light", className = "" }) {
     const palette =
       variant === "dark"
         ? [
-            { stop0: "rgba(15, 82, 255, 0.30)", stop1: "rgba(16, 229, 178, 0.04)", stroke: "rgba(56, 182, 255, 0.24)" },
-            { stop0: "rgba(16, 229, 178, 0.20)", stop1: "rgba(15, 82, 255, 0.02)", stroke: "rgba(16, 229, 178, 0.20)" },
-            { stop0: "rgba(96, 165, 250, 0.16)", stop1: "rgba(7, 20, 46, 0.0)", stroke: "rgba(147, 197, 253, 0.14)" },
+            { stop0: "rgba(124,58,237, 0.30)", stop1: "rgba(16,229,178, 0.04)", stroke: "rgba(167,139,250, 0.24)" },
+            { stop0: "rgba(16,229,178, 0.20)", stop1: "rgba(124,58,237, 0.02)", stroke: "rgba(16,229,178, 0.20)" },
+            { stop0: "rgba(196,181,253, 0.16)", stop1: "rgba(20,10,38, 0.0)", stroke: "rgba(221,214,254, 0.14)" },
           ]
         : variant === "cobalt"
         ? [
-            { stop0: "rgba(16, 229, 178, 0.22)", stop1: "rgba(255, 255, 255, 0.02)", stroke: "rgba(255, 255, 255, 0.20)" },
-            { stop0: "rgba(255, 255, 255, 0.14)", stop1: "rgba(16, 229, 178, 0.02)", stroke: "rgba(16, 229, 178, 0.24)" },
+            { stop0: "rgba(16,229,178, 0.22)", stop1: "rgba(255,255,255, 0.02)", stroke: "rgba(255,255,255, 0.20)" },
+            { stop0: "rgba(255,255,255, 0.14)", stop1: "rgba(16,229,178, 0.02)", stroke: "rgba(16,229,178, 0.24)" },
           ]
         : [
-            { stop0: "rgba(15, 82, 255, 0.10)", stop1: "rgba(16, 229, 178, 0.02)", stroke: "rgba(15, 82, 255, 0.16)" },
-            { stop0: "rgba(16, 229, 178, 0.10)", stop1: "rgba(15, 82, 255, 0.01)", stroke: "rgba(16, 229, 178, 0.18)" },
-            { stop0: "rgba(255, 179, 36, 0.07)", stop1: "rgba(250, 248, 243, 0.0)", stroke: "rgba(255, 179, 36, 0.14)" },
+            { stop0: "rgba(124,58,237, 0.10)", stop1: "rgba(16,229,178, 0.02)", stroke: "rgba(124,58,237, 0.16)" },
+            { stop0: "rgba(16,229,178, 0.10)", stop1: "rgba(124,58,237, 0.01)", stroke: "rgba(16,229,178, 0.18)" },
+            { stop0: "rgba(255,179,36, 0.07)", stop1: "rgba(250,248,243, 0.0)", stroke: "rgba(255,179,36, 0.14)" },
           ];
 
     const rebuildGradients = () => {

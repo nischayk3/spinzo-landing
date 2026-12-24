@@ -18,7 +18,7 @@ export const Footer = () => {
   );
 
   return (
-    <footer className="bg-[#07142E] border-t border-white/10 pt-16 lg:pt-20 pb-24 md:pb-12 text-white">
+    <footer className="bg-[#140A26] border-t border-white/10 pt-16 lg:pt-20 pb-24 md:pb-12 text-white">
       <div className="max-w-7xl mx-auto px-5 md:px-8">
         <div className="grid grid-cols-1 md:grid-cols-12 gap-10 lg:gap-14 pb-12 border-b border-white/10">
           <div className="md:col-span-4">
@@ -46,7 +46,7 @@ export const Footer = () => {
                 <a
                   href={`tel:${CONTACT_PHONE_TEL}`}
                   onClick={() => trackPhoneClick("footer_primary")}
-                  className="inline-flex items-center gap-2 px-3.5 py-2 rounded-full bg-white/8 hover:bg-[#0F52FF] text-white font-bold transition-colors"
+                  className="inline-flex items-center gap-2 px-3.5 py-2 rounded-full bg-white/8 hover:bg-[#7C3AED] text-white font-bold transition-colors"
                 >
                   <PhoneIcon size={15} weight="duotone" className="text-[#10E5B2]" />
                   <span>{CONTACT_PHONE} · 08:00–22:00</span>

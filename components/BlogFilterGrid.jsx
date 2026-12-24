@@ -28,8 +28,8 @@ export function BlogFilterGrid({ posts }) {
                 onClick={() => setSelectedCategory(cat)}
                 className={`px-4 py-2 rounded-full text-xs font-bold transition-colors ${
                   active
-                    ? "bg-[#0F52FF] text-white shadow-sm"
-                    : "bg-white border border-[#E4E8F0] text-[#3F4E6B] hover:border-[#0F52FF] hover:text-[#0F52FF]"
+                    ? "bg-[#7C3AED] text-white shadow-sm"
+                    : "bg-white border border-[#E4E8F0] text-[#3F4E6B] hover:border-[#7C3AED] hover:text-[#7C3AED]"
                 }`}
               >
                 {cat}
@@ -49,10 +49,10 @@ export function BlogFilterGrid({ posts }) {
           >
             <div>
               <div className="flex items-center justify-between gap-2 pb-3 mb-3.5 border-b border-[#E4E8F0] font-spec text-[10.5px] uppercase tracking-[0.08em]">
-                <span className="font-bold text-[#0F52FF] bg-[#EDF5FF] px-2.5 py-0.5 rounded-full">{post.category}</span>
+                <span className="font-bold text-[#7C3AED] bg-[#F3EEFF] px-2.5 py-0.5 rounded-full">{post.category}</span>
                 <span className="text-[#64748B]">{post.readTime}</span>
               </div>
-              <h2 className="text-lg font-extrabold text-[#08142C] group-hover:text-[#0F52FF] transition-colors font-display leading-snug mb-2.5">
+              <h2 className="text-lg font-extrabold text-[#160C28] group-hover:text-[#7C3AED] transition-colors font-display leading-snug mb-2.5">
                 {post.title}
               </h2>
               <p className="text-sm text-[#3F4E6B] leading-relaxed line-clamp-3 mb-5">
@@ -61,7 +61,7 @@ export function BlogFilterGrid({ posts }) {
             </div>
             <div className="flex items-center justify-between pt-3 border-t border-[#E4E8F0] font-spec text-[11px] text-[#64748B]">
               <span>{post.date}</span>
-              <span className="font-bold text-[#08142C] group-hover:text-[#0F52FF]">
+              <span className="font-bold text-[#160C28] group-hover:text-[#7C3AED]">
                 READ GUIDE →
               </span>
             </div>

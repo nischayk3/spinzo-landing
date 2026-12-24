@@ -49,7 +49,7 @@ export default function PriceComparisonPage() {
   ];
 
   return (
-    <div className="flex flex-col min-h-screen bg-[#FAF8F3] text-[#08142C]">
+    <div className="flex flex-col min-h-screen bg-[#FAF8F3] text-[#160C28]">
       <script type="application/ld+json" dangerouslySetInnerHTML={{
         __html: JSON.stringify({
           "@context": "https://schema.org",
@@ -66,12 +66,12 @@ export default function PriceComparisonPage() {
       <main className="flex-1">
         <section className="pt-10 pb-12 sm:pt-14 sm:pb-16 text-center">
           <div className="max-w-5xl mx-auto px-5 md:px-8">
-            <span className="inline-block font-spec text-[11px] font-bold uppercase tracking-[0.08em] text-[#0F52FF] bg-[#EDF5FF] px-3.5 py-1.5 rounded-full mb-4">
+            <span className="inline-block font-spec text-[11px] font-bold uppercase tracking-[0.08em] text-[#7C3AED] bg-[#F3EEFF] px-3.5 py-1.5 rounded-full mb-4">
               2026 BANGALORE RATE COMPARISON
             </span>
-            <h1 className="text-4xl sm:text-5xl lg:text-[56px] font-extrabold tracking-[-0.035em] leading-[1.03] text-[#08142C] mb-5 font-display">
+            <h1 className="text-4xl sm:text-5xl lg:text-[56px] font-extrabold tracking-[-0.035em] leading-[1.03] text-[#160C28] mb-5 font-display">
               Laundry charges in Bangalore:{" "}
-              <em className="font-editorial font-normal italic text-[#0F52FF]">
+              <em className="font-editorial font-normal italic text-[#7C3AED]">
                 side by side.
               </em>
             </h1>
@@ -93,10 +93,10 @@ export default function PriceComparisonPage() {
             <div className="overflow-x-auto spinzo-card rounded-[28px]">
               <table className="w-full text-sm bg-white">
                 <thead>
-                  <tr className="bg-[#07142E] text-white">
+                  <tr className="bg-[#140A26] text-white">
                     <th className="text-left py-4 px-5 font-bold">Service</th>
                     {competitors.map(c => (
-                      <th key={c.name} className={`text-center py-4 px-4 font-bold ${c.ours ? 'bg-[#0F52FF]' : ''}`}>
+                      <th key={c.name} className={`text-center py-4 px-4 font-bold ${c.ours ? 'bg-[#7C3AED]' : ''}`}>
                         <div className="text-sm font-extrabold">{c.name}</div>
                         <span className={`inline-block font-spec text-[10px] font-bold px-2.5 py-0.5 rounded-full mt-1 ${c.color}`}>{c.tag}</span>
                       </th>
@@ -106,9 +106,9 @@ export default function PriceComparisonPage() {
                 <tbody className="divide-y divide-[#E4E8F0]">
                   {rows.map((row, i) => (
                     <tr key={row.key} className={i % 2 === 0 ? 'bg-white' : 'bg-[#FAF8F3]/60'}>
-                      <td className="py-3.5 px-5 font-bold text-[#08142C]">{row.label}</td>
+                      <td className="py-3.5 px-5 font-bold text-[#160C28]">{row.label}</td>
                       {competitors.map(c => (
-                        <td key={c.name} className={`text-center py-3.5 px-4 ${c.ours ? 'bg-[#EDF5FF] font-extrabold text-[#0F52FF]' : 'text-[#3F4E6B]'}`}>
+                        <td key={c.name} className={`text-center py-3.5 px-4 ${c.ours ? 'bg-[#F3EEFF] font-extrabold text-[#7C3AED]' : 'text-[#3F4E6B]'}`}>
                           {c[row.key]}
                         </td>
                       ))}
@@ -118,7 +118,7 @@ export default function PriceComparisonPage() {
               </table>
             </div>
 
-            <div className="mt-10 rounded-[28px] bg-[#07142E] text-white p-7 sm:p-9 shadow-xl">
+            <div className="mt-10 rounded-[28px] bg-[#140A26] text-white p-7 sm:p-9 shadow-xl">
               <span className="font-spec text-[11px] font-bold uppercase tracking-[0.08em] text-[#10E5B2] block mb-2">
                 THE BOTTOM LINE
               </span>
@@ -131,7 +131,7 @@ export default function PriceComparisonPage() {
             </div>
 
             <div className="mt-16">
-              <h2 className="text-2xl sm:text-3xl font-extrabold text-[#08142C] mb-6 font-display">
+              <h2 className="text-2xl sm:text-3xl font-extrabold text-[#160C28] mb-6 font-display">
                 Head-to-Head Comparisons
               </h2>
               <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-5">
@@ -144,10 +144,10 @@ export default function PriceComparisonPage() {
                   { name: 'vs UClean', advantage: '1 Hub · Consistent Quality', detail: 'Single dedicated South Bangalore hub instead of variable franchises.', link: '/alternatives/uclean' },
                 ].map((item, i) => (
                   <a key={i} href={item.link} className="spinzo-card spinzo-card-hover rounded-[24px] p-6 block group">
-                    <h3 className="font-extrabold text-[#08142C] font-display text-lg mb-1 group-hover:text-[#0F52FF] transition-colors">{item.name}</h3>
-                    <p className="font-spec text-xs font-bold text-[#0F52FF] bg-[#EDF5FF] inline-block px-2.5 py-1 rounded-full mb-3">{item.advantage}</p>
+                    <h3 className="font-extrabold text-[#160C28] font-display text-lg mb-1 group-hover:text-[#7C3AED] transition-colors">{item.name}</h3>
+                    <p className="font-spec text-xs font-bold text-[#7C3AED] bg-[#F3EEFF] inline-block px-2.5 py-1 rounded-full mb-3">{item.advantage}</p>
                     <p className="text-[#3F4E6B] text-sm leading-relaxed">{item.detail}</p>
-                    <span className="inline-block mt-4 text-xs font-bold text-[#08142C] group-hover:text-[#0F52FF]">Full breakdown →</span>
+                    <span className="inline-block mt-4 text-xs font-bold text-[#160C28] group-hover:text-[#7C3AED]">Full breakdown →</span>
                   </a>
                 ))}
               </div>

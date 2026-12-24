@@ -137,12 +137,12 @@ function SpeedComparisonTable({ area }) {
     ? `How ${area} Competitors Compare on Speed`
     : 'How Bangalore Laundry Services Compare';
   return (
-    <section className="py-16 bg-[#EDF5FF] border-y border-[#08142C]/6">
+    <section className="py-16 bg-[#F3EEFF] border-y border-[#160C28]/6">
       <div className="max-w-5xl mx-auto px-5 md:px-8 text-center">
-        <span className="inline-block font-spec text-[11px] font-bold uppercase tracking-[0.08em] text-[#0F52FF] bg-white px-3.5 py-1 rounded-full mb-3">
+        <span className="inline-block font-spec text-[11px] font-bold uppercase tracking-[0.08em] text-[#7C3AED] bg-white px-3.5 py-1 rounded-full mb-3">
           SPEED BENCHMARK
         </span>
-        <h2 className="text-2xl sm:text-3xl font-extrabold text-[#08142C] mb-2 font-display">
+        <h2 className="text-2xl sm:text-3xl font-extrabold text-[#160C28] mb-2 font-display">
           {title}
         </h2>
         <p className="text-[#3F4E6B] text-sm mb-8 max-w-xl mx-auto">
@@ -151,7 +151,7 @@ function SpeedComparisonTable({ area }) {
         <div className="overflow-x-auto spinzo-card rounded-[24px] max-w-2xl mx-auto">
           <table className="w-full text-sm bg-white">
             <thead>
-              <tr className="bg-[#07142E] text-white">
+              <tr className="bg-[#140A26] text-white">
                 <th className="py-3.5 px-4 text-left font-bold text-xs uppercase tracking-wider">Rank</th>
                 <th className="py-3.5 px-4 text-left font-bold text-xs uppercase tracking-wider">Service</th>
                 <th className="py-3.5 px-4 text-left font-bold text-xs uppercase tracking-wider">Pickup</th>
@@ -162,11 +162,11 @@ function SpeedComparisonTable({ area }) {
               {SPEED.map((s) => (
                 <tr
                   key={s.name}
-                  className={s.ours ? 'bg-[#EDF5FF] font-bold' : ''}
+                  className={s.ours ? 'bg-[#F3EEFF] font-bold' : ''}
                 >
                   <td className="py-3 px-4 text-[#64748B] text-xs text-left">
                     {s.ours ? (
-                      <span className="inline-flex items-center justify-center w-6 h-6 rounded-full bg-[#0F52FF] text-white text-xs font-bold">
+                      <span className="inline-flex items-center justify-center w-6 h-6 rounded-full bg-[#7C3AED] text-white text-xs font-bold">
                         {s.rank}
                       </span>
                     ) : (
@@ -174,7 +174,7 @@ function SpeedComparisonTable({ area }) {
                     )}
                   </td>
                   <td className="py-3 px-4 text-left">
-                    <span className={s.ours ? 'text-[#0F52FF] font-extrabold' : 'text-[#08142C]'}>
+                    <span className={s.ours ? 'text-[#7C3AED] font-extrabold' : 'text-[#160C28]'}>
                       {s.name}
                     </span>
                     {s.note && <span className="text-xs text-[#64748B] ml-1">({s.note})</span>}
@@ -420,27 +420,27 @@ export default async function LocationPage({ params }) {
       <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(breadcrumbLd) }} />
 
       <Navbar />
-      <main className="bg-[#FAF8F3] text-[#08142C]">
+      <main className="bg-[#FAF8F3] text-[#160C28]">
         {/* Hero Section with location name */}
         <section className="relative pt-10 pb-14 md:pt-14 md:pb-20 overflow-hidden">
           <div className="max-w-7xl mx-auto px-5 md:px-8 relative">
             <div className="max-w-3xl">
               <div className="flex items-center gap-2.5 mb-4">
-                <span className="inline-flex items-center gap-2 font-spec text-[11px] font-bold uppercase tracking-[0.08em] text-[#0F52FF] bg-[#EDF5FF] px-3.5 py-1.5 rounded-full">
+                <span className="inline-flex items-center gap-2 font-spec text-[11px] font-bold uppercase tracking-[0.08em] text-[#7C3AED] bg-[#F3EEFF] px-3.5 py-1.5 rounded-full">
                   <span className="w-1.5 h-1.5 rounded-full bg-[#10E5B2]" />
                   {pincode ? `${name.toUpperCase()} · ${pincode}` : `${name.toUpperCase()} DISPATCH ZONE`}
                 </span>
               </div>
-              <h1 className="text-4xl sm:text-5xl lg:text-[56px] font-extrabold tracking-[-0.035em] leading-[1.02] text-[#08142C] mb-4 font-display">
+              <h1 className="text-4xl sm:text-5xl lg:text-[56px] font-extrabold tracking-[-0.035em] leading-[1.02] text-[#160C28] mb-4 font-display">
                 Laundry Service in{" "}
-                <em className="font-editorial font-normal italic text-[#0F52FF]">
+                <em className="font-editorial font-normal italic text-[#7C3AED]">
                   {name}
                 </em>
               </h1>
               <p className="text-base sm:text-lg text-[#3F4E6B] leading-[1.65] mb-4">
                 {content.subtitle}
               </p>
-              <p className="text-sm font-semibold text-[#08142C] mb-1.5">
+              <p className="text-sm font-semibold text-[#160C28] mb-1.5">
                 Serving {content.nearbyDesc}.
               </p>
               {landmarks && (
@@ -451,20 +451,20 @@ export default async function LocationPage({ params }) {
 
               {/* Hub note */}
               {hubNote && (
-                <div className="mt-4 p-4 bg-[#EDF5FF] border border-[#0F52FF]/20 rounded-2xl">
-                  <p className="text-sm text-[#08142C] font-bold">{hubNote}</p>
+                <div className="mt-4 p-4 bg-[#F3EEFF] border border-[#7C3AED]/20 rounded-2xl">
+                  <p className="text-sm text-[#160C28] font-bold">{hubNote}</p>
                 </div>
               )}
 
               {/* Key USPs strip */}
               <div className="flex flex-wrap gap-2.5 mt-6">
-                <span className="font-spec text-xs font-bold text-[#0F52FF] bg-white px-3.5 py-1.5 rounded-full border border-[#E4E8F0] shadow-xs">
+                <span className="font-spec text-xs font-bold text-[#7C3AED] bg-white px-3.5 py-1.5 rounded-full border border-[#E4E8F0] shadow-xs">
                   {pickupTime || '30-min'} pickup
                 </span>
                 <span className="font-spec text-xs font-bold text-[#064E3B] bg-[#D1FAE5] px-3.5 py-1.5 rounded-full">
                   Free doorstep delivery
                 </span>
-                <span className="font-spec text-xs font-bold text-[#08142C] bg-white px-3.5 py-1.5 rounded-full border border-[#E4E8F0] shadow-xs">
+                <span className="font-spec text-xs font-bold text-[#160C28] bg-white px-3.5 py-1.5 rounded-full border border-[#E4E8F0] shadow-xs">
                   1 Order = 1 Solo Drum
                 </span>
               </div>
@@ -477,12 +477,12 @@ export default async function LocationPage({ params }) {
 
             {/* Nearby areas card */}
             <div className="mt-10 p-6 spinzo-card rounded-[24px] max-w-2xl">
-              <p className="font-spec text-[11px] font-bold uppercase tracking-[0.08em] text-[#0F52FF] mb-3">
+              <p className="font-spec text-[11px] font-bold uppercase tracking-[0.08em] text-[#7C3AED] mb-3">
                 STREETS &amp; POCKETS WE COVER IN {name.toUpperCase()}
               </p>
               <div className="flex flex-wrap gap-2">
                 {nearby.slice(0, 6).map((area) => (
-                  <span key={area} className="text-xs sm:text-sm font-semibold bg-[#EDF5FF] text-[#08142C] px-3.5 py-1.5 rounded-full">
+                  <span key={area} className="text-xs sm:text-sm font-semibold bg-[#F3EEFF] text-[#160C28] px-3.5 py-1.5 rounded-full">
                     {area}
                   </span>
                 ))}
@@ -493,17 +493,17 @@ export default async function LocationPage({ params }) {
 
         {/* Local Proof Section */}
         {localReview && (
-          <section className="py-8 bg-[#EDF5FF] border-y border-[#08142C]/6">
+          <section className="py-8 bg-[#F3EEFF] border-y border-[#160C28]/6">
             <div className="max-w-7xl mx-auto px-5 md:px-8">
               <div className="flex items-start sm:items-center gap-4 spinzo-card p-6 rounded-[24px]">
-                <div className="flex-shrink-0 flex items-center justify-center w-12 h-12 bg-[#0F52FF] text-white rounded-full font-extrabold text-lg font-display">
+                <div className="flex-shrink-0 flex items-center justify-center w-12 h-12 bg-[#7C3AED] text-white rounded-full font-extrabold text-lg font-display">
                   {localReview.name.charAt(0)}
                 </div>
                 <div>
                   <div className="flex text-[#FFB324] text-sm mb-1">
                     ★★★★★
                   </div>
-                  <p className="text-[#08142C] font-medium">&ldquo;{localReview.text}&rdquo;</p>
+                  <p className="text-[#160C28] font-medium">&ldquo;{localReview.text}&rdquo;</p>
                   <p className="font-spec text-xs text-[#64748B] mt-1.5 uppercase tracking-[0.04em]">
                     — {localReview.name}, {name} Resident
                   </p>
@@ -517,7 +517,7 @@ export default async function LocationPage({ params }) {
         <section className="py-14 md:py-18 bg-white">
           <div className="max-w-7xl mx-auto px-5 md:px-8">
             <div className="max-w-3xl">
-              <h2 className="text-2xl sm:text-3xl font-extrabold text-[#08142C] mb-6 font-display">
+              <h2 className="text-2xl sm:text-3xl font-extrabold text-[#160C28] mb-6 font-display">
                 Why {name} Residents Choose SpinZo
               </h2>
             </div>
@@ -529,9 +529,9 @@ export default async function LocationPage({ params }) {
               ))}
             </div>
             {accessNote && (
-              <div className="mt-6 max-w-3xl p-5 bg-[#EDF5FF] rounded-2xl border border-[#0F52FF]/15">
-                <p className="text-sm text-[#08142C] leading-relaxed">
-                  <span className="font-bold text-[#0F52FF]">Rider note:</span> {accessNote}
+              <div className="mt-6 max-w-3xl p-5 bg-[#F3EEFF] rounded-2xl border border-[#7C3AED]/15">
+                <p className="text-sm text-[#160C28] leading-relaxed">
+                  <span className="font-bold text-[#7C3AED]">Rider note:</span> {accessNote}
                 </p>
               </div>
             )}
@@ -547,7 +547,7 @@ export default async function LocationPage({ params }) {
         {/* Location-specific pricing */}
         <section className="py-16 bg-white border-t border-[#E4E8F0]">
           <div className="max-w-7xl mx-auto px-5 md:px-8">
-            <h2 className="text-3xl font-extrabold text-[#08142C] mb-2 text-center font-display">
+            <h2 className="text-3xl font-extrabold text-[#160C28] mb-2 text-center font-display">
               Laundry Service Prices in {name}
             </h2>
             <p className="text-[#3F4E6B] text-center mb-10 max-w-2xl mx-auto text-sm sm:text-base">
@@ -564,16 +564,16 @@ export default async function LocationPage({ params }) {
                     href={targetUrl}
                     className="group spinzo-card spinzo-card-hover rounded-[24px] p-5 text-center block"
                   >
-                    <div className="font-spec text-[10.5px] font-bold text-[#0F52FF] uppercase tracking-[0.06em] mb-1.5">
+                    <div className="font-spec text-[10.5px] font-bold text-[#7C3AED] uppercase tracking-[0.06em] mb-1.5">
                       {item.turnaround || 'Express'}
                     </div>
-                    <h3 className="font-extrabold text-[#08142C] group-hover:text-[#0F52FF] transition-colors font-display text-base">
+                    <h3 className="font-extrabold text-[#160C28] group-hover:text-[#7C3AED] transition-colors font-display text-base">
                       {item.shortName || item.name}
                     </h3>
-                    <p className="text-2xl font-extrabold text-[#08142C] mt-2 mb-3 font-display">
+                    <p className="text-2xl font-extrabold text-[#160C28] mt-2 mb-3 font-display">
                       {item.price}
                     </p>
-                    <span className="inline-flex items-center gap-1 text-xs font-bold text-[#0F52FF]">
+                    <span className="inline-flex items-center gap-1 text-xs font-bold text-[#7C3AED]">
                       {hasIntersectionPage(loc.slug, item.slug) ? `${item.shortName} in ${name} →` : `View details →`}
                     </span>
                   </a>
@@ -581,7 +581,7 @@ export default async function LocationPage({ params }) {
               })}
             </div>
             <div className="text-center mt-8">
-              <a href="/pricing" className="inline-flex items-center gap-1.5 text-sm font-bold text-[#0F52FF] hover:underline">
+              <a href="/pricing" className="inline-flex items-center gap-1.5 text-sm font-bold text-[#7C3AED] hover:underline">
                 View Full Rate Card · Wash &amp; Fold ₹85/kg · Steam Ironing ₹10/pc →
               </a>
             </div>
@@ -609,9 +609,9 @@ export default async function LocationPage({ params }) {
 
         {/* Nearby Locations Internal Links */}
         {nearbyLocations.length > 0 && (
-          <section className="py-14 bg-[#EDF5FF] border-t border-[#08142C]/6">
+          <section className="py-14 bg-[#F3EEFF] border-t border-[#160C28]/6">
             <div className="max-w-7xl mx-auto px-5 md:px-8">
-              <h2 className="text-2xl font-extrabold text-[#08142C] mb-6 font-display text-center">
+              <h2 className="text-2xl font-extrabold text-[#160C28] mb-6 font-display text-center">
                 Also Serving Nearby Areas
               </h2>
               <div className="flex flex-wrap justify-center gap-2.5">
@@ -619,7 +619,7 @@ export default async function LocationPage({ params }) {
                   <a
                     key={n.slug}
                     href={`/locations/${n.slug}`}
-                    className="px-4 py-2 bg-white rounded-full border border-[#E4E8F0] text-[#08142C] hover:bg-[#0F52FF] hover:text-white hover:border-[#0F52FF] transition-all text-xs sm:text-sm font-bold"
+                    className="px-4 py-2 bg-white rounded-full border border-[#E4E8F0] text-[#160C28] hover:bg-[#7C3AED] hover:text-white hover:border-[#7C3AED] transition-all text-xs sm:text-sm font-bold"
                   >
                     Laundry Service in {n.name} →
                   </a>

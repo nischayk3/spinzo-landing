@@ -39,7 +39,7 @@ export const ServiceAreasRadar = () => {
 
   return (
     <section className="py-8 sm:py-16 lg:py-20 px-4 sm:px-6 bg-white">
-      <div className="relative max-w-7xl mx-auto rounded-[24px] sm:rounded-[40px] bg-[#0B3FD2] bg-gradient-to-br from-[#0F52FF] via-[#0B3FD2] to-[#07217A] text-white overflow-hidden shadow-[0_32px_72px_-16px_rgba(15,82,255,0.42)] surface-grain">
+      <div className="relative max-w-7xl mx-auto rounded-[24px] sm:rounded-[40px] bg-[#6D28D9] bg-gradient-to-br from-[#7C3AED] via-[#6D28D9] to-[#3B0764] text-white overflow-hidden shadow-[0_32px_72px_-16px_rgba(124,58,237,0.42)] surface-grain">
         <HydroWaveCanvas
           variant="cobalt"
           className="absolute inset-0 w-full h-full opacity-70"
@@ -75,7 +75,7 @@ export const ServiceAreasRadar = () => {
                       onClick={() => setActiveSlug(zone.slug)}
                       className={`shrink-0 relative px-3.5 py-2 rounded-full text-xs font-bold transition-colors ${
                         isActive
-                          ? "text-[#08142C]"
+                          ? "text-[#160C28]"
                           : "bg-white/12 text-white hover:bg-white/22 border border-white/15"
                       }`}
                     >
@@ -93,7 +93,7 @@ export const ServiceAreasRadar = () => {
               </div>
 
               {/* Active Zone Telemetry Readout */}
-              <div className="grid grid-cols-3 gap-2 sm:gap-3 p-3 sm:p-4 rounded-2xl bg-[#07142E]/45 backdrop-blur-md border border-white/15 mb-5 sm:mb-6">
+              <div className="grid grid-cols-3 gap-2 sm:gap-3 p-3 sm:p-4 rounded-2xl bg-[#140A26]/45 backdrop-blur-md border border-white/15 mb-5 sm:mb-6">
                 <div>
                   <div className="font-spec text-[9px] sm:text-[10px] uppercase tracking-[0.06em] text-white/65">
                     MEDIAN PICKUP
@@ -148,7 +148,7 @@ export const ServiceAreasRadar = () => {
 
             {/* Right Column (6 cols): Stylized Animated Vector Radar Map */}
             <div className="lg:col-span-6">
-              <div className="relative aspect-[4/3.4] w-full rounded-[28px] bg-[#07142E]/70 backdrop-blur-md border border-white/18 overflow-hidden shadow-[0_24px_54px_-12px_rgba(7,20,46,0.55)]">
+              <div className="relative aspect-[4/3.4] w-full rounded-[28px] bg-[#140A26]/70 backdrop-blur-md border border-white/18 overflow-hidden shadow-[0_24px_54px_-12px_rgba(20,10,38,0.55)]">
                 {/* True-aspect coordinate grid & circular radar rings */}
                 <svg
                   viewBox="0 0 400 340"
@@ -197,9 +197,9 @@ export const ServiceAreasRadar = () => {
                 >
                   <span className="relative flex h-4 w-4">
                     <span className="animate-ping absolute inline-flex h-full w-full rounded-full bg-[#FFB324] opacity-75" />
-                    <span className="relative inline-flex rounded-full h-4 w-4 bg-[#FFB324] border-2 border-[#07142E]" />
+                    <span className="relative inline-flex rounded-full h-4 w-4 bg-[#FFB324] border-2 border-[#140A26]" />
                   </span>
-                  <span className="mt-1 px-2 py-0.5 rounded-full bg-[#07142E]/90 border border-[#FFB324]/40 font-spec text-[9px] font-bold text-[#FFB324] whitespace-nowrap">
+                  <span className="mt-1 px-2 py-0.5 rounded-full bg-[#140A26]/90 border border-[#FFB324]/40 font-spec text-[9px] font-bold text-[#FFB324] whitespace-nowrap">
                     SPINZO HUB
                   </span>
                 </div>
@@ -226,7 +226,7 @@ export const ServiceAreasRadar = () => {
                         className={`mt-1 px-2 py-0.5 rounded-full font-spec text-[9px] font-bold whitespace-nowrap transition-colors ${
                           isActive
                             ? "bg-[#10E5B2] text-[#064E3B] shadow-md"
-                            : "bg-[#07142E]/75 text-white/80 group-hover:text-white"
+                            : "bg-[#140A26]/75 text-white/80 group-hover:text-white"
                         }`}
                       >
                         {zone.name.split(" ")[0]}
@@ -236,7 +236,7 @@ export const ServiceAreasRadar = () => {
                 })}
 
                 {/* Bottom Radar HUD */}
-                <div className="absolute inset-x-3.5 bottom-3.5 px-3.5 py-2.5 rounded-xl bg-[#07142E]/85 backdrop-blur-md border border-white/12 flex items-center justify-between gap-2 font-spec text-[10.5px]">
+                <div className="absolute inset-x-3.5 bottom-3.5 px-3.5 py-2.5 rounded-xl bg-[#140A26]/85 backdrop-blur-md border border-white/12 flex items-center justify-between gap-2 font-spec text-[10.5px]">
                   <span className="inline-flex items-center gap-1.5 text-white font-semibold">
                     <MapPinIcon size={14} weight="fill" className="text-[#10E5B2]" />
                     {activeZone.name} · {activeZone.pin}
@@ -260,7 +260,7 @@ export const ServiceAreasRadar = () => {
                 <Link
                   key={loc.slug}
                   href={`/locations/${loc.slug}`}
-                  className="shrink-0 inline-flex items-center gap-1.5 px-3 py-1.5 rounded-full bg-white/10 hover:bg-white text-white hover:text-[#08142C] text-xs font-semibold transition-colors whitespace-nowrap"
+                  className="shrink-0 inline-flex items-center gap-1.5 px-3 py-1.5 rounded-full bg-white/10 hover:bg-white text-white hover:text-[#160C28] text-xs font-semibold transition-colors whitespace-nowrap"
                 >
                   <span>{loc.name}</span>
                   <span className="font-spec text-[10px] opacity-70">{loc.pincode}</span>

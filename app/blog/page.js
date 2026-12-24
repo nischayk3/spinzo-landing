@@ -35,7 +35,7 @@ export default function BlogPage() {
   const featured = blogPosts[0];
 
   return (
-    <div className="flex flex-col min-h-screen bg-[#FAF8F3] text-[#08142C]">
+    <div className="flex flex-col min-h-screen bg-[#FAF8F3] text-[#160C28]">
       <script
         type="application/ld+json"
         dangerouslySetInnerHTML={{
@@ -67,12 +67,12 @@ export default function BlogPage() {
       <main className="flex-1 pt-10 pb-16">
         <div className="max-w-7xl mx-auto px-5 md:px-8">
           <div className="max-w-3xl pb-8 mb-10 border-b border-[#E4E8F0]">
-            <span className="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-[#EDF5FF] text-[#0F52FF] font-spec text-[11px] font-bold uppercase tracking-[0.08em] mb-4">
+            <span className="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-[#F3EEFF] text-[#7C3AED] font-spec text-[11px] font-bold uppercase tracking-[0.08em] mb-4">
               SPINZO GARMENT CARE JOURNAL
             </span>
-            <h1 className="text-4xl sm:text-5xl font-extrabold tracking-[-0.035em] leading-[1.03] text-[#08142C] mb-4 font-display">
+            <h1 className="text-4xl sm:text-5xl font-extrabold tracking-[-0.035em] leading-[1.03] text-[#160C28] mb-4 font-display">
               Fabric care, stain &amp;{" "}
-              <em className="font-editorial font-normal italic text-[#0F52FF]">
+              <em className="font-editorial font-normal italic text-[#7C3AED]">
                 Bangalore
               </em>{" "}
               water guides.
@@ -84,7 +84,7 @@ export default function BlogPage() {
 
           {/* Flagship Featured Study */}
           {featured && (
-            <div className="mb-12 rounded-[30px] bg-[#07142E] text-white p-7 sm:p-10 shadow-[0_24px_56px_-12px_rgba(7,20,46,0.38)]">
+            <div className="mb-12 rounded-[30px] bg-[#140A26] text-white p-7 sm:p-10 shadow-[0_24px_56px_-12px_rgba(20,10,38,0.38)]">
               <div className="flex flex-wrap items-center gap-3 mb-4 font-spec text-[11px] uppercase tracking-[0.08em]">
                 <span className="px-3 py-1 bg-[#10E5B2] text-[#064E3B] font-extrabold rounded-full">
                   FEATURED GUIDE

@@ -18,11 +18,11 @@ const AccordionItem = ({ faq, index, isOpen, onClick }) => {
           type="button"
           aria-expanded={isOpen}
           aria-controls={panelId}
-          className="w-full flex justify-between items-start gap-3 lg:gap-4 text-left py-4 px-1 lg:py-5 lg:px-2 font-bold text-[#08142C] hover:text-[#0F52FF] transition-colors cursor-pointer group"
+          className="w-full flex justify-between items-start gap-3 lg:gap-4 text-left py-4 px-1 lg:py-5 lg:px-2 font-bold text-[#160C28] hover:text-[#7C3AED] transition-colors cursor-pointer group"
           onClick={onClick}
         >
           <div className="flex items-baseline gap-2.5 lg:gap-3.5">
-            <span className="font-spec text-xs font-bold text-[#0F52FF] shrink-0">
+            <span className="font-spec text-xs font-bold text-[#7C3AED] shrink-0">
               0{index + 1}
             </span>
             <span className="text-[14.5px] sm:text-[17px] leading-snug font-display">
@@ -32,8 +32,8 @@ const AccordionItem = ({ faq, index, isOpen, onClick }) => {
           <span
             className={`mt-0.5 w-7 h-7 rounded-full flex items-center justify-center shrink-0 transition-colors ${
               isOpen
-                ? "bg-[#0F52FF] text-white"
-                : "bg-[#EDF5FF] text-[#0F52FF] group-hover:bg-[#0F52FF] group-hover:text-white"
+                ? "bg-[#7C3AED] text-white"
+                : "bg-[#F3EEFF] text-[#7C3AED] group-hover:bg-[#7C3AED] group-hover:text-white"
             }`}
           >
             {isOpen ? <MinusIcon size={14} weight="bold" /> : <PlusIcon size={14} weight="bold" />}
@@ -69,17 +69,17 @@ export const FAQ = ({ customFaqs }) => {
   const faqs = customFaqs || HOME_FAQS;
 
   return (
-    <section id="faq" className="py-12 lg:py-24 bg-white text-[#08142C]">
+    <section id="faq" className="py-12 lg:py-24 bg-white text-[#160C28]">
       <div className="max-w-7xl mx-auto px-4 sm:px-6 md:px-8">
         <div className="grid grid-cols-1 lg:grid-cols-12 gap-6 lg:gap-14 items-start">
           {/* Left Rail (4 cols) */}
           <div className="lg:col-span-4 lg:sticky lg:top-28">
-            <span className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-[#EDF5FF] text-[#0F52FF] font-spec text-[10.5px] sm:text-[11px] font-bold uppercase tracking-[0.08em] mb-3">
+            <span className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-[#F3EEFF] text-[#7C3AED] font-spec text-[10.5px] sm:text-[11px] font-bold uppercase tracking-[0.08em] mb-3">
               GOOD TO KNOW
             </span>
-            <h2 className="text-[28px] sm:text-4xl font-extrabold tracking-[-0.035em] leading-[1.06] text-[#08142C] font-display mb-3 lg:mb-4">
+            <h2 className="text-[28px] sm:text-4xl font-extrabold tracking-[-0.035em] leading-[1.06] text-[#160C28] font-display mb-3 lg:mb-4">
               Clear answers before you hand over a{" "}
-              <em className="font-editorial font-normal italic text-[#0F52FF]">
+              <em className="font-editorial font-normal italic text-[#7C3AED]">
                 single
               </em>{" "}
               shirt.
@@ -93,9 +93,9 @@ export const FAQ = ({ customFaqs }) => {
               <a
                 href="tel:+917676878832"
                 onClick={() => trackPhoneClick("faq_support_desk")}
-                className="inline-flex items-center gap-2.5 text-sm font-extrabold text-[#08142C] hover:text-[#0F52FF] transition-colors"
+                className="inline-flex items-center gap-2.5 text-sm font-extrabold text-[#160C28] hover:text-[#7C3AED] transition-colors"
               >
-                <span className="w-9 h-9 rounded-xl bg-[#0F52FF] text-white flex items-center justify-center shrink-0">
+                <span className="w-9 h-9 rounded-xl bg-[#7C3AED] text-white flex items-center justify-center shrink-0">
                   <PhoneIcon size={17} weight="duotone" />
                 </span>
                 <div>
@@ -109,7 +109,7 @@ export const FAQ = ({ customFaqs }) => {
               <div className="pt-2 border-t border-[#E4E8F0]">
                 <Link
                   href="/pricing"
-                  className="inline-flex items-center gap-1.5 text-xs font-bold text-[#0F52FF] hover:underline"
+                  className="inline-flex items-center gap-1.5 text-xs font-bold text-[#7C3AED] hover:underline"
                 >
                   <span>Review complete service rate card</span>
                   <ArrowRightIcon size={13} weight="bold" />
@@ -137,9 +137,9 @@ export const FAQ = ({ customFaqs }) => {
               <a
                 href="tel:+917676878832"
                 onClick={() => trackPhoneClick("faq_support_desk_mobile")}
-                className="inline-flex items-center gap-2.5 text-xs font-extrabold text-[#08142C]"
+                className="inline-flex items-center gap-2.5 text-xs font-extrabold text-[#160C28]"
               >
-                <span className="w-9 h-9 rounded-xl bg-[#0F52FF] text-white flex items-center justify-center shrink-0">
+                <span className="w-9 h-9 rounded-xl bg-[#7C3AED] text-white flex items-center justify-center shrink-0">
                   <PhoneIcon size={16} weight="duotone" />
                 </span>
                 <div>
@@ -151,7 +151,7 @@ export const FAQ = ({ customFaqs }) => {
               </a>
               <Link
                 href="/pricing"
-                className="inline-flex items-center gap-1 px-3 py-2 rounded-full bg-white border border-[#E4E8F0] text-xs font-bold text-[#0F52FF] shrink-0"
+                className="inline-flex items-center gap-1 px-3 py-2 rounded-full bg-white border border-[#E4E8F0] text-xs font-bold text-[#7C3AED] shrink-0"
               >
                 <span>Rate card</span>
                 <ArrowRightIcon size={12} weight="bold" />

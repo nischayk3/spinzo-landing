@@ -26,13 +26,13 @@ export function BlogBottomCTA() {
         rel="noopener noreferrer"
         data-appsflyer-link="true"
         onClick={() => trackBookingConversion("Blog Bottom Download App")}
-        className="store-download-btn px-6 py-3.5 bg-[#07142E] text-white rounded-full font-bold hover:bg-[#0F52FF] transition-colors text-sm"
+        className="store-download-btn px-6 py-3.5 bg-[#140A26] text-white rounded-full font-bold hover:bg-[#7C3AED] transition-colors text-sm"
       >
         Get iOS &amp; Android App
       </a>
       <Link
         href="/services"
-        className="px-6 py-3.5 bg-white text-[#08142C] rounded-full font-bold border border-[#E4E8F0] hover:border-[#0F52FF] hover:text-[#0F52FF] transition-colors text-sm"
+        className="px-6 py-3.5 bg-white text-[#160C28] rounded-full font-bold border border-[#E4E8F0] hover:border-[#7C3AED] hover:text-[#7C3AED] transition-colors text-sm"
       >
         Explore Services
       </Link>

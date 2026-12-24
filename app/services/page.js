@@ -31,19 +31,19 @@ export default function ServicesHubPage() {
   };
 
   return (
-    <div className="flex flex-col min-h-screen bg-[#FAF8F3] text-[#08142C]">
+    <div className="flex flex-col min-h-screen bg-[#FAF8F3] text-[#160C28]">
       <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(breadcrumbLd) }} />
       <Navbar />
       <main className="flex-1">
         <section className="pt-10 pb-12 sm:pt-14 sm:pb-16">
           <div className="max-w-7xl mx-auto px-5 md:px-8">
-            <span className="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-[#EDF5FF] text-[#0F52FF] font-spec text-[11px] font-bold uppercase tracking-[0.08em] mb-4">
+            <span className="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-[#F3EEFF] text-[#7C3AED] font-spec text-[11px] font-bold uppercase tracking-[0.08em] mb-4">
               <span className="w-2 h-2 rounded-full bg-[#10E5B2]" />
               12 SPECIALIZED GARMENT CARE SERVICES
             </span>
-            <h1 className="text-4xl sm:text-5xl lg:text-[56px] font-extrabold tracking-[-0.035em] leading-[1.02] text-[#08142C] mb-5 font-display max-w-3xl">
+            <h1 className="text-4xl sm:text-5xl lg:text-[56px] font-extrabold tracking-[-0.035em] leading-[1.02] text-[#160C28] mb-5 font-display max-w-3xl">
               Every fabric, handled with{" "}
-              <em className="font-editorial font-normal italic text-[#0F52FF]">
+              <em className="font-editorial font-normal italic text-[#7C3AED]">
                 zero
               </em>{" "}
               shortcuts.
@@ -65,7 +65,7 @@ export default function ServicesHubPage() {
                 <Link
                   key={s.slug}
                   href={`/services/${s.slug}`}
-                  className="text-xs sm:text-sm bg-white px-4 py-2 rounded-full shadow-xs border border-[#E4E8F0] font-bold text-[#08142C] hover:bg-[#0F52FF] hover:text-white hover:border-[#0F52FF] transition-colors"
+                  className="text-xs sm:text-sm bg-white px-4 py-2 rounded-full shadow-xs border border-[#E4E8F0] font-bold text-[#160C28] hover:bg-[#7C3AED] hover:text-white hover:border-[#7C3AED] transition-colors"
                 >
                   {s.shortName} · {s.price}
                 </Link>
@@ -84,7 +84,7 @@ export default function ServicesHubPage() {
                   className="group spinzo-card spinzo-card-hover rounded-[28px] p-2.5 flex flex-col justify-between"
                 >
                   <div>
-                    <div className="relative aspect-[16/10] rounded-[20px] overflow-hidden bg-[#EDF5FF] mb-4">
+                    <div className="relative aspect-[16/10] rounded-[20px] overflow-hidden bg-[#F3EEFF] mb-4">
                       <Image
                         src={s.image}
                         alt={s.name}
@@ -93,30 +93,30 @@ export default function ServicesHubPage() {
                         className="object-cover transition-transform duration-700 group-hover:scale-105"
                       />
                       <div className="absolute top-3 inset-x-3 flex items-center justify-between gap-2">
-                        <span className="font-spec text-[10.5px] font-bold uppercase tracking-[0.06em] px-2.5 py-1 rounded-full bg-white/92 backdrop-blur-md text-[#08142C]">
+                        <span className="font-spec text-[10.5px] font-bold uppercase tracking-[0.06em] px-2.5 py-1 rounded-full bg-white/92 backdrop-blur-md text-[#160C28]">
                           {s.turnaround || 'Express'}
                         </span>
-                        <span className="font-spec text-xs font-extrabold px-3 py-1 rounded-full bg-[#0F52FF] text-white shadow-sm">
+                        <span className="font-spec text-xs font-extrabold px-3 py-1 rounded-full bg-[#7C3AED] text-white shadow-sm">
                           {s.price}
                         </span>
                       </div>
                     </div>
 
                     <div className="px-3.5 pb-4">
-                      <h2 className="font-extrabold text-xl text-[#08142C] group-hover:text-[#0F52FF] transition-colors mb-2 font-display">
+                      <h2 className="font-extrabold text-xl text-[#160C28] group-hover:text-[#7C3AED] transition-colors mb-2 font-display">
                         {s.name}
                       </h2>
                       <p className="text-[#3F4E6B] text-sm leading-relaxed mb-4">{s.tagline}</p>
                       <div className="flex flex-wrap gap-1.5">
                         {s.includes.slice(0, 2).map((inc) => (
-                          <span key={inc} className="text-[11.5px] bg-[#EDF5FF] text-[#0F52FF] font-semibold px-2.5 py-1 rounded-full">
+                          <span key={inc} className="text-[11.5px] bg-[#F3EEFF] text-[#7C3AED] font-semibold px-2.5 py-1 rounded-full">
                             {inc}
                           </span>
                         ))}
                       </div>
                     </div>
                   </div>
-                  <div className="px-3.5 py-3 border-t border-[#E4E8F0] flex items-center justify-between text-xs font-bold text-[#08142C] group-hover:text-[#0F52FF]">
+                  <div className="px-3.5 py-3 border-t border-[#E4E8F0] flex items-center justify-between text-xs font-bold text-[#160C28] group-hover:text-[#7C3AED]">
                     <span>Explore {s.shortName}</span>
                     <span>→</span>
                   </div>
@@ -126,13 +126,13 @@ export default function ServicesHubPage() {
           </div>
         </section>
 
-        <section className="py-16 bg-[#EDF5FF] border-t border-[#08142C]/6">
+        <section className="py-16 bg-[#F3EEFF] border-t border-[#160C28]/6">
           <div className="max-w-5xl mx-auto px-5 md:px-8">
             <div className="text-center mb-10">
-              <span className="font-spec text-[11px] font-bold uppercase tracking-[0.08em] text-[#0F52FF] bg-white px-3.5 py-1 rounded-full mb-3 inline-block">
+              <span className="font-spec text-[11px] font-bold uppercase tracking-[0.08em] text-[#7C3AED] bg-white px-3.5 py-1 rounded-full mb-3 inline-block">
                 RATE OVERVIEW
               </span>
-              <h2 className="text-3xl font-extrabold text-[#08142C] mb-2 font-display">
+              <h2 className="text-3xl font-extrabold text-[#160C28] mb-2 font-display">
                 Full Service Rate Card
               </h2>
               <p className="text-[#3F4E6B] text-sm sm:text-base max-w-xl mx-auto">
@@ -143,7 +143,7 @@ export default function ServicesHubPage() {
             <div className="overflow-x-auto spinzo-card rounded-[26px]">
               <table className="w-full text-sm bg-white">
                 <thead>
-                  <tr className="bg-[#07142E] text-white">
+                  <tr className="bg-[#140A26] text-white">
                     <th className="py-4 px-5 text-left font-bold">Service</th>
                     <th className="py-4 px-5 text-left font-bold">Price</th>
                     <th className="py-4 px-5 text-left font-bold">Turnaround</th>
@@ -152,11 +152,11 @@ export default function ServicesHubPage() {
                 </thead>
                 <tbody className="divide-y divide-[#E4E8F0]">
                   {SERVICES.map((s) => (
-                    <tr key={s.slug} className="hover:bg-[#EDF5FF]/40 transition-colors">
-                      <td className="py-3.5 px-5 font-bold text-[#08142C]">
-                        <Link href={`/services/${s.slug}`} className="hover:text-[#0F52FF]">{s.name}</Link>
+                    <tr key={s.slug} className="hover:bg-[#F3EEFF]/40 transition-colors">
+                      <td className="py-3.5 px-5 font-bold text-[#160C28]">
+                        <Link href={`/services/${s.slug}`} className="hover:text-[#7C3AED]">{s.name}</Link>
                       </td>
-                      <td className="py-3.5 px-5 font-spec text-[#0F52FF] font-extrabold">{s.price}</td>
+                      <td className="py-3.5 px-5 font-spec text-[#7C3AED] font-extrabold">{s.price}</td>
                       <td className="py-3.5 px-5 text-[#3F4E6B]">{s.turnaround || 'Express'}</td>
                       <td className="py-3.5 px-5 text-[#64748B]">{s.bestFor.slice(0, 3).join(', ')}</td>
                     </tr>

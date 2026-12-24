@@ -69,7 +69,7 @@ export const Testimonials = () => {
   return (
     <section
       id="testimonials"
-      className="py-12 lg:py-24 bg-[#FAF8F3] text-[#08142C] overflow-hidden"
+      className="py-12 lg:py-24 bg-[#FAF8F3] text-[#160C28] overflow-hidden"
     >
       <div className="max-w-7xl mx-auto px-4 sm:px-6 md:px-8 mb-6 sm:mb-12">
         <div className="flex flex-col md:flex-row md:items-end justify-between gap-3 sm:gap-4">
@@ -78,9 +78,9 @@ export const Testimonials = () => {
               <StarIcon size={13} weight="fill" className="text-[#F59E0B]" />
               NEIGHBORHOOD NOTES
             </span>
-            <h2 className="text-[28px] sm:text-4xl lg:text-[46px] font-extrabold tracking-[-0.035em] leading-[1.04] text-[#08142C] font-display">
+            <h2 className="text-[28px] sm:text-4xl lg:text-[46px] font-extrabold tracking-[-0.035em] leading-[1.04] text-[#160C28] font-display">
               Loved by apartments &amp; homes on our{" "}
-              <em className="font-editorial font-normal italic text-[#0F52FF]">
+              <em className="font-editorial font-normal italic text-[#7C3AED]">
                 daily
               </em>{" "}
               route.
@@ -107,7 +107,7 @@ export const Testimonials = () => {
                 <div className="spinzo-card spinzo-card-hover h-full rounded-[24px] lg:rounded-[28px] p-5 sm:p-7 flex flex-col justify-between">
                   <div>
                     <div className="flex items-center justify-between gap-2 mb-5">
-                      <span className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-[#EDF5FF] text-[#0F52FF] font-spec text-[10.5px] font-bold">
+                      <span className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-[#F3EEFF] text-[#7C3AED] font-spec text-[10.5px] font-bold">
                         <MapPinIcon size={12} weight="fill" />
                         {item.zone} · {item.pin}
                       </span>
@@ -124,15 +124,15 @@ export const Testimonials = () => {
                     <QuotesIcon
                       size={28}
                       weight="duotone"
-                      className="text-[#0F52FF]/25 mb-2"
+                      className="text-[#7C3AED]/25 mb-2"
                     />
-                    <p className="text-[15px] text-[#08142C] leading-[1.65] font-medium mb-6">
+                    <p className="text-[15px] text-[#160C28] leading-[1.65] font-medium mb-6">
                       {item.quote}
                     </p>
                   </div>
 
                   <div className="pt-4 border-t border-[#E4E8F0] flex items-center justify-between gap-2">
-                    <span className="text-sm font-extrabold text-[#08142C] font-display">
+                    <span className="text-sm font-extrabold text-[#160C28] font-display">
                       {item.author}
                     </span>
                     <span className="font-spec text-[10px] font-semibold uppercase tracking-[0.05em] text-[#64748B] truncate">

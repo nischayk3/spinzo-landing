@@ -188,9 +188,9 @@ export default function RootLayout({ children }) {
           offset={76}
           toastOptions={{
             style: {
-              background: "#07142E",
+              background: "#140A26",
               color: "#FFFFFF",
-              border: "1px solid rgba(16, 229, 178, 0.25)",
+              border: "1px solid rgba(16,229,178, 0.25)",
               borderRadius: "9999px",
               padding: "12px 18px",
               fontSize: "13px",

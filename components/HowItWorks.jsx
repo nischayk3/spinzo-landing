@@ -18,8 +18,8 @@ const CUSTODY_STAGES = [
       "Pick your neighborhood, choose Wash & Fold, Steam Iron, or Blanket Care, and lock a 30-minute or scheduled pickup slot — zero phone tag.",
     checkpoint: "Instant rider assignment",
     icon: DeviceMobileIcon,
-    accentBg: "bg-[#0F52FF]",
-    accentSoft: "bg-[#EDF5FF] text-[#0F52FF]",
+    accentBg: "bg-[#7C3AED]",
+    accentSoft: "bg-[#F3EEFF] text-[#7C3AED]",
     cardBg: "bg-white",
     stickyTop: "lg:top-24",
   },
@@ -57,8 +57,8 @@ const CUSTODY_STAGES = [
       "Every garment count and finish is checked before packing — returned crisp on hangers or squared flat at your flat door or society lobby. Pay via UPI or card.",
     checkpoint: "2x Garment Protection included",
     icon: PackageIcon,
-    accentBg: "bg-[#07142E]",
-    accentSoft: "bg-[#E2E8F0] text-[#08142C]",
+    accentBg: "bg-[#140A26]",
+    accentSoft: "bg-[#E2E8F0] text-[#160C28]",
     cardBg: "bg-[#F8FAFC]",
     stickyTop: "lg:top-36",
   },
@@ -66,17 +66,17 @@ const CUSTODY_STAGES = [
 
 export const HowItWorks = () => {
   return (
-    <section id="how-it-works" className="py-12 lg:py-28 bg-white text-[#08142C]">
+    <section id="how-it-works" className="py-12 lg:py-28 bg-white text-[#160C28]">
       <div className="max-w-7xl mx-auto px-4 sm:px-6 md:px-8">
         <div className="grid grid-cols-1 lg:grid-cols-12 gap-6 lg:gap-14 items-start">
           {/* Left Sticky Editorial Rail (5 cols) */}
           <div className="lg:col-span-5 lg:sticky lg:top-28">
-            <span className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-[#EDF5FF] text-[#0F52FF] font-spec text-[10.5px] sm:text-[11px] font-bold uppercase tracking-[0.08em] mb-3 lg:mb-4">
+            <span className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-[#F3EEFF] text-[#7C3AED] font-spec text-[10.5px] sm:text-[11px] font-bold uppercase tracking-[0.08em] mb-3 lg:mb-4">
               HOW IT WORKS
             </span>
-            <h2 className="text-[28px] sm:text-4xl lg:text-[46px] font-extrabold tracking-[-0.035em] leading-[1.04] text-[#08142C] font-display mb-3 lg:mb-5">
+            <h2 className="text-[28px] sm:text-4xl lg:text-[46px] font-extrabold tracking-[-0.035em] leading-[1.04] text-[#160C28] font-display mb-3 lg:mb-5">
               Track every spin like a{" "}
-              <em className="font-editorial font-normal italic text-[#0F52FF]">
+              <em className="font-editorial font-normal italic text-[#7C3AED]">
                 flight.
               </em>
             </h2>
@@ -91,7 +91,7 @@ export const HowItWorks = () => {
               <span className="font-spec text-[10.5px] font-bold uppercase tracking-[0.08em] text-[#475569]">
                 SWIPE THROUGH ALL 4 STEPS
               </span>
-              <span className="font-spec text-[10.5px] font-bold text-[#0F52FF]">
+              <span className="font-spec text-[10.5px] font-bold text-[#7C3AED]">
                 01 → 04
               </span>
             </div>
@@ -105,7 +105,7 @@ export const HowItWorks = () => {
                     whileInView={{ opacity: 1, y: 0 }}
                     viewport={{ once: true, amount: "some" }}
                     transition={{ duration: 0.45, delay: idx * 0.04, ease: STUDIO_EASE }}
-                    className={`lg:sticky ${stage.stickyTop} ${stage.cardBg} rounded-[24px] lg:rounded-[28px] p-5 sm:p-8 shadow-[0_18px_44px_-12px_rgba(7,20,46,0.12),0_0_0_1px_rgba(8,20,44,0.07)] w-[80vw] sm:w-[62vw] lg:w-auto shrink-0 snap-start flex flex-col justify-between`}
+                    className={`lg:sticky ${stage.stickyTop} ${stage.cardBg} rounded-[24px] lg:rounded-[28px] p-5 sm:p-8 shadow-[0_18px_44px_-12px_rgba(20,10,38,0.12),0_0_0_1px_rgba(22,12,40,0.07)] w-[80vw] sm:w-[62vw] lg:w-auto shrink-0 snap-start flex flex-col justify-between`}
                   >
                   <div className="flex flex-wrap items-center justify-between gap-3 mb-5">
                     <div className="flex items-center gap-3">
@@ -126,12 +126,12 @@ export const HowItWorks = () => {
                       </div>
                     </div>
 
-                    <span className="font-display text-4xl font-extrabold text-[#08142C]/8 select-none">
+                    <span className="font-display text-4xl font-extrabold text-[#160C28]/8 select-none">
                       {stage.step}
                     </span>
                   </div>
 
-                  <h3 className="text-xl sm:text-2xl font-extrabold text-[#08142C] font-display tracking-[-0.025em] mb-2.5">
+                  <h3 className="text-xl sm:text-2xl font-extrabold text-[#160C28] font-display tracking-[-0.025em] mb-2.5">
                     {stage.title}
                   </h3>
                   <p className="text-[15px] text-[#3F4E6B] leading-[1.62] mb-5">

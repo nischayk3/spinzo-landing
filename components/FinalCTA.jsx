@@ -34,7 +34,7 @@ export const FinalCTA = () => {
 
   return (
     <section id="cta" className="py-8 sm:py-16 lg:py-20 px-4 sm:px-6 bg-[#FAF8F3]">
-      <div className="relative max-w-7xl mx-auto rounded-[26px] sm:rounded-[40px] bg-[#07142E] text-white overflow-hidden shadow-[0_32px_72px_-16px_rgba(7,20,46,0.45)] surface-grain">
+      <div className="relative max-w-7xl mx-auto rounded-[26px] sm:rounded-[40px] bg-[#140A26] text-white overflow-hidden shadow-[0_32px_72px_-16px_rgba(20,10,38,0.45)] surface-grain">
         <HydroWaveCanvas
           variant="dark"
           className="absolute inset-0 w-full h-full opacity-90"

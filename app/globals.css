@@ -7,18 +7,18 @@
   --font-mono: var(--font-jb-mono), ui-monospace, SFMono-Regular, Menlo, monospace;
 
   /* Sunlit Linen & Pure Hydro Cobalt Palette */
-  --color-primary: #0F52FF;
-  --color-secondary: #0038D6;
-  --color-cta: #0F52FF;
+  --color-primary: #7C3AED;
+  --color-secondary: #5B21B6;
+  --color-cta: #7C3AED;
   --color-background: #FAF8F3;
   --color-surface: #FFFFFF;
   --color-surface-muted: #F1EFE8;
-  --color-sky-wash: #EDF5FF;
-  --color-midnight: #07142E;
+  --color-sky-wash: #F3EEFF;
+  --color-midnight: #140A26;
   --color-mint: #10E5B2;
   --color-mint-deep: #064E3B;
   --color-sunburst: #FFB324;
-  --color-text: #08142C;
+  --color-text: #160C28;
   --color-graphite: #3F4E6B;
   --color-stone: #64748B;
   --color-rule: #E4E8F0;
@@ -56,7 +56,7 @@
     --radius: 1rem;
 
     /* Hue-tinted Cobalt shadow base (Josh Comeau method — zero muddy black shadows) */
-    --shadow-hue: 224deg 68% 18%;
+    --shadow-hue: 266deg 58% 18%;
   }
 
   * {
@@ -79,8 +79,8 @@
 }
 
 ::selection {
-  background-color: rgba(15, 82, 255, 0.16);
-  color: #08142C;
+  background-color: rgba(124, 58, 237, 0.16);
+  color: #160C28;
 }
 
 .font-spec {
@@ -111,25 +111,42 @@
 .spinzo-card-hover:hover {
   transform: translateY(-4px);
   box-shadow:
-    0 0 0 1px rgba(15, 82, 255, 0.16),
+    0 0 0 1px rgba(124, 58, 237, 0.16),
     inset 0 1px 0 0 rgba(255, 255, 255, 0.95),
     0 6px 14px hsl(var(--shadow-hue) / 0.06),
-    0 20px 40px -8px rgba(15, 82, 255, 0.12);
+    0 20px 40px -8px rgba(124, 58, 237, 0.12);
 }
 
-/* Tactile Diamorphic Primary Cobalt CTA */
+/* Tactile Diamorphic Primary SpinZo Violet CTA */
 .spinzo-btn-primary {
-  background: linear-gradient(180deg, #2563FF 0%, #0F52FF 55%, #003EE0 100%);
+  position: relative;
+  overflow: hidden;
+  background: linear-gradient(180deg, #9333EA 0%, #7C3AED 55%, #6D28D9 100%);
   color: #FFFFFF;
   box-shadow:
     inset 0 1.5px 0.5px rgba(255, 255, 255, 0.36),
-    inset 0 -2px 3px rgba(4, 15, 65, 0.28),
-    0 0 0 1px #003AD1,
-    0 10px 24px -6px rgba(15, 82, 255, 0.48),
-    0 2px 5px -1px rgba(7, 20, 46, 0.22);
+    inset 0 -2px 3px rgba(36, 10, 82, 0.32),
+    0 0 0 1px #5B21B6,
+    0 10px 24px -6px rgba(124, 58, 237, 0.52),
+    0 2px 5px -1px rgba(20, 10, 38, 0.22);
   transition: transform 180ms cubic-bezier(0.22, 1, 0.36, 1),
     box-shadow 180ms cubic-bezier(0.22, 1, 0.36, 1),
     filter 180ms ease;
+}
+
+.spinzo-btn-primary::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(110deg, transparent 25%, rgba(255, 255, 255, 0.22) 50%, transparent 75%);
+  transform: translateX(-110%);
+  animation: spinzo-sheen 4.4s cubic-bezier(0.22, 1, 0.36, 1) infinite;
+  pointer-events: none;
+}
+
+@keyframes spinzo-sheen {
+  0%, 64% { transform: translateX(-110%); }
+  100% { transform: translateX(110%); }
 }
 
 .spinzo-btn-primary:hover {
@@ -137,10 +154,10 @@
   filter: brightness(1.04);
   box-shadow:
     inset 0 1.5px 0.5px rgba(255, 255, 255, 0.42),
-    inset 0 -2px 3px rgba(4, 15, 65, 0.28),
-    0 0 0 1px #003AD1,
-    0 14px 30px -6px rgba(15, 82, 255, 0.56),
-    0 4px 8px -1px rgba(7, 20, 46, 0.24);
+    inset 0 -2px 3px rgba(36, 10, 82, 0.32),
+    0 0 0 1px #5B21B6,
+    0 14px 30px -6px rgba(124, 58, 237, 0.58),
+    0 4px 8px -1px rgba(20, 10, 38, 0.24);
 }
 
 .spinzo-btn-primary:active {
@@ -150,12 +167,12 @@
 /* Tactile Glossy White CTA for Dark / Cobalt Surfaces */
 .spinzo-btn-light {
   background: linear-gradient(180deg, #FFFFFF 0%, #F4F7FF 100%);
-  color: #07142E;
+  color: #140A26;
   box-shadow:
     inset 0 1.5px 0.5px rgba(255, 255, 255, 1),
-    inset 0 -2px 3px rgba(15, 82, 255, 0.08),
+    inset 0 -2px 3px rgba(124, 58, 237, 0.08),
     0 0 0 1px rgba(255, 255, 255, 0.8),
-    0 10px 26px -6px rgba(7, 20, 46, 0.34);
+    0 10px 26px -6px rgba(20, 10, 38, 0.34);
   transition: transform 180ms cubic-bezier(0.22, 1, 0.36, 1),
     box-shadow 180ms cubic-bezier(0.22, 1, 0.36, 1);
 }
@@ -165,7 +182,7 @@
   box-shadow:
     inset 0 1.5px 0.5px rgba(255, 255, 255, 1),
     0 0 0 1px #FFFFFF,
-    0 14px 32px -6px rgba(7, 20, 46, 0.42);
+    0 14px 32px -6px rgba(20, 10, 38, 0.42);
 }
 
 .spinzo-btn-light:active {

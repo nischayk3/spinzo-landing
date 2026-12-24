@@ -12,7 +12,7 @@ export function LocationHeroCTA({ slug, name }) {
 
   return (
     <div className="mt-7 space-y-3.5">
-      <div className="inline-flex items-center gap-1.5 font-spec text-[11px] font-bold text-[#0F52FF] bg-[#EDF5FF] px-3.5 py-1.5 rounded-full">
+      <div className="inline-flex items-center gap-1.5 font-spec text-[11px] font-bold text-[#7C3AED] bg-[#F3EEFF] px-3.5 py-1.5 rounded-full">
         <Tag className="w-3.5 h-3.5" />
         <span>FLAT ₹300 OFF FIRST ORDER · CODE SPINZO300</span>
       </div>
@@ -33,9 +33,9 @@ export function LocationHeroCTA({ slug, name }) {
           rel="noopener noreferrer"
           data-appsflyer-link="true"
           onClick={() => trackBookingConversion(`Location Hero App - ${name}`, { area: name, slug })}
-          className="store-download-btn inline-flex items-center justify-center gap-2 px-6 py-3.5 bg-white text-[#08142C] rounded-full font-bold text-sm shadow-xs border border-[#E4E8F0] hover:border-[#0F52FF] hover:text-[#0F52FF] transition-colors"
+          className="store-download-btn inline-flex items-center justify-center gap-2 px-6 py-3.5 bg-white text-[#160C28] rounded-full font-bold text-sm shadow-xs border border-[#E4E8F0] hover:border-[#7C3AED] hover:text-[#7C3AED] transition-colors"
         >
-          <Smartphone className="w-4 h-4 text-[#0F52FF]" />
+          <Smartphone className="w-4 h-4 text-[#7C3AED]" />
           Get SpinZo App
         </a>
       </div>

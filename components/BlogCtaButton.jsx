@@ -26,7 +26,7 @@ export function BlogCtaButton({ url, external, children }) {
           trackBookingConversion("Blog Inline CTA");
         }
       }}
-      className={`${isAppLink ? "store-download-btn " : ""}inline-flex px-6 py-3 bg-[#0F52FF] text-white rounded-lg font-semibold text-sm hover:bg-[#0B3FD2] transition-colors`}
+      className={`${isAppLink ? "store-download-btn " : ""}inline-flex px-6 py-3 bg-[#7C3AED] text-white rounded-lg font-semibold text-sm hover:bg-[#6D28D9] transition-colors`}
     >
       {children}
     </a>

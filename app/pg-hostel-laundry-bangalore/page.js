@@ -69,7 +69,7 @@ export default function PgHostelLaundryPage() {
       <Navbar />
       <main>
         {/* Hero */}
-        <section className="pt-14 pb-16 md:pt-20 md:pb-24 bg-[#07142E] text-white">
+        <section className="pt-14 pb-16 md:pt-20 md:pb-24 bg-[#140A26] text-white">
           <div className="max-w-5xl mx-auto px-5 md:px-8 text-center">
             <span className="inline-flex items-center gap-2 rounded-full bg-white/10 border border-white/15 px-3.5 py-1.5 text-xs font-bold uppercase tracking-wider text-[#10E5B2] mb-5">
               <Building2 className="w-3.5 h-3.5" />
@@ -85,7 +85,7 @@ export default function PgHostelLaundryPage() {
               <BookingCTA
                 href="https://spinzo.in/?intent=pg&coupon=SPINZO300"
                 planName="PG Hostel Hero Gate Pickup"
-                className="inline-flex items-center justify-center gap-2 px-7 py-4 rounded-xl bg-[#0F52FF] hover:bg-[#0B3FD2] text-white font-bold text-base transition-colors"
+                className="inline-flex items-center justify-center gap-2 px-7 py-4 rounded-xl bg-[#7C3AED] hover:bg-[#6D28D9] text-white font-bold text-base transition-colors"
               >
                 Schedule 30-Min Gate Pickup
                 <ArrowRight className="w-4 h-4" />
@@ -103,7 +103,7 @@ export default function PgHostelLaundryPage() {
         {/* Why PG Residents Switch */}
         <section className="py-16 bg-[#FAF8F3] border-b border-[#E4E8F0]">
           <div className="max-w-6xl mx-auto px-5 md:px-8">
-            <h2 className="text-2xl sm:text-4xl font-bold text-[#08142C] font-display text-center mb-10">
+            <h2 className="text-2xl sm:text-4xl font-bold text-[#160C28] font-display text-center mb-10">
               Built for PG, Hostel &amp; Bachelor Life in Bangalore
             </h2>
             <div className="grid grid-cols-1 md:grid-cols-3 gap-5">
@@ -125,10 +125,10 @@ export default function PgHostelLaundryPage() {
                 },
               ].map((item) => (
                 <div key={item.title} className="bg-white rounded-3xl p-6 border border-[#E4E8F0] shadow-sm">
-                  <div className="w-11 h-11 rounded-2xl bg-[#EDF5FF] text-[#0F52FF] flex items-center justify-center mb-4">
+                  <div className="w-11 h-11 rounded-2xl bg-[#F3EEFF] text-[#7C3AED] flex items-center justify-center mb-4">
                     <item.icon className="w-5 h-5" />
                   </div>
-                  <h3 className="text-lg font-bold text-[#08142C] font-display mb-2">{item.title}</h3>
+                  <h3 className="text-lg font-bold text-[#160C28] font-display mb-2">{item.title}</h3>
                   <p className="text-sm text-zinc-600 leading-relaxed">{item.desc}</p>
                 </div>
               ))}
@@ -139,7 +139,7 @@ export default function PgHostelLaundryPage() {
         {/* Top PG Belts Covered */}
         <section className="py-16 bg-white">
           <div className="max-w-6xl mx-auto px-5 md:px-8">
-            <h2 className="text-2xl sm:text-4xl font-bold text-[#08142C] font-display text-center mb-4">
+            <h2 className="text-2xl sm:text-4xl font-bold text-[#160C28] font-display text-center mb-4">
               South Bangalore PG &amp; Co-Living Hubs We Cover
             </h2>
             <p className="text-sm sm:text-base text-zinc-600 text-center max-w-2xl mx-auto mb-10">
@@ -150,11 +150,11 @@ export default function PgHostelLaundryPage() {
                 <Link
                   key={hub.slug}
                   href={`/locations/${hub.slug}`}
-                  className="group p-5 rounded-2xl bg-[#FAF8F3] border border-[#E4E8F0] hover:border-[#0F52FF] transition-all flex flex-col justify-between"
+                  className="group p-5 rounded-2xl bg-[#FAF8F3] border border-[#E4E8F0] hover:border-[#7C3AED] transition-all flex flex-col justify-between"
                 >
                   <div>
                     <div className="flex items-center justify-between gap-2 mb-2">
-                      <h3 className="font-bold text-[#08142C] group-hover:text-[#0F52FF] transition-colors">
+                      <h3 className="font-bold text-[#160C28] group-hover:text-[#7C3AED] transition-colors">
                         {hub.name}
                       </h3>
                       <span className="text-xs font-bold text-emerald-700 bg-emerald-50 border border-emerald-200 px-2.5 py-0.5 rounded-full">
@@ -163,7 +163,7 @@ export default function PgHostelLaundryPage() {
                     </div>
                     <p className="text-xs sm:text-sm text-zinc-600">{hub.note}</p>
                   </div>
-                  <span className="mt-4 inline-flex items-center gap-1 text-xs font-bold text-[#0F52FF]">
+                  <span className="mt-4 inline-flex items-center gap-1 text-xs font-bold text-[#7C3AED]">
                     Explore {hub.name.split(" ")[0]} Laundry <ArrowRight className="w-3.5 h-3.5" />
                   </span>
                 </Link>
@@ -178,14 +178,14 @@ export default function PgHostelLaundryPage() {
         {/* Visible FAQs */}
         <section className="py-14 bg-[#FAF8F3] border-t border-[#E4E8F0]">
           <div className="max-w-3xl mx-auto px-5 md:px-8">
-            <h2 className="text-2xl sm:text-3xl font-bold text-[#08142C] font-display text-center mb-8">
+            <h2 className="text-2xl sm:text-3xl font-bold text-[#160C28] font-display text-center mb-8">
               PG &amp; Hostel Laundry FAQs
             </h2>
             <div className="space-y-4">
               {pgFaqs.map((item) => (
                 <div key={item.q} className="bg-white rounded-2xl p-6 border border-[#E4E8F0]">
-                  <h3 className="text-base font-bold text-[#08142C] mb-2 flex items-start gap-2">
-                    <CheckCircle2 className="w-4 h-4 text-[#0F52FF] mt-1 shrink-0" />
+                  <h3 className="text-base font-bold text-[#160C28] mb-2 flex items-start gap-2">
+                    <CheckCircle2 className="w-4 h-4 text-[#7C3AED] mt-1 shrink-0" />
                     <span>{item.q}</span>
                   </h3>
                   <p className="text-sm text-zinc-600 leading-relaxed pl-6">{item.a}</p>

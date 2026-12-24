@@ -112,7 +112,7 @@ export default function PricingPage() {
   };
 
   return (
-    <div className="flex flex-col min-h-screen bg-[#FAF8F3] text-[#08142C]">
+    <div className="flex flex-col min-h-screen bg-[#FAF8F3] text-[#160C28]">
       <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(breadcrumbLd) }} />
       <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(faqLd) }} />
 
@@ -122,13 +122,13 @@ export default function PricingPage() {
         {/* Sunlit Header */}
         <section className="pt-10 pb-12 md:pt-14 md:pb-16">
           <div className="max-w-7xl mx-auto px-5 md:px-8 text-center">
-            <span className="inline-flex items-center gap-2 rounded-full bg-[#EDF5FF] px-4 py-1.5 font-spec text-[11px] font-bold uppercase tracking-[0.08em] text-[#0F52FF] mb-4">
+            <span className="inline-flex items-center gap-2 rounded-full bg-[#F3EEFF] px-4 py-1.5 font-spec text-[11px] font-bold uppercase tracking-[0.08em] text-[#7C3AED] mb-4">
               <Sparkles size={13} />
               100% TRANSPARENT RATES · ZERO HIDDEN COSTS
             </span>
-            <h1 className="text-4xl sm:text-5xl lg:text-[58px] font-extrabold tracking-[-0.035em] leading-[1.02] text-[#08142C] mb-5 font-display">
+            <h1 className="text-4xl sm:text-5xl lg:text-[58px] font-extrabold tracking-[-0.035em] leading-[1.02] text-[#160C28] mb-5 font-display">
               Simple, honest{" "}
-              <em className="font-editorial font-normal italic text-[#0F52FF]">
+              <em className="font-editorial font-normal italic text-[#7C3AED]">
                 laundry
               </em>{" "}
               pricing.
@@ -149,11 +149,11 @@ export default function PricingPage() {
 
             <div className="flex flex-wrap justify-center items-center gap-6 text-sm font-semibold text-[#3F4E6B]">
               <div className="flex items-center gap-2">
-                <Truck className="text-[#0F52FF]" size={18} />
+                <Truck className="text-[#7C3AED]" size={18} />
                 <span>Free Doorstep Pickup</span>
               </div>
               <div className="flex items-center gap-2">
-                <Clock className="text-[#0F52FF]" size={18} />
+                <Clock className="text-[#7C3AED]" size={18} />
                 <span>Pickup in 30 Mins</span>
               </div>
               <div className="flex items-center gap-2">
@@ -172,10 +172,10 @@ export default function PricingPage() {
         <section className="py-16 md:py-24 bg-white border-t border-[#E4E8F0]">
           <div className="max-w-5xl mx-auto px-5 md:px-8">
             <div className="text-center mb-12">
-              <span className="font-spec text-[11px] font-bold uppercase tracking-[0.08em] text-[#0F52FF] bg-[#EDF5FF] px-3.5 py-1 rounded-full mb-3 inline-block">
+              <span className="font-spec text-[11px] font-bold uppercase tracking-[0.08em] text-[#7C3AED] bg-[#F3EEFF] px-3.5 py-1 rounded-full mb-3 inline-block">
                 FULL RATE CARD
               </span>
-              <h2 className="text-3xl sm:text-4xl font-extrabold tracking-[-0.03em] text-[#08142C] font-display">
+              <h2 className="text-3xl sm:text-4xl font-extrabold tracking-[-0.03em] text-[#160C28] font-display">
                 Itemized Service Rates
               </h2>
               <p className="text-[#3F4E6B] text-sm sm:text-base mt-2">
@@ -186,17 +186,17 @@ export default function PricingPage() {
             <div className="space-y-6">
               {detailedItemRates.map((cat) => (
                 <div key={cat.category} className="spinzo-card rounded-[26px] p-6 sm:p-7">
-                  <h3 className="text-lg font-extrabold text-[#08142C] font-display mb-4 pb-3 border-b border-[#E4E8F0]">
+                  <h3 className="text-lg font-extrabold text-[#160C28] font-display mb-4 pb-3 border-b border-[#E4E8F0]">
                     {cat.category}
                   </h3>
                   <div className="divide-y divide-[#E4E8F0]">
                     {cat.items.map((item) => (
                       <div key={item.name} className="py-3.5 flex flex-col sm:flex-row sm:items-center justify-between gap-2 sm:gap-4">
                         <div>
-                          <p className="text-sm font-bold text-[#08142C]">{item.name}</p>
+                          <p className="text-sm font-bold text-[#160C28]">{item.name}</p>
                           <p className="text-xs text-[#64748B] mt-0.5">Turnaround: {item.turnaround}</p>
                         </div>
-                        <span className="font-spec text-sm font-extrabold text-[#0F52FF] bg-[#EDF5FF] px-3.5 py-1.5 rounded-full self-start sm:self-center shrink-0">
+                        <span className="font-spec text-sm font-extrabold text-[#7C3AED] bg-[#F3EEFF] px-3.5 py-1.5 rounded-full self-start sm:self-center shrink-0">
                           {item.rate}
                         </span>
                       </div>
@@ -209,10 +209,10 @@ export default function PricingPage() {
         </section>
 
         {/* Pricing FAQs */}
-        <section className="py-16 md:py-20 bg-[#EDF5FF] border-t border-[#08142C]/6">
+        <section className="py-16 md:py-20 bg-[#F3EEFF] border-t border-[#160C28]/6">
           <div className="max-w-4xl mx-auto px-5 md:px-8">
             <div className="text-center mb-10">
-              <h2 className="text-3xl font-extrabold tracking-[-0.03em] text-[#08142C] font-display">
+              <h2 className="text-3xl font-extrabold tracking-[-0.03em] text-[#160C28] font-display">
                 Pricing Questions, Answered
               </h2>
               <p className="text-sm sm:text-base text-[#3F4E6B] mt-2">
@@ -223,7 +223,7 @@ export default function PricingPage() {
             <div className="space-y-4">
               {pricingFaqs.map((faq) => (
                 <div key={faq.q} className="spinzo-card rounded-[22px] p-6">
-                  <h3 className="text-base font-bold text-[#08142C] font-display mb-2">{faq.q}</h3>
+                  <h3 className="text-base font-bold text-[#160C28] font-display mb-2">{faq.q}</h3>
                   <p className="text-sm text-[#3F4E6B] leading-relaxed">{faq.a}</p>
                 </div>
               ))}

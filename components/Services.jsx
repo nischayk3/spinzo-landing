@@ -19,7 +19,7 @@ const ALL_SIX_DISCIPLINES = [
     title: "Wash & Steam Iron",
     window: "12–24 hrs",
     badge: "Most Popular",
-    badgeStyle: "bg-[#0F52FF] text-white",
+    badgeStyle: "bg-[#7C3AED] text-white",
     spec: "Solo Wash · Commercial Steam Press",
     description:
       "Office shirts, chinos, kurtas, and structured cottons washed in your own dedicated drum and steam-pressed crisp, ready to hang straight in your closet.",
@@ -60,7 +60,7 @@ const ALL_SIX_DISCIPLINES = [
     title: "Everyday Wash & Fold",
     window: "6–8 hr Express",
     badge: "Same-Day Express",
-    badgeStyle: "bg-white/94 backdrop-blur-md text-[#08142C]",
+    badgeStyle: "bg-white/94 backdrop-blur-md text-[#160C28]",
     spec: "Daily Wear · Sorted & Squared",
     description:
       "T-shirts, denim, gym wear, bedsheets, and bath towels washed alone in soft water, humidity-dried, and neatly stacked so unpacking takes ten seconds.",
@@ -111,18 +111,18 @@ export const Services = () => {
     `${webAppBase}${webAppBase.includes("?") ? "&" : "?"}service=${slug}`;
 
   return (
-    <section id="services" className="py-12 lg:py-24 bg-[#FAF8F3] text-[#08142C]">
+    <section id="services" className="py-12 lg:py-24 bg-[#FAF8F3] text-[#160C28]">
       <div className="max-w-7xl mx-auto px-4 sm:px-6 md:px-8">
         {/* Expressive Studio Header */}
         <div className="flex flex-col md:flex-row md:items-end justify-between gap-4 lg:gap-5 mb-7 lg:mb-12">
           <div className="max-w-2xl">
-            <span className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-[#EDF5FF] text-[#0F52FF] font-spec text-[10.5px] sm:text-[11px] font-bold uppercase tracking-[0.08em] mb-3">
+            <span className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-[#F3EEFF] text-[#7C3AED] font-spec text-[10.5px] sm:text-[11px] font-bold uppercase tracking-[0.08em] mb-3">
               <LightningIcon size={13} weight="fill" />
               WHAT WE CARE FOR
             </span>
-            <h2 className="text-[28px] sm:text-4xl lg:text-[48px] font-extrabold tracking-[-0.035em] leading-[1.04] text-[#08142C] font-display">
+            <h2 className="text-[28px] sm:text-4xl lg:text-[48px] font-extrabold tracking-[-0.035em] leading-[1.04] text-[#160C28] font-display">
               Six ways we keep your{" "}
-              <em className="font-editorial font-normal italic text-[#0F52FF]">
+              <em className="font-editorial font-normal italic text-[#7C3AED]">
                 wardrobe
               </em>{" "}
               crisp.
@@ -131,13 +131,13 @@ export const Services = () => {
           <div className="flex flex-wrap items-center gap-3">
             <Link
               href="/pricing"
-              className="px-4 py-2 rounded-full bg-white text-xs font-bold text-[#3F4E6B] hover:text-[#0F52FF] shadow-[0_2px_10px_-2px_rgba(7,20,46,0.08),0_0_0_1px_rgba(8,20,44,0.06)] transition-colors"
+              className="px-4 py-2 rounded-full bg-white text-xs font-bold text-[#3F4E6B] hover:text-[#7C3AED] shadow-[0_2px_10px_-2px_rgba(20,10,38,0.08),0_0_0_1px_rgba(22,12,40,0.06)] transition-colors"
             >
               View Rate Card →
             </Link>
             <Link
               href="/services"
-              className="inline-flex items-center gap-1.5 px-4 py-2 rounded-full bg-[#08142C] hover:bg-[#0F52FF] text-white text-xs font-bold transition-colors"
+              className="inline-flex items-center gap-1.5 px-4 py-2 rounded-full bg-[#160C28] hover:bg-[#7C3AED] text-white text-xs font-bold transition-colors"
             >
               <span>All 12 Services</span>
               <ArrowRightIcon size={14} weight="bold" />
@@ -150,7 +150,7 @@ export const Services = () => {
           <span className="font-spec text-[10.5px] font-bold uppercase tracking-[0.08em] text-[#475569]">
             SWIPE TO EXPLORE ALL 6 SERVICES
           </span>
-          <span className="font-spec text-[10.5px] font-bold text-[#0F52FF]">
+          <span className="font-spec text-[10.5px] font-bold text-[#7C3AED]">
             6 SERVICES →
           </span>
         </div>
@@ -166,7 +166,7 @@ export const Services = () => {
               <div>
                 <Link
                   href={`/services/${item.slug}`}
-                  className="block relative aspect-[16/10] lg:aspect-[4/3.2] rounded-[18px] lg:rounded-[20px] overflow-hidden bg-[#EDF5FF]"
+                  className="block relative aspect-[16/10] lg:aspect-[4/3.2] rounded-[18px] lg:rounded-[20px] overflow-hidden bg-[#F3EEFF]"
                 >
                   <Image
                     src={item.image}
@@ -188,18 +188,18 @@ export const Services = () => {
 
                 <div className="px-2.5 pt-3.5 pb-3 lg:px-3.5 lg:pt-5 lg:pb-4">
                   <div className="flex items-center justify-between gap-2 mb-1.5">
-                    <p className="font-spec text-[10px] lg:text-[10.5px] font-bold uppercase tracking-[0.06em] text-[#0F52FF] truncate">
+                    <p className="font-spec text-[10px] lg:text-[10.5px] font-bold uppercase tracking-[0.06em] text-[#7C3AED] truncate">
                       {item.spec}
                     </p>
                     <span className="inline-flex items-center gap-1 font-spec text-[10px] lg:text-[10.5px] font-bold text-[#475569] shrink-0">
-                      <ClockIcon size={12} weight="bold" className="text-[#0F52FF]" />
+                      <ClockIcon size={12} weight="bold" className="text-[#7C3AED]" />
                       {item.window}
                     </span>
                   </div>
-                  <h3 className="text-lg lg:text-xl font-extrabold tracking-[-0.025em] text-[#08142C] font-display mb-1.5 lg:mb-2">
+                  <h3 className="text-lg lg:text-xl font-extrabold tracking-[-0.025em] text-[#160C28] font-display mb-1.5 lg:mb-2">
                     <Link
                       href={`/services/${item.slug}`}
-                      className="hover:text-[#0F52FF] transition-colors"
+                      className="hover:text-[#7C3AED] transition-colors"
                     >
                       {item.title}
                     </Link>
@@ -213,7 +213,7 @@ export const Services = () => {
               <div className="px-2.5 pb-2.5 pt-2.5 lg:px-3.5 lg:pb-3 lg:pt-3 border-t border-[#E4E8F0] flex items-center justify-between gap-3">
                 <Link
                   href={`/services/${item.slug}`}
-                  className="py-1.5 text-xs font-bold text-[#3F4E6B] hover:text-[#0F52FF] transition-colors"
+                  className="py-1.5 text-xs font-bold text-[#3F4E6B] hover:text-[#7C3AED] transition-colors"
                 >
                   See process →
                 </Link>
@@ -222,7 +222,7 @@ export const Services = () => {
                   target="_blank"
                   rel="noopener noreferrer"
                   onClick={() => trackBookingConversion(`Discipline Card - ${item.title}`)}
-                  className="inline-flex items-center gap-1 px-4 py-2.5 lg:py-2 rounded-full bg-[#08142C] hover:bg-[#0F52FF] text-white text-xs font-bold transition-colors"
+                  className="inline-flex items-center gap-1 px-4 py-2.5 lg:py-2 rounded-full bg-[#160C28] hover:bg-[#7C3AED] text-white text-xs font-bold transition-colors"
                 >
                   <span>Schedule</span>
                   <ArrowUpRightIcon size={13} weight="bold" />
@@ -238,7 +238,7 @@ export const Services = () => {
           whileInView={{ opacity: 1, y: 0 }}
           viewport={{ once: true, amount: 0.4 }}
           transition={{ duration: 0.55, ease: STUDIO_EASE }}
-          className="flex flex-wrap items-center justify-between gap-3 px-5 py-4 rounded-[22px] bg-white shadow-[0_4px_16px_-4px_rgba(7,20,46,0.06),0_0_0_1px_rgba(8,20,44,0.05)]"
+          className="flex flex-wrap items-center justify-between gap-3 px-5 py-4 rounded-[22px] bg-white shadow-[0_4px_16px_-4px_rgba(20,10,38,0.06),0_0_0_1px_rgba(22,12,40,0.05)]"
         >
           <span className="font-spec text-[11px] font-bold uppercase tracking-[0.08em] text-[#475569]">
             ALSO AVAILABLE:
@@ -248,7 +248,7 @@ export const Services = () => {
               <Link
                 key={item.href}
                 href={item.href}
-                className="shrink-0 px-3.5 py-1.5 rounded-full bg-[#FAF8F3] hover:bg-[#0F52FF] text-xs font-bold text-[#08142C] hover:text-white transition-colors whitespace-nowrap"
+                className="shrink-0 px-3.5 py-1.5 rounded-full bg-[#FAF8F3] hover:bg-[#7C3AED] text-xs font-bold text-[#160C28] hover:text-white transition-colors whitespace-nowrap"
               >
                 {item.label}
               </Link>

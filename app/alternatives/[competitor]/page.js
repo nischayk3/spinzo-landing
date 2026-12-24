@@ -190,21 +190,21 @@ export default async function AlternativePage({ params }) {
       <Navbar />
       <main>
         {/* Hero */}
-        <section className="pt-24 pb-12 md:pt-28 md:pb-16 bg-gradient-to-b from-[#EDF5FF] to-white overflow-hidden">
+        <section className="pt-24 pb-12 md:pt-28 md:pb-16 bg-gradient-to-b from-[#F3EEFF] to-white overflow-hidden">
           <div className="max-w-4xl mx-auto px-6 md:px-8">
             <div className="text-center mb-8">
-              <span className="text-sm font-medium text-[#0F52FF] bg-[#0F52FF]/5 px-3 py-1 rounded-full mb-4 inline-block">
+              <span className="text-sm font-medium text-[#7C3AED] bg-[#7C3AED]/5 px-3 py-1 rounded-full mb-4 inline-block">
                 {comp.name} Alternative
               </span>
-              <h1 className="text-4xl md:text-5xl font-bold tracking-tighter text-[#08142C] mb-4 font-display">
+              <h1 className="text-4xl md:text-5xl font-bold tracking-tighter text-[#160C28] mb-4 font-display">
                 {content.header}
               </h1>
               <p className="text-lg md:text-xl text-zinc-600 leading-relaxed max-w-2xl mx-auto mb-6">
                 {content.intro}
               </p>
               <div className="flex flex-col items-center justify-center gap-3">
-                <span className="inline-flex items-center gap-1.5 text-xs font-bold text-[#0F52FF] bg-[#EDF5FF] px-4 py-1.5 rounded-full border border-[#0F52FF]/20">
-                  🎉 Switch to Spinzo: ₹300 off your first order — code <strong className="text-[#08142C]">SPINZO300</strong>
+                <span className="inline-flex items-center gap-1.5 text-xs font-bold text-[#7C3AED] bg-[#F3EEFF] px-4 py-1.5 rounded-full border border-[#7C3AED]/20">
+                  🎉 Switch to Spinzo: ₹300 off your first order — code <strong className="text-[#160C28]">SPINZO300</strong>
                 </span>
                 <div className="flex flex-wrap justify-center gap-3 mt-1">
                   <BookingCTA
@@ -213,7 +213,7 @@ export default async function AlternativePage({ params }) {
                     planName={`Alternative App - ${comp.name}`}
                     overrideParams={{ af_adset: competitor, deep_link_value: "SPINZO300" }}
                     extra={{ competitor }}
-                    className="inline-flex items-center gap-2 bg-[#0F52FF] hover:bg-[#0B3FD2] text-white rounded-lg px-6 py-3 text-sm font-bold transition-colors"
+                    className="inline-flex items-center gap-2 bg-[#7C3AED] hover:bg-[#6D28D9] text-white rounded-lg px-6 py-3 text-sm font-bold transition-colors"
                   >
                     Download Spinzo App
                   </BookingCTA>
@@ -232,7 +232,7 @@ export default async function AlternativePage({ params }) {
         </section>
 
         {/* Speed advantage banner */}
-        <section className="py-6 bg-[#07142E] text-center">
+        <section className="py-6 bg-[#140A26] text-center">
           <p className="text-white text-sm md:text-base font-semibold">
             ⚡ Spinzo delivers in <span className="text-green-400">6–12 hours</span>. {comp.name} takes <span className="text-amber-400">{comp.delivery}</span>. Why wait?
           </p>
@@ -241,7 +241,7 @@ export default async function AlternativePage({ params }) {
         {/* Common Complaints */}
         <section className="py-16 bg-white">
           <div className="max-w-4xl mx-auto px-6 md:px-8">
-            <h2 className="text-2xl md:text-3xl font-bold text-[#08142C] mb-2 text-center font-display">
+            <h2 className="text-2xl md:text-3xl font-bold text-[#160C28] mb-2 text-center font-display">
               Common {comp.name} Complaints
             </h2>
             <p className="text-zinc-500 text-sm text-center mb-8 max-w-xl mx-auto">
@@ -267,9 +267,9 @@ export default async function AlternativePage({ params }) {
         </section>
 
         {/* Why Spinzo */}
-        <section className="py-14 bg-[#EDF5FF]/60 border-y border-[#E4E8F0]">
+        <section className="py-14 bg-[#F3EEFF]/60 border-y border-[#E4E8F0]">
           <div className="max-w-4xl mx-auto px-6 md:px-8 text-center">
-            <h2 className="text-2xl md:text-3xl font-bold text-[#08142C] mb-4 font-display">
+            <h2 className="text-2xl md:text-3xl font-bold text-[#160C28] mb-4 font-display">
               How Spinzo Fixes These Problems
             </h2>
             <div className="max-w-3xl mx-auto">

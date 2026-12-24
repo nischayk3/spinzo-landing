@@ -58,17 +58,17 @@ export const Navbar = () => {
         <div
           className={`pointer-events-auto max-w-7xl mx-auto transition-all duration-300 ease-out rounded-full ${
             scrolled || mobileOpen
-              ? "bg-white/90 backdrop-blur-xl shadow-[0_8px_32px_-8px_rgba(7,20,46,0.14),0_0_0_1px_rgba(15,82,255,0.10)] px-3 sm:px-5 h-14 lg:h-15"
-              : "bg-white/75 backdrop-blur-md shadow-[0_2px_12px_-4px_rgba(7,20,46,0.06),0_0_0_1px_rgba(8,20,44,0.06)] px-3.5 sm:px-6 h-14 lg:h-16"
+              ? "bg-white/90 backdrop-blur-xl shadow-[0_8px_32px_-8px_rgba(20,10,38,0.14),0_0_0_1px_rgba(124,58,237,0.10)] px-3 sm:px-5 h-14 lg:h-15"
+              : "bg-white/75 backdrop-blur-md shadow-[0_2px_12px_-4px_rgba(20,10,38,0.06),0_0_0_1px_rgba(22,12,40,0.06)] px-3.5 sm:px-6 h-14 lg:h-16"
           } flex items-center justify-between`}
         >
           {/* Left: Authentic SpinZo Brand Icon + Wordmark */}
           <Link
             href="/"
             onClick={handleBrandClick}
-            className="inline-flex items-center gap-2.5 select-none group focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#0F52FF] rounded-full pr-2"
+            className="inline-flex items-center gap-2.5 select-none group focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#7C3AED] rounded-full pr-2"
           >
-            <span className="relative w-9 h-9 rounded-xl overflow-hidden shadow-[0_4px_12px_-2px_rgba(8,20,44,0.16)] transition-transform duration-300 group-hover:scale-105 shrink-0">
+            <span className="relative w-9 h-9 rounded-xl overflow-hidden shadow-[0_4px_12px_-2px_rgba(22,12,40,0.16)] transition-transform duration-300 group-hover:scale-105 shrink-0">
               <Image
                 src="/SpinZo.png"
                 alt="SpinZo logo"
@@ -78,10 +78,10 @@ export const Navbar = () => {
               />
             </span>
             <div className="flex items-baseline gap-2">
-              <span className="font-extrabold text-[21px] tracking-[-0.04em] text-[#08142C] font-display">
+              <span className="font-extrabold text-[21px] tracking-[-0.04em] text-[#160C28] font-display">
                 SpinZo
               </span>
-              <span className="hidden sm:inline-flex items-center gap-1 font-spec text-[10px] font-semibold uppercase tracking-[0.1em] text-[#0F52FF] bg-[#EDF5FF] px-2 py-0.5 rounded-full">
+              <span className="hidden sm:inline-flex items-center gap-1 font-spec text-[10px] font-semibold uppercase tracking-[0.1em] text-[#7C3AED] bg-[#F3EEFF] px-2 py-0.5 rounded-full">
                 <span className="w-1.5 h-1.5 rounded-full bg-[#10E5B2]" />
                 BLR
               </span>
@@ -91,7 +91,7 @@ export const Navbar = () => {
           {/* Center: Spring-Gliding Pill Navigation */}
           <nav
             aria-label="Primary"
-            className="hidden lg:flex items-center gap-0.5 bg-[#FAF8F3]/90 p-1 rounded-full border border-[#08142C]/6"
+            className="hidden lg:flex items-center gap-0.5 bg-[#FAF8F3]/90 p-1 rounded-full border border-[#160C28]/6"
             onMouseLeave={() => setHoveredLink(null)}
           >
             {navLinks.map((link) => {
@@ -106,14 +106,14 @@ export const Navbar = () => {
                   aria-current={isActive ? "page" : undefined}
                   onMouseEnter={() => setHoveredLink(link.href)}
                   className={`relative px-4 py-1.5 text-[13.5px] font-semibold rounded-full transition-colors ${
-                    showPill ? "text-[#08142C]" : "text-[#3F4E6B] hover:text-[#08142C]"
+                    showPill ? "text-[#160C28]" : "text-[#3F4E6B] hover:text-[#160C28]"
                   }`}
                 >
                   {showPill && (
                     <motion.span
                       layoutId="nav-pill"
                       transition={SPRING_SNAPPY}
-                      className="absolute inset-0 bg-white rounded-full shadow-[0_2px_8px_rgba(7,20,46,0.08),0_0_0_1px_rgba(15,82,255,0.08)]"
+                      className="absolute inset-0 bg-white rounded-full shadow-[0_2px_8px_rgba(20,10,38,0.08),0_0_0_1px_rgba(124,58,237,0.08)]"
                     />
                   )}
                   <span className="relative z-10">{link.label}</span>
@@ -127,10 +127,10 @@ export const Navbar = () => {
             <a
               href="tel:+917676878832"
               onClick={() => trackPhoneClick("navbar_desktop")}
-              className="inline-flex items-center gap-1.5 px-3 py-2 rounded-full text-xs font-semibold text-[#3F4E6B] hover:text-[#0F52FF] hover:bg-[#EDF5FF] transition-colors font-spec"
+              className="inline-flex items-center gap-1.5 px-3 py-2 rounded-full text-xs font-semibold text-[#3F4E6B] hover:text-[#7C3AED] hover:bg-[#F3EEFF] transition-colors font-spec"
               aria-label="Call Spinzo Support Desk"
             >
-              <PhoneIcon size={15} weight="duotone" className="text-[#0F52FF]" />
+              <PhoneIcon size={15} weight="duotone" className="text-[#7C3AED]" />
               <span className="hidden xl:inline">+91 76768 78832</span>
             </a>
             <a
@@ -160,14 +160,14 @@ export const Navbar = () => {
             <a
               href="tel:+917676878832"
               onClick={() => trackPhoneClick("navbar_mobile")}
-              className="w-10 h-10 rounded-full bg-[#EDF5FF] text-[#0F52FF] flex items-center justify-center hover:bg-[#0F52FF] hover:text-white transition-colors"
+              className="w-10 h-10 rounded-full bg-[#F3EEFF] text-[#7C3AED] flex items-center justify-center hover:bg-[#7C3AED] hover:text-white transition-colors"
               aria-label="Call SpinZo"
             >
               <PhoneIcon size={17} weight="duotone" />
             </a>
             <button
               type="button"
-              className="w-10 h-10 rounded-full bg-[#08142C] text-white flex items-center justify-center"
+              className="w-10 h-10 rounded-full bg-[#160C28] text-white flex items-center justify-center"
               onClick={() => setMobileOpen(!mobileOpen)}
               aria-label="Toggle navigation menu"
               aria-expanded={mobileOpen}
@@ -185,7 +185,7 @@ export const Navbar = () => {
               animate={{ opacity: 1, y: 0, scale: 1 }}
               exit={{ opacity: 0, y: -10, scale: 0.98 }}
               transition={{ duration: 0.24, ease: STUDIO_EASE }}
-              className="pointer-events-auto lg:hidden max-w-7xl mx-auto mt-2.5 bg-white/96 backdrop-blur-xl rounded-[24px] shadow-[0_24px_48px_-12px_rgba(7,20,46,0.20),0_0_0_1px_rgba(15,82,255,0.10)] overflow-hidden"
+              className="pointer-events-auto lg:hidden max-w-7xl mx-auto mt-2.5 bg-white/96 backdrop-blur-xl rounded-[24px] shadow-[0_24px_48px_-12px_rgba(20,10,38,0.20),0_0_0_1px_rgba(124,58,237,0.10)] overflow-hidden"
             >
               <div className="p-5 divide-y divide-[#E4E8F0]">
                 <div className="flex flex-col pb-3">
@@ -193,11 +193,11 @@ export const Navbar = () => {
                     <Link
                       key={link.label}
                       href={link.href}
-                      className="py-3 text-[16px] font-bold text-[#08142C] hover:text-[#0F52FF] transition-colors flex items-center justify-between font-display"
+                      className="py-3 text-[16px] font-bold text-[#160C28] hover:text-[#7C3AED] transition-colors flex items-center justify-between font-display"
                       onClick={() => setMobileOpen(false)}
                     >
                       <span>{link.label}</span>
-                      <ArrowUpRightIcon size={16} className="text-[#0F52FF]" />
+                      <ArrowUpRightIcon size={16} className="text-[#7C3AED]" />
                     </Link>
                   ))}
                 </div>
@@ -220,13 +220,13 @@ export const Navbar = () => {
                     target="_blank"
                     rel="noopener noreferrer"
                     data-appsflyer-link="true"
-                    className="store-download-btn px-4 py-3 text-xs font-bold text-[#08142C] bg-[#EDF5FF] rounded-full flex items-center justify-center gap-1.5 whitespace-nowrap"
+                    className="store-download-btn px-4 py-3 text-xs font-bold text-[#160C28] bg-[#F3EEFF] rounded-full flex items-center justify-center gap-1.5 whitespace-nowrap"
                     onClick={() => {
                       trackBookingConversion("Mobile Menu Download App");
                       setMobileOpen(false);
                     }}
                   >
-                    <DeviceMobileIcon size={16} weight="duotone" className="text-[#0F52FF]" />
+                    <DeviceMobileIcon size={16} weight="duotone" className="text-[#7C3AED]" />
                     <span>Get SpinZo App</span>
                   </a>
                 </div>

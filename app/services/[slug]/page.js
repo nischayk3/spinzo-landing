@@ -211,7 +211,7 @@ export default async function ServicePage({ params }) {
   };
 
   return (
-    <div className="flex flex-col min-h-screen bg-[#FAF8F3] text-[#08142C]">
+    <div className="flex flex-col min-h-screen bg-[#FAF8F3] text-[#160C28]">
       <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd) }} />
       <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(breadcrumbLd) }} />
       {faqLd && <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(faqLd) }} />}
@@ -223,19 +223,19 @@ export default async function ServicePage({ params }) {
           <div className="max-w-7xl mx-auto px-5 md:px-8">
             <div className="grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-12 items-center">
               <div className="lg:col-span-7">
-                <span className="inline-flex items-center gap-2 font-spec text-[11px] font-bold uppercase tracking-[0.08em] text-[#0F52FF] bg-[#EDF5FF] px-3.5 py-1.5 rounded-full mb-4">
+                <span className="inline-flex items-center gap-2 font-spec text-[11px] font-bold uppercase tracking-[0.08em] text-[#7C3AED] bg-[#F3EEFF] px-3.5 py-1.5 rounded-full mb-4">
                   <span className="w-1.5 h-1.5 rounded-full bg-[#10E5B2]" />
                   SPINZO GARMENT CARE · SOUTH BENGALURU
                 </span>
-                <h1 className="text-4xl sm:text-5xl lg:text-[54px] font-extrabold tracking-[-0.035em] leading-[1.03] text-[#08142C] mb-4 font-display">
+                <h1 className="text-4xl sm:text-5xl lg:text-[54px] font-extrabold tracking-[-0.035em] leading-[1.03] text-[#160C28] mb-4 font-display">
                   {service.h1 || `${service.name} in Bangalore`}
                 </h1>
-                <p className="text-lg text-[#08142C] font-semibold leading-relaxed mb-3">{service.tagline}</p>
+                <p className="text-lg text-[#160C28] font-semibold leading-relaxed mb-3">{service.tagline}</p>
                 <p className="text-[15px] text-[#3F4E6B] leading-[1.65] mb-6 max-w-2xl">{service.description}</p>
 
                 <div className="flex flex-wrap gap-2.5 mb-7">
-                  <span className="font-spec text-base font-extrabold text-white bg-[#0F52FF] px-4 py-2 rounded-full shadow-sm">{service.price}</span>
-                  <span className="inline-flex items-center font-spec text-xs font-bold text-[#08142C] bg-white px-4 py-2 rounded-full border border-[#E4E8F0]">
+                  <span className="font-spec text-base font-extrabold text-white bg-[#7C3AED] px-4 py-2 rounded-full shadow-sm">{service.price}</span>
+                  <span className="inline-flex items-center font-spec text-xs font-bold text-[#160C28] bg-white px-4 py-2 rounded-full border border-[#E4E8F0]">
                     TURNAROUND: {service.turnaround.toUpperCase()}
                   </span>
                   <span className="inline-flex items-center font-spec text-xs font-bold text-[#064E3B] bg-[#D1FAE5] px-4 py-2 rounded-full">
@@ -244,7 +244,7 @@ export default async function ServicePage({ params }) {
                 </div>
 
                 <div className="space-y-3">
-                  <span className="inline-flex items-center gap-1.5 font-spec text-[11px] font-bold text-[#0F52FF] bg-[#EDF5FF] px-3.5 py-1.5 rounded-full">
+                  <span className="inline-flex items-center gap-1.5 font-spec text-[11px] font-bold text-[#7C3AED] bg-[#F3EEFF] px-3.5 py-1.5 rounded-full">
                     FLAT ₹300 OFF FIRST ORDER · CODE SPINZO300
                   </span>
                   <div className="flex flex-wrap items-center gap-3">
@@ -262,7 +262,7 @@ export default async function ServicePage({ params }) {
                       planName={`Service App - ${service.name}`}
                       overrideParams={{ af_adset: slug, deep_link_value: "SPINZO300" }}
                       extra={{ service: slug }}
-                      className="store-download-btn inline-flex items-center gap-2 bg-white text-[#08142C] border border-[#E4E8F0] hover:border-[#0F52FF] hover:text-[#0F52FF] rounded-full px-6 py-3.5 text-sm font-bold shadow-xs transition-all"
+                      className="store-download-btn inline-flex items-center gap-2 bg-white text-[#160C28] border border-[#E4E8F0] hover:border-[#7C3AED] hover:text-[#7C3AED] rounded-full px-6 py-3.5 text-sm font-bold shadow-xs transition-all"
                     >
                       Get SpinZo App
                     </BookingCTA>
@@ -271,8 +271,8 @@ export default async function ServicePage({ params }) {
               </div>
 
               <div className="lg:col-span-5">
-                <div className="rounded-[32px] p-3 bg-white shadow-[0_24px_56px_-14px_rgba(7,20,46,0.18),0_0_0_1px_rgba(15,82,255,0.08)]">
-                  <div className="relative aspect-[4/3.6] rounded-[24px] overflow-hidden bg-[#EDF5FF]">
+                <div className="rounded-[32px] p-3 bg-white shadow-[0_24px_56px_-14px_rgba(20,10,38,0.18),0_0_0_1px_rgba(124,58,237,0.08)]">
+                  <div className="relative aspect-[4/3.6] rounded-[24px] overflow-hidden bg-[#F3EEFF]">
                     <Image
                       src={service.image}
                       alt={`${service.name} in Bangalore by SpinZo`}
@@ -290,13 +290,13 @@ export default async function ServicePage({ params }) {
 
         {/* Honest Dry-Clean Alternative Comparison (only on /services/dry-cleaning) */}
         {slug === 'dry-cleaning' && (
-          <section className="py-14 bg-[#EDF5FF] border-y border-[#08142C]/6">
+          <section className="py-14 bg-[#F3EEFF] border-y border-[#160C28]/6">
             <div className="max-w-5xl mx-auto px-5 md:px-8">
               <div className="text-center mb-8">
-                <span className="font-spec text-[11px] font-bold uppercase tracking-[0.08em] text-[#0F52FF] bg-white px-3.5 py-1 rounded-full mb-3 inline-block">
+                <span className="font-spec text-[11px] font-bold uppercase tracking-[0.08em] text-[#7C3AED] bg-white px-3.5 py-1 rounded-full mb-3 inline-block">
                   100% HONEST GARMENT GUIDE
                 </span>
-                <h2 className="text-2xl sm:text-3xl font-extrabold text-[#08142C] font-display">
+                <h2 className="text-2xl sm:text-3xl font-extrabold text-[#160C28] font-display">
                   Gentle Wet Wash &amp; Steam Press vs. Solvent Dry Cleaning
                 </h2>
                 <p className="text-sm text-[#3F4E6B] mt-2 max-w-2xl mx-auto">
@@ -318,7 +318,7 @@ export default async function ServicePage({ params }) {
                   </ul>
                 </div>
                 <div className="spinzo-card rounded-[26px] p-6">
-                  <h3 className="font-extrabold text-[#08142C] text-lg font-display mb-3">
+                  <h3 className="font-extrabold text-[#160C28] text-lg font-display mb-3">
                     What Needs Solvent Dry Cleaning (We Don&apos;t Do These)
                   </h3>
                   <ul className="space-y-2.5 text-sm text-[#3F4E6B]">
@@ -339,19 +339,19 @@ export default async function ServicePage({ params }) {
         {/* What's included */}
         <section className="py-16 bg-white border-t border-[#E4E8F0]">
           <div className="max-w-7xl mx-auto px-5 md:px-8">
-            <h2 className="text-3xl font-extrabold text-[#08142C] mb-6 font-display">What&apos;s included</h2>
+            <h2 className="text-3xl font-extrabold text-[#160C28] mb-6 font-display">What&apos;s included</h2>
             <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-3.5">
               {service.includes.map((inc) => (
-                <div key={inc} className="flex items-center gap-3 bg-[#EDF5FF] rounded-2xl px-4 py-3.5 text-sm font-semibold text-[#08142C]">
-                  <span className="w-2 h-2 rounded-full bg-[#0F52FF] shrink-0" /> {inc}
+                <div key={inc} className="flex items-center gap-3 bg-[#F3EEFF] rounded-2xl px-4 py-3.5 text-sm font-semibold text-[#160C28]">
+                  <span className="w-2 h-2 rounded-full bg-[#7C3AED] shrink-0" /> {inc}
                 </div>
               ))}
             </div>
 
-            <h2 className="text-2xl font-extrabold text-[#08142C] mt-12 mb-5 font-display">Ideal for</h2>
+            <h2 className="text-2xl font-extrabold text-[#160C28] mt-12 mb-5 font-display">Ideal for</h2>
             <div className="flex flex-wrap gap-2">
               {service.bestFor.map((b) => (
-                <span key={b} className="text-sm font-semibold bg-[#FAF8F3] px-4 py-2 rounded-full border border-[#E4E8F0] text-[#08142C]">{b}</span>
+                <span key={b} className="text-sm font-semibold bg-[#FAF8F3] px-4 py-2 rounded-full border border-[#E4E8F0] text-[#160C28]">{b}</span>
               ))}
             </div>
           </div>
@@ -361,14 +361,14 @@ export default async function ServicePage({ params }) {
         {seoContent && (
           <section className="py-14 bg-[#FAF8F3] border-t border-[#E4E8F0]">
             <div className="max-w-4xl mx-auto px-5 md:px-8 text-center">
-              <h2 className="text-2xl sm:text-3xl font-extrabold text-[#08142C] mb-4 font-display">
+              <h2 className="text-2xl sm:text-3xl font-extrabold text-[#160C28] mb-4 font-display">
                 Why Choose SpinZo for {service.name} in Bangalore
               </h2>
               <p className="text-[#3F4E6B] leading-relaxed max-w-3xl mx-auto text-[15px]">
                 {seoContent.seoParagraph}
               </p>
               <div className="mt-6">
-                <Link href="/pricing" className="inline-flex items-center gap-1.5 text-sm font-bold text-[#0F52FF] hover:underline">
+                <Link href="/pricing" className="inline-flex items-center gap-1.5 text-sm font-bold text-[#7C3AED] hover:underline">
                   View Full Rate Card ({service.price} · Free Pickup) →
                 </Link>
               </div>
@@ -377,12 +377,12 @@ export default async function ServicePage({ params }) {
         )}
 
         {/* Speed Comparison Table */}
-        <section className="py-16 bg-[#EDF5FF] border-y border-[#08142C]/6">
+        <section className="py-16 bg-[#F3EEFF] border-y border-[#160C28]/6">
           <div className="max-w-5xl mx-auto px-5 md:px-8 text-center">
-            <span className="inline-block font-spec text-[11px] font-bold uppercase tracking-[0.08em] text-[#0F52FF] bg-white px-3.5 py-1 rounded-full mb-3">
+            <span className="inline-block font-spec text-[11px] font-bold uppercase tracking-[0.08em] text-[#7C3AED] bg-white px-3.5 py-1 rounded-full mb-3">
               SPEED BENCHMARK
             </span>
-            <h2 className="text-2xl sm:text-3xl font-extrabold text-[#08142C] mb-2 font-display">
+            <h2 className="text-2xl sm:text-3xl font-extrabold text-[#160C28] mb-2 font-display">
               How Bangalore Laundry Services Compare
             </h2>
             <p className="text-[#3F4E6B] text-sm mb-8 max-w-xl mx-auto">
@@ -391,7 +391,7 @@ export default async function ServicePage({ params }) {
             <div className="overflow-x-auto spinzo-card rounded-[24px] max-w-2xl mx-auto">
               <table className="w-full text-sm bg-white">
                 <thead>
-                  <tr className="bg-[#07142E] text-white">
+                  <tr className="bg-[#140A26] text-white">
                     <th className="py-3.5 px-4 text-left font-bold text-xs uppercase tracking-wider">Rank</th>
                     <th className="py-3.5 px-4 text-left font-bold text-xs uppercase tracking-wider">Service</th>
                     <th className="py-3.5 px-4 text-left font-bold text-xs uppercase tracking-wider">Pickup</th>
@@ -402,15 +402,15 @@ export default async function ServicePage({ params }) {
                   {SPEED.map((s) => (
                     <tr
                       key={s.name}
-                      className={s.ours ? 'bg-[#EDF5FF] font-bold' : ''}
+                      className={s.ours ? 'bg-[#F3EEFF] font-bold' : ''}
                     >
                       <td className="py-3 px-4 text-[#64748B] text-xs text-left">
                         {s.ours ? (
-                          <span className="inline-flex items-center justify-center w-6 h-6 rounded-full bg-[#0F52FF] text-white text-xs font-bold">{s.rank}</span>
+                          <span className="inline-flex items-center justify-center w-6 h-6 rounded-full bg-[#7C3AED] text-white text-xs font-bold">{s.rank}</span>
                         ) : (s.rank)}
                       </td>
                       <td className="py-3 px-4 text-left">
-                        <span className={s.ours ? 'text-[#0F52FF] font-extrabold' : 'text-[#08142C]'}>{s.name}</span>
+                        <span className={s.ours ? 'text-[#7C3AED] font-extrabold' : 'text-[#160C28]'}>{s.name}</span>
                         {s.note && <span className="text-xs text-[#64748B] ml-1">({s.note})</span>}
                       </td>
                       <td className="py-3 px-4 text-[#3F4E6B] text-left">{s.pickup}</td>
@@ -428,7 +428,7 @@ export default async function ServicePage({ params }) {
         {/* Service areas */}
         <section className="py-16 bg-white">
           <div className="max-w-7xl mx-auto px-5 md:px-8">
-            <h2 className="text-3xl font-extrabold text-[#08142C] mb-2 text-center font-display">
+            <h2 className="text-3xl font-extrabold text-[#160C28] mb-2 text-center font-display">
               {service.name} Near You
             </h2>
             <p className="text-[#3F4E6B] text-center mb-10 max-w-2xl mx-auto text-sm sm:text-base">
@@ -437,7 +437,7 @@ export default async function ServicePage({ params }) {
 
             <div className="max-w-4xl mx-auto space-y-6">
               <div>
-                <p className="font-spec text-[11px] font-bold uppercase tracking-[0.08em] text-[#0F52FF] text-center mb-3">
+                <p className="font-spec text-[11px] font-bold uppercase tracking-[0.08em] text-[#7C3AED] text-center mb-3">
                   DEDICATED {service.shortName.toUpperCase()} EXPRESS HUBS (30-MIN PICKUP)
                 </p>
                 <div className="flex flex-wrap justify-center gap-2.5">
@@ -445,7 +445,7 @@ export default async function ServicePage({ params }) {
                     <Link
                       key={l.slug}
                       href={hasIntersectionPage(l.slug, service.slug) ? `/locations/${l.slug}/${service.slug}` : `/locations/${l.slug}`}
-                      className="px-4 py-2 rounded-full bg-[#EDF5FF] text-sm font-bold text-[#0F52FF] hover:bg-[#0F52FF] hover:text-white transition-all"
+                      className="px-4 py-2 rounded-full bg-[#F3EEFF] text-sm font-bold text-[#7C3AED] hover:bg-[#7C3AED] hover:text-white transition-all"
                     >
                       {service.shortName} in {l.name} →
                     </Link>
@@ -462,7 +462,7 @@ export default async function ServicePage({ params }) {
                     <Link
                       key={l.slug}
                       href={`/locations/${l.slug}`}
-                      className="px-3.5 py-1.5 rounded-full bg-[#FAF8F3] border border-[#E4E8F0] text-xs font-semibold text-[#3F4E6B] hover:text-[#0F52FF] hover:border-[#0F52FF] transition-all"
+                      className="px-3.5 py-1.5 rounded-full bg-[#FAF8F3] border border-[#E4E8F0] text-xs font-semibold text-[#3F4E6B] hover:text-[#7C3AED] hover:border-[#7C3AED] transition-all"
                     >
                       {l.name}
                     </Link>
@@ -477,13 +477,13 @@ export default async function ServicePage({ params }) {
         {seoContent?.faq?.length > 0 && (
           <section className="py-16 bg-[#FAF8F3] border-t border-[#E4E8F0]">
             <div className="max-w-3xl mx-auto px-5 md:px-8">
-              <h2 className="text-2xl sm:text-3xl font-extrabold text-[#08142C] mb-8 text-center font-display">
+              <h2 className="text-2xl sm:text-3xl font-extrabold text-[#160C28] mb-8 text-center font-display">
                 {service.shortName} FAQs
               </h2>
               <div className="space-y-4">
                 {seoContent.faq.map((item) => (
                   <div key={item.q} className="spinzo-card rounded-[22px] p-6">
-                    <h3 className="text-base font-bold text-[#08142C] font-display mb-2">{item.q}</h3>
+                    <h3 className="text-base font-bold text-[#160C28] font-display mb-2">{item.q}</h3>
                     <p className="text-sm text-[#3F4E6B] leading-relaxed">{item.a}</p>
                   </div>
                 ))}
@@ -495,13 +495,13 @@ export default async function ServicePage({ params }) {
         {/* Other services */}
         <section className="py-14 bg-white border-t border-[#E4E8F0]">
           <div className="max-w-7xl mx-auto px-5 md:px-8 text-center">
-            <h2 className="text-2xl font-extrabold text-[#08142C] mb-6 font-display">Explore our other services</h2>
+            <h2 className="text-2xl font-extrabold text-[#160C28] mb-6 font-display">Explore our other services</h2>
             <div className="flex flex-wrap justify-center gap-2.5">
               {SERVICES.filter((s) => s.slug !== service.slug).map((s) => (
                 <Link
                   key={s.slug}
                   href={`/services/${s.slug}`}
-                  className="px-4 py-2 bg-[#FAF8F3] rounded-full border border-[#E4E8F0] text-[#08142C] hover:bg-[#0F52FF] hover:text-white hover:border-[#0F52FF] transition-all text-xs sm:text-sm font-bold"
+                  className="px-4 py-2 bg-[#FAF8F3] rounded-full border border-[#E4E8F0] text-[#160C28] hover:bg-[#7C3AED] hover:text-white hover:border-[#7C3AED] transition-all text-xs sm:text-sm font-bold"
                 >
                   {s.shortName} ({s.price})
                 </Link>

@@ -27,13 +27,13 @@ import { HydroWaveCanvas } from "./HydroWaveCanvas";
 import { Magnetic, SPRING_SNAPPY, STUDIO_EASE } from "./MotionPrimitives";
 
 const TRUST_MARQUEE = [
-  { label: "1 Order = 1 Dedicated Solo Drum", accent: "text-[#0F52FF]" },
+  { label: "1 Order = 1 Dedicated Solo Drum", accent: "text-[#7C3AED]" },
   { label: "Reclaim 4+ Hours Every Weekend", accent: "text-[#059669]" },
-  { label: "Live Digital Weighing at Your Door", accent: "text-[#0F52FF]" },
+  { label: "Live Digital Weighing at Your Door", accent: "text-[#7C3AED]" },
   { label: "6–8 Hour Same-Day Express Return", accent: "text-[#D97706]" },
   { label: "Crisp Hangers or Ready-to-Wear Fold", accent: "text-[#059669]" },
-  { label: "Pay Per Order · Zero Wallet Lock-In", accent: "text-[#0F52FF]" },
-  { label: "BTM · HSR · Koramangala · Kudlu · Jayanagar · JP Nagar", accent: "text-[#08142C]" },
+  { label: "Pay Per Order · Zero Wallet Lock-In", accent: "text-[#7C3AED]" },
+  { label: "BTM · HSR · Koramangala · Kudlu · Jayanagar · JP Nagar", accent: "text-[#160C28]" },
 ];
 
 function getIstReturnPreview() {
@@ -177,7 +177,7 @@ export const HeroSection = () => {
   return (
     <section
       id="hero"
-      className="relative overflow-hidden bg-[#FAF8F3] text-[#08142C]"
+      className="relative overflow-hidden bg-[#FAF8F3] text-[#160C28]"
     >
       {/* Interactive 60fps Silk Hydro-Wave Backdrop */}
       <HydroWaveCanvas
@@ -193,7 +193,7 @@ export const HeroSection = () => {
       {/* Cool fresh hydro glow right */}
       <div
         aria-hidden="true"
-        className="pointer-events-none absolute top-16 -right-24 w-[560px] h-[560px] rounded-full bg-[radial-gradient(circle,rgba(15,82,255,0.12)_0%,rgba(250,248,243,0)_68%)]"
+        className="pointer-events-none absolute top-16 -right-24 w-[560px] h-[560px] rounded-full bg-[radial-gradient(circle,rgba(124,58,237,0.12)_0%,rgba(250,248,243,0)_68%)]"
       />
 
       {/* =====================================================================
@@ -208,36 +208,47 @@ export const HeroSection = () => {
               <span className="animate-ping absolute inline-flex h-full w-full rounded-full bg-[#10E5B2] opacity-80" />
               <span className="relative inline-flex rounded-full h-2 w-2 bg-[#059669]" />
             </span>
-            <span className="text-[11.5px] font-bold text-[#08142C] truncate">
+            <span className="text-[11.5px] font-bold text-[#160C28] truncate">
               {returnPreview}
             </span>
           </div>
         </div>
 
-        {/* 2. Clean Sunlit Editorial Photo Card with Anchored H1 */}
+        {/* 2. Clean Sunlit Editorial Photo Card with Ken Burns Breath + Live Photo ETA Pill */}
         <motion.div
           initial={{ opacity: 0, y: 10 }}
           animate={{ opacity: 1, y: 0 }}
           transition={{ duration: 0.5, ease: STUDIO_EASE }}
-          className="relative h-[264px] sm:h-[304px] w-full rounded-[24px] overflow-hidden shadow-[0_18px_44px_-14px_rgba(7,20,46,0.24)] mb-3.5"
+          className="relative h-[268px] sm:h-[308px] w-full rounded-[26px] overflow-hidden shadow-[0_22px_48px_-14px_rgba(20,10,38,0.28)] ring-1 ring-[#7C3AED]/15 mb-3.5"
         >
-          <Image
-            src="/images/spinzo-doorstep-laundry-pickup-bangalore.jpg"
-            alt="Freshly laundered and steam-pressed cotton shirts on wooden hangers beside a canvas laundry bag in South Bangalore"
-            fill
-            preload={true}
-            sizes="100vw"
-            className="object-cover object-[center_32%]"
-          />
+          <motion.div
+            initial={{ scale: 1.06 }}
+            animate={{ scale: 1 }}
+            transition={{ duration: 1.35, ease: STUDIO_EASE }}
+            className="absolute inset-0"
+          >
+            <Image
+              src="/images/spinzo-doorstep-laundry-pickup-bangalore.jpg"
+              alt="Freshly laundered and steam-pressed cotton shirts on wooden hangers beside a canvas laundry bag in South Bangalore"
+              fill
+              preload={true}
+              sizes="100vw"
+              className="object-cover object-[center_32%]"
+            />
+          </motion.div>
           <div
             aria-hidden="true"
-            className="absolute inset-0 bg-gradient-to-t from-[#07142E]/90 via-[#07142E]/30 to-transparent"
+            className="absolute inset-0 bg-gradient-to-t from-[#140A26]/92 via-[#140A26]/32 to-transparent"
           />
 
-          <div className="absolute top-3 left-3">
-            <span className="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full bg-[#07142E]/78 backdrop-blur-md border border-white/15 text-white font-spec text-[10px] font-bold">
+          <div className="absolute top-3 inset-x-3 flex items-center justify-between gap-2">
+            <span className="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full bg-[#140A26]/78 backdrop-blur-md border border-white/15 text-white font-spec text-[10px] font-bold">
               <StarIcon size={11} weight="fill" className="text-[#FFB324]" />
-              10,000+ FRESH LOADS · SOLO DRUM
+              10,000+ FRESH LOADS
+            </span>
+            <span className="inline-flex items-center gap-1 px-2.5 py-1 rounded-full bg-[#10E5B2]/95 text-[#064E3B] font-spec text-[10px] font-extrabold shadow-sm">
+              <TimerIcon size={11} weight="bold" />
+              <NumberFlow value={etaMinutes} suffix="m pickup" />
             </span>
           </div>
 
@@ -258,8 +269,8 @@ export const HeroSection = () => {
         {/* 3. 1-Row Swipeable South Bangalore Zone Chips (Zero-Typing Micro-Commitment) */}
         <div className="mb-3">
           <div className="flex items-center justify-between px-1 mb-1.5">
-            <span className="inline-flex items-center gap-1 text-[11px] font-bold text-[#08142C]">
-              <MapPinIcon size={13} weight="fill" className="text-[#0F52FF]" />
+            <span className="inline-flex items-center gap-1 text-[11px] font-bold text-[#160C28]">
+              <MapPinIcon size={13} weight="fill" className="text-[#7C3AED]" />
               Tap your area for live pickup ETA
             </span>
             <span className="font-spec text-[10.5px] font-bold text-[#059669]">
@@ -277,8 +288,8 @@ export const HeroSection = () => {
                   onClick={() => handleSelectArea(area)}
                   className={`shrink-0 snap-start px-3.5 py-2 rounded-full text-xs font-bold transition-all ${
                     isActive
-                      ? "bg-[#0F52FF] text-white shadow-[0_6px_16px_-4px_rgba(15,82,255,0.5)]"
-                      : "bg-white text-[#08142C] border border-[#E4E8F0]"
+                      ? "bg-[#7C3AED] text-white shadow-[0_6px_16px_-4px_rgba(124,58,237,0.5)]"
+                      : "bg-white text-[#160C28] border border-[#E4E8F0]"
                   }`}
                 >
                   <span>{area.name}</span>
@@ -295,7 +306,7 @@ export const HeroSection = () => {
           </div>
         </div>
 
-        {/* 4. Thumb-Zone Action Stack (Primary Cobalt CTA + Rates Escape Hatch + Welcome Code) */}
+        {/* 4. Thumb-Zone Action Stack (Primary Web CTA + Official Store Badges + Quiet Utility Row) */}
         <div className="space-y-2.5">
           <a
             href={webAppUrl}
@@ -315,12 +326,52 @@ export const HeroSection = () => {
             <ArrowRightIcon size={16} weight="bold" className="shrink-0" />
           </a>
 
+          {/* Official Google Play & App Store Badges */}
           <div className="grid grid-cols-2 gap-2">
+            <a
+              href={appDownloadUrl}
+              target="_blank"
+              rel="noopener noreferrer"
+              data-appsflyer-link="true"
+              onClick={() => trackBookingConversion("Hero Mobile Google Play", { area: selectedArea.slug })}
+              className="store-download-btn inline-flex items-center justify-center gap-2 bg-[#160C28] hover:bg-[#7C3AED] text-white rounded-xl px-3 py-2.5 shadow-sm transition-colors"
+            >
+              <svg viewBox="0 0 24 24" className="w-4 h-4 shrink-0" xmlns="http://www.w3.org/2000/svg">
+                <path d="M3.25 1.585a1.5 1.5 0 0 0-.25 1v18.83a1.5 1.5 0 0 0 .25 1l10.42-10.42z" fill="#EA4335" />
+                <path d="M17.15 12.443L13.67 8.96 3.25 19.38a1.5 1.5 0 0 0 .97.35 1.5 1.5 0 0 0 1-.38l11.93-6.91" fill="#FBBC05" />
+                <path d="M17.15 11.557L5.22 4.65a1.5 1.5 0 0 0-1-.38 1.5 1.5 0 0 0-.97.35l10.42 10.42z" fill="#4285F4" />
+                <path d="M17.15 12L13.67 8.52l-3.25 3.25L13.67 15.48z" fill="#34A853" />
+              </svg>
+              <div className="text-left leading-none">
+                <span className="block text-[8.5px] uppercase tracking-[0.06em] text-white/75">GET IT ON</span>
+                <span className="block text-[12.5px] font-bold tracking-tight">Google Play</span>
+              </div>
+            </a>
+
+            <a
+              href={appDownloadUrl}
+              target="_blank"
+              rel="noopener noreferrer"
+              data-appsflyer-link="true"
+              onClick={() => trackBookingConversion("Hero Mobile App Store", { area: selectedArea.slug })}
+              className="store-download-btn inline-flex items-center justify-center gap-2 bg-[#160C28] hover:bg-[#7C3AED] text-white rounded-xl px-3 py-2.5 shadow-sm transition-colors"
+            >
+              <svg viewBox="0 0 24 24" className="w-4 h-4 fill-current shrink-0 text-white" xmlns="http://www.w3.org/2000/svg">
+                <path d="M18.71 19.5c-.83 1.24-1.71 2.45-3.05 2.47-1.34.03-1.77-.79-3.29-.79-1.53 0-2 .77-3.27.82-1.31.05-2.3-1.32-3.14-2.53C4.25 17 2.94 12.45 4.7 9.39c.87-1.52 2.43-2.48 4.12-2.51 1.28-.02 2.5.87 3.29.87.78 0 2.26-1.07 3.8-.91.65.03 2.47.26 3.64 1.98-.09.06-2.17 1.28-2.15 3.81.03 3.02 2.65 4.03 2.68 4.04-.03.07-.42 1.44-1.38 2.83M13 3.5c.73-.83 1.94-1.46 2.94-1.5.13 1.17-.34 2.35-1.04 3.19-.69.85-1.83 1.51-2.95 1.42-.15-1.15.41-2.35 1.05-3.11z" />
+              </svg>
+              <div className="text-left leading-none">
+                <span className="block text-[8.5px] tracking-[0.02em] text-white/75">Download on the</span>
+                <span className="block text-[12.5px] font-bold tracking-tight">App Store</span>
+              </div>
+            </a>
+          </div>
+
+          <div className="flex items-center justify-between gap-2 pt-0.5 px-1">
             <Link
               href="/pricing"
-              className="inline-flex items-center justify-center gap-1.5 px-3.5 py-2.5 rounded-full bg-white text-[#08142C] border border-[#E4E8F0] shadow-xs text-xs font-extrabold hover:border-[#0F52FF] hover:text-[#0F52FF] transition-colors whitespace-nowrap"
+              className="inline-flex items-center gap-1 text-xs font-extrabold text-[#160C28] hover:text-[#7C3AED] transition-colors whitespace-nowrap"
             >
-              <TagIcon size={14} weight="duotone" className="text-[#0F52FF]" />
+              <TagIcon size={13} weight="duotone" className="text-[#7C3AED]" />
               <span>View Rate Card →</span>
             </Link>
 
@@ -328,13 +379,13 @@ export const HeroSection = () => {
               type="button"
               onClick={handleCopyCode}
               aria-label="Copy first-order promo code SPINZO300"
-              className="inline-flex items-center justify-center gap-1.5 px-3.5 py-2.5 rounded-full bg-[#EDF5FF] text-[#0F52FF] border border-[#0F52FF]/15 text-xs font-extrabold whitespace-nowrap"
+              className="inline-flex items-center gap-1 text-xs font-extrabold text-[#7C3AED] whitespace-nowrap"
             >
-              <SparkleIcon size={14} weight="fill" className="text-[#FFB324] shrink-0" />
+              <SparkleIcon size={13} weight="fill" className="text-[#FFB324] shrink-0" />
               <span className="font-spec text-[11px]">
                 {copied ? "COPIED!" : "CODE: SPINZO300"}
               </span>
-              {copied ? <CheckIcon size={13} weight="bold" /> : <CopyIcon size={13} />}
+              {copied ? <CheckIcon size={12} weight="bold" /> : <CopyIcon size={12} />}
             </button>
           </div>
         </div>
@@ -349,13 +400,13 @@ export const HeroSection = () => {
           initial={{ opacity: 0, y: 12 }}
           animate={{ opacity: 1, y: 0 }}
           transition={{ duration: 0.55, ease: STUDIO_EASE }}
-          className="inline-flex flex-wrap items-center gap-2.5 px-3.5 py-1.5 rounded-full bg-white/90 backdrop-blur-md shadow-[0_4px_16px_-4px_rgba(7,20,46,0.08),0_0_0_1px_rgba(15,82,255,0.10)] mb-5"
+          className="inline-flex flex-wrap items-center gap-2.5 px-3.5 py-1.5 rounded-full bg-white/90 backdrop-blur-md shadow-[0_4px_16px_-4px_rgba(20,10,38,0.08),0_0_0_1px_rgba(124,58,237,0.10)] mb-5"
         >
           <span className="relative flex h-2.5 w-2.5">
             <span className="animate-ping absolute inline-flex h-full w-full rounded-full bg-[#10E5B2] opacity-80" />
             <span className="relative inline-flex rounded-full h-2.5 w-2.5 bg-[#059669]" />
           </span>
-          <span className="text-[13px] font-bold text-[#08142C]">
+          <span className="text-[13px] font-bold text-[#160C28]">
             {returnPreview}
           </span>
         </motion.div>
@@ -364,7 +415,7 @@ export const HeroSection = () => {
         <div className="grid grid-cols-12 gap-12 items-center">
           {/* Left Column (7 cols) */}
           <div className="col-span-7 text-left">
-            <h1 className="text-[60px] font-extrabold tracking-[-0.04em] leading-[0.98] text-[#08142C] font-display mb-3.5">
+            <h1 className="text-[60px] font-extrabold tracking-[-0.04em] leading-[0.98] text-[#160C28] font-display mb-3.5">
               <span className="block overflow-hidden pb-1">
                 <motion.span
                   className="block"
@@ -382,7 +433,7 @@ export const HeroSection = () => {
                   animate={{ y: "0%" }}
                   transition={{ duration: 0.72, delay: 0.08, ease: STUDIO_EASE }}
                 >
-                  <em className="font-editorial font-normal italic text-[#0F52FF] tracking-[-0.01em] pr-1">
+                  <em className="font-editorial font-normal italic text-[#7C3AED] tracking-[-0.01em] pr-1">
                     never
                   </em>{" "}
                   mixed with a stranger&apos;s.
@@ -407,8 +458,8 @@ export const HeroSection = () => {
               className="spinzo-card rounded-[24px] p-4 max-w-xl mb-4"
             >
               <div className="flex flex-wrap items-center justify-between gap-2 pb-2.5 mb-3 border-b border-[#E4E8F0]">
-                <span className="inline-flex items-center gap-1.5 text-xs font-bold text-[#08142C]">
-                  <MapPinIcon size={16} weight="duotone" className="text-[#0F52FF]" />
+                <span className="inline-flex items-center gap-1.5 text-xs font-bold text-[#160C28]">
+                  <MapPinIcon size={16} weight="duotone" className="text-[#7C3AED]" />
                   <span>Choose your neighborhood for live pickup ETA</span>
                 </span>
                 <span className="inline-flex items-center gap-1.5 font-spec text-[11px] font-bold text-[#064E3B] bg-[#D1FAE5] px-2.5 py-0.5 rounded-full">
@@ -429,14 +480,14 @@ export const HeroSection = () => {
                       className={`relative px-3 py-2.5 rounded-[14px] text-left transition-colors ${
                         isActive
                           ? "text-white"
-                          : "bg-[#FAF8F3] text-[#08142C] hover:bg-[#EDF5FF]"
+                          : "bg-[#FAF8F3] text-[#160C28] hover:bg-[#F3EEFF]"
                       }`}
                     >
                       {isActive && (
                         <motion.span
                           layoutId="hero-area-pill"
                           transition={SPRING_SNAPPY}
-                          className="absolute inset-0 rounded-[14px] bg-gradient-to-br from-[#2563FF] to-[#0038D6] shadow-[0_6px_16px_-4px_rgba(15,82,255,0.5)]"
+                          className="absolute inset-0 rounded-[14px] bg-gradient-to-br from-[#8B5CF6] to-[#5B21B6] shadow-[0_6px_16px_-4px_rgba(124,58,237,0.5)]"
                         />
                       )}
                       <span className="relative z-10 flex items-center justify-between gap-1">
@@ -485,37 +536,64 @@ export const HeroSection = () => {
               </div>
 
               <div className="flex flex-wrap items-center justify-between gap-3 pt-1">
+                <div className="flex items-center gap-2.5">
+                  <a
+                    href={appDownloadUrl}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    data-appsflyer-link="true"
+                    onClick={() => trackBookingConversion("Hero Desktop Google Play", { area: selectedArea.slug })}
+                    className="store-download-btn inline-flex items-center gap-2 bg-[#160C28] hover:bg-[#7C3AED] text-white rounded-xl px-3.5 py-2 shadow-sm transition-colors"
+                  >
+                    <svg viewBox="0 0 24 24" className="w-4 h-4 shrink-0" xmlns="http://www.w3.org/2000/svg">
+                      <path d="M3.25 1.585a1.5 1.5 0 0 0-.25 1v18.83a1.5 1.5 0 0 0 .25 1l10.42-10.42z" fill="#EA4335" />
+                      <path d="M17.15 12.443L13.67 8.96 3.25 19.38a1.5 1.5 0 0 0 .97.35 1.5 1.5 0 0 0 1-.38l11.93-6.91" fill="#FBBC05" />
+                      <path d="M17.15 11.557L5.22 4.65a1.5 1.5 0 0 0-1-.38 1.5 1.5 0 0 0-.97.35l10.42 10.42z" fill="#4285F4" />
+                      <path d="M17.15 12L13.67 8.52l-3.25 3.25L13.67 15.48z" fill="#34A853" />
+                    </svg>
+                    <div className="text-left leading-none">
+                      <span className="block text-[8px] uppercase tracking-[0.06em] text-white/75">GET IT ON</span>
+                      <span className="block text-xs font-bold tracking-tight">Google Play</span>
+                    </div>
+                  </a>
+
+                  <a
+                    href={appDownloadUrl}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    data-appsflyer-link="true"
+                    onClick={() => trackBookingConversion("Hero Desktop App Store", { area: selectedArea.slug })}
+                    className="store-download-btn inline-flex items-center gap-2 bg-[#160C28] hover:bg-[#7C3AED] text-white rounded-xl px-3.5 py-2 shadow-sm transition-colors"
+                  >
+                    <svg viewBox="0 0 24 24" className="w-4 h-4 fill-current shrink-0 text-white" xmlns="http://www.w3.org/2000/svg">
+                      <path d="M18.71 19.5c-.83 1.24-1.71 2.45-3.05 2.47-1.34.03-1.77-.79-3.29-.79-1.53 0-2 .77-3.27.82-1.31.05-2.3-1.32-3.14-2.53C4.25 17 2.94 12.45 4.7 9.39c.87-1.52 2.43-2.48 4.12-2.51 1.28-.02 2.5.87 3.29.87.78 0 2.26-1.07 3.8-.91.65.03 2.47.26 3.64 1.98-.09.06-2.17 1.28-2.15 3.81.03 3.02 2.65 4.03 2.68 4.04-.03.07-.42 1.44-1.38 2.83M13 3.5c.73-.83 1.94-1.46 2.94-1.5.13 1.17-.34 2.35-1.04 3.19-.69.85-1.83 1.51-2.95 1.42-.15-1.15.41-2.35 1.05-3.11z" />
+                    </svg>
+                    <div className="text-left leading-none">
+                      <span className="block text-[8px] tracking-[0.02em] text-white/75">Download on the</span>
+                      <span className="block text-xs font-bold tracking-tight">App Store</span>
+                    </div>
+                  </a>
+                </div>
+
                 <button
                   type="button"
                   onClick={handleCopyCode}
                   aria-label="Copy first-order promo code SPINZO300"
-                  className="group inline-flex items-center gap-2.5 px-3.5 py-2 rounded-full bg-white shadow-[0_2px_10px_-2px_rgba(7,20,46,0.08),0_0_0_1px_rgba(15,82,255,0.16)] hover:shadow-[0_4px_14px_-2px_rgba(15,82,255,0.22),0_0_0_1px_rgba(15,82,255,0.32)] transition-all"
+                  className="group inline-flex items-center gap-2 px-3.5 py-2 rounded-full bg-white shadow-[0_2px_10px_-2px_rgba(20,10,38,0.08),0_0_0_1px_rgba(124,58,237,0.16)] hover:shadow-[0_4px_14px_-2px_rgba(124,58,237,0.22),0_0_0_1px_rgba(124,58,237,0.32)] transition-all"
                 >
                   <SparkleIcon size={15} weight="duotone" className="text-[#FFB324]" />
                   <span className="font-spec text-[11px] font-semibold uppercase tracking-[0.05em] text-[#3F4E6B]">
-                    FIRST-ORDER CODE:
+                    CODE:
                   </span>
-                  <span className="font-spec text-xs font-bold text-[#0F52FF]">
+                  <span className="font-spec text-xs font-bold text-[#7C3AED]">
                     {copied ? "COPIED!" : "SPINZO300"}
                   </span>
                   {copied ? (
                     <CheckIcon size={14} weight="bold" className="text-[#059669]" />
                   ) : (
-                    <CopyIcon size={14} className="text-[#64748B] group-hover:text-[#0F52FF]" />
+                    <CopyIcon size={14} className="text-[#64748B] group-hover:text-[#7C3AED]" />
                   )}
                 </button>
-
-                <a
-                  href={appDownloadUrl}
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  data-appsflyer-link="true"
-                  onClick={() => trackBookingConversion("Hero Download App Inline")}
-                  className="store-download-btn inline-flex items-center gap-1.5 text-[13px] font-bold text-[#08142C] hover:text-[#0F52FF] transition-colors"
-                >
-                  <DeviceMobileIcon size={17} weight="duotone" className="text-[#0F52FF]" />
-                  <span>Get SpinZo App (iOS &amp; Android) →</span>
-                </a>
               </div>
             </motion.div>
           </div>
@@ -533,9 +611,9 @@ export const HeroSection = () => {
           >
             <motion.div
               style={{ rotateX: cardRotateX, rotateY: cardRotateY }}
-              className="relative rounded-[34px] p-3 bg-white shadow-[0_28px_64px_-16px_rgba(7,20,46,0.22),0_0_0_1px_rgba(15,82,255,0.08)]"
+              className="relative rounded-[34px] p-3 bg-white shadow-[0_28px_64px_-16px_rgba(20,10,38,0.22),0_0_0_1px_rgba(124,58,237,0.08)]"
             >
-              <div className="relative aspect-[4/4.35] w-full rounded-[24px] overflow-hidden bg-[#EDF5FF]">
+              <div className="relative aspect-[4/4.35] w-full rounded-[24px] overflow-hidden bg-[#F3EEFF]">
                 <Image
                   src="/images/spinzo-doorstep-laundry-pickup-bangalore.jpg"
                   alt="Freshly laundered and steam-pressed cotton shirts on wooden hangers beside a structured canvas laundry bag at a sunlit South Bangalore apartment doorway"
@@ -544,15 +622,15 @@ export const HeroSection = () => {
                   sizes="42vw"
                   className="object-cover"
                 />
-                <div className="pointer-events-none absolute inset-x-0 bottom-0 h-24 bg-gradient-to-t from-[#07142E]/55 via-[#07142E]/10 to-transparent" />
+                <div className="pointer-events-none absolute inset-x-0 bottom-0 h-24 bg-gradient-to-t from-[#140A26]/55 via-[#140A26]/10 to-transparent" />
 
-                <div className="absolute inset-x-3.5 bottom-3.5 rounded-[18px] bg-white/94 backdrop-blur-md p-3.5 shadow-[0_12px_28px_-6px_rgba(7,20,46,0.24)] flex items-center justify-between gap-3">
+                <div className="absolute inset-x-3.5 bottom-3.5 rounded-[18px] bg-white/94 backdrop-blur-md p-3.5 shadow-[0_12px_28px_-6px_rgba(20,10,38,0.24)] flex items-center justify-between gap-3">
                   <div className="flex items-center gap-2.5">
-                    <span className="w-9 h-9 rounded-[12px] bg-[#0F52FF] text-white flex items-center justify-center shrink-0">
+                    <span className="w-9 h-9 rounded-[12px] bg-[#7C3AED] text-white flex items-center justify-center shrink-0">
                       <ScalesIcon size={19} weight="duotone" />
                     </span>
                     <div>
-                      <p className="text-xs font-extrabold text-[#08142C] leading-tight">
+                      <p className="text-xs font-extrabold text-[#160C28] leading-tight">
                         Weighed Live at Your Door
                       </p>
                       <p className="font-spec text-[10.5px] text-[#3F4E6B] mt-0.5">
@@ -570,7 +648,7 @@ export const HeroSection = () => {
               {/* Single Refined Floating Social Proof Pill */}
               <motion.div
                 style={{ x: badgeX, y: badgeY }}
-                className="flex items-center gap-2.5 absolute -top-4 -left-5 px-4 py-2.5 rounded-2xl bg-[#07142E] text-white shadow-[0_16px_32px_-8px_rgba(7,20,46,0.45),0_0_0_1px_rgba(255,255,255,0.12)]"
+                className="flex items-center gap-2.5 absolute -top-4 -left-5 px-4 py-2.5 rounded-2xl bg-[#140A26] text-white shadow-[0_16px_32px_-8px_rgba(20,10,38,0.45),0_0_0_1px_rgba(255,255,255,0.12)]"
               >
                 <span className="w-8 h-8 rounded-xl bg-[#FFB324]/18 text-[#FFB324] flex items-center justify-center">
                   <StarIcon size={18} weight="fill" />
@@ -591,7 +669,7 @@ export const HeroSection = () => {
       </div>
 
       {/* Embla Auto-Scroll Smooth Trust Marquee */}
-      <div className="relative z-10 border-y border-[#08142C]/8 bg-white/85 backdrop-blur-sm py-3 lg:py-3.5 overflow-hidden marquee-mask">
+      <div className="relative z-10 border-y border-[#160C28]/8 bg-white/85 backdrop-blur-sm py-3 lg:py-3.5 overflow-hidden marquee-mask">
         <div ref={emblaRef} className="overflow-hidden">
           <div className="flex">
             {[...TRUST_MARQUEE, ...TRUST_MARQUEE].map((item, idx) => (
@@ -599,7 +677,7 @@ export const HeroSection = () => {
                 key={`${item.label}-${idx}`}
                 className="shrink-0 grow-0 inline-flex items-center gap-4 lg:gap-5 px-4 lg:px-5 whitespace-nowrap"
               >
-                <span className="w-1.5 h-1.5 rounded-full bg-[#0F52FF]" />
+                <span className="w-1.5 h-1.5 rounded-full bg-[#7C3AED]" />
                 <span className={`text-xs sm:text-[13px] font-bold tracking-[-0.01em] ${item.accent}`}>
                   {item.label}
                 </span>

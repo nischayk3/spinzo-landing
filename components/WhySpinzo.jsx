@@ -21,7 +21,7 @@ const PROMISES = [
   },
   {
     icon: DropIcon,
-    accent: "text-[#38B6FF] bg-[#0F52FF]/25",
+    accent: "text-[#38B6FF] bg-[#7C3AED]/25",
     title: "Soft RO Water",
     desc: "Gentle on whites and darks. Zero Bangalore borewell stiffness.",
   },
@@ -47,7 +47,7 @@ export const WhySpinzo = () => {
       id="why-spinzo"
       className="py-8 sm:py-14 lg:py-20 px-4 sm:px-6 bg-[#FAF8F3]"
     >
-      <div className="relative max-w-7xl mx-auto rounded-[26px] sm:rounded-[36px] bg-[#07142E] text-white overflow-hidden shadow-[0_28px_64px_-16px_rgba(7,20,46,0.40)]">
+      <div className="relative max-w-7xl mx-auto rounded-[26px] sm:rounded-[36px] bg-[#140A26] text-white overflow-hidden shadow-[0_28px_64px_-16px_rgba(20,10,38,0.40)]">
         <HydroWaveCanvas
           variant="dark"
           className="absolute inset-0 w-full h-full opacity-80"

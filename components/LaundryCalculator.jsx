@@ -110,8 +110,8 @@ export const LaundryCalculator = ({ defaultArea = "koramangala" }) => {
   return (
     <section id="calculator" className="py-12 lg:py-20 bg-[#FAF8F3]">
       <div className="max-w-7xl mx-auto px-5 md:px-8">
-        <div className="rounded-[34px] bg-[#07142E] p-6 sm:p-10 lg:p-12 text-white shadow-[0_28px_64px_-16px_rgba(7,20,46,0.42)] relative overflow-hidden">
-          <div className="absolute -top-24 -right-24 w-80 h-80 rounded-full bg-[#0F52FF]/30 blur-3xl pointer-events-none" />
+        <div className="rounded-[34px] bg-[#140A26] p-6 sm:p-10 lg:p-12 text-white shadow-[0_28px_64px_-16px_rgba(20,10,38,0.42)] relative overflow-hidden">
+          <div className="absolute -top-24 -right-24 w-80 h-80 rounded-full bg-[#7C3AED]/30 blur-3xl pointer-events-none" />
           <div className="absolute -bottom-24 -left-24 w-72 h-72 rounded-full bg-[#10E5B2]/15 blur-3xl pointer-events-none" />
 
           <div className="relative z-10 grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-10 items-center">
@@ -144,7 +144,7 @@ export const LaundryCalculator = ({ defaultArea = "koramangala" }) => {
                     className="w-full appearance-none bg-white/10 hover:bg-white/15 border border-white/18 rounded-2xl pl-11 pr-10 py-3.5 text-sm sm:text-base font-bold text-white focus:outline-none focus:ring-2 focus:ring-[#10E5B2] transition-colors cursor-pointer"
                   >
                     {SERVICE_LOCATIONS.map((loc) => (
-                      <option key={loc.slug} value={loc.slug} className="text-[#08142C] bg-white">
+                      <option key={loc.slug} value={loc.slug} className="text-[#160C28] bg-white">
                         {loc.name} ({loc.pincode}) — Avg pickup {loc.pickupTime}
                       </option>
                     ))}
@@ -167,7 +167,7 @@ export const LaundryCalculator = ({ defaultArea = "koramangala" }) => {
                         onClick={() => handleServiceChange(svc)}
                         className={`text-left px-4 py-3 rounded-2xl border transition-all duration-200 cursor-pointer ${
                           active
-                            ? "bg-[#0F52FF] border-[#38B6FF] text-white shadow-[0_8px_20px_-4px_rgba(15,82,255,0.55)]"
+                            ? "bg-[#7C3AED] border-[#38B6FF] text-white shadow-[0_8px_20px_-4px_rgba(124,58,237,0.55)]"
                             : "bg-white/[0.05] border-white/12 text-white/90 hover:bg-white/10"
                         }`}
                       >
@@ -210,7 +210,7 @@ export const LaundryCalculator = ({ defaultArea = "koramangala" }) => {
 
             {/* Right Output Card */}
             <div className="lg:col-span-5">
-              <div className="bg-white text-[#08142C] rounded-[26px] p-6 sm:p-7 shadow-2xl">
+              <div className="bg-white text-[#160C28] rounded-[26px] p-6 sm:p-7 shadow-2xl">
                 <div className="flex flex-wrap items-center justify-between gap-2 pb-4 mb-5 border-b border-[#E4E8F0]">
                   <div className="flex items-center gap-2">
                     <span className="w-2.5 h-2.5 rounded-full bg-[#10E5B2]" />
@@ -218,7 +218,7 @@ export const LaundryCalculator = ({ defaultArea = "koramangala" }) => {
                       ACTIVE IN {selectedArea.name.toUpperCase()}
                     </span>
                   </div>
-                  <span className="inline-flex items-center gap-1 font-spec text-[11px] font-bold text-[#0F52FF] bg-[#EDF5FF] px-2.5 py-1 rounded-full">
+                  <span className="inline-flex items-center gap-1 font-spec text-[11px] font-bold text-[#7C3AED] bg-[#F3EEFF] px-2.5 py-1 rounded-full">
                     <Clock className="w-3.5 h-3.5" />
                     ~{selectedArea.pickupTime}
                   </span>
@@ -229,7 +229,7 @@ export const LaundryCalculator = ({ defaultArea = "koramangala" }) => {
                     <span>
                       {selectedService.name} ({qty} {selectedService.unit})
                     </span>
-                    <span className="font-bold text-[#08142C] tabular-nums">₹{subtotal}</span>
+                    <span className="font-bold text-[#160C28] tabular-nums">₹{subtotal}</span>
                   </div>
                   <div className="flex justify-between text-[#3F4E6B]">
                     <span>Doorstep Pickup &amp; Delivery</span>
@@ -237,21 +237,21 @@ export const LaundryCalculator = ({ defaultArea = "koramangala" }) => {
                   </div>
                   <div className="flex justify-between text-[#3F4E6B]">
                     <span>Turnaround</span>
-                    <span className="font-bold text-[#08142C]">{selectedService.turnaround}</span>
+                    <span className="font-bold text-[#160C28]">{selectedService.turnaround}</span>
                   </div>
                 </div>
 
-                <div className="rounded-2xl bg-[#EDF5FF] border border-[#0F52FF]/15 p-4 mb-5">
+                <div className="rounded-2xl bg-[#F3EEFF] border border-[#7C3AED]/15 p-4 mb-5">
                   <div className="flex items-baseline justify-between">
                     <span className="font-spec text-[11px] font-bold uppercase tracking-[0.06em] text-[#3F4E6B]">
                       ESTIMATED TOTAL
                     </span>
-                    <span className="text-3xl font-extrabold text-[#08142C] font-display tabular-nums">
+                    <span className="text-3xl font-extrabold text-[#160C28] font-display tabular-nums">
                       ₹{subtotal}
                     </span>
                   </div>
                   {promoDiscount > 0 && (
-                    <div className="flex items-center gap-1.5 text-xs font-bold text-[#0F52FF] mt-2">
+                    <div className="flex items-center gap-1.5 text-xs font-bold text-[#7C3AED] mt-2">
                       <Sparkles className="w-3.5 h-3.5 shrink-0 text-[#FFB324]" />
                       <span>
                         First order? Save up to ₹300 with <strong>SPINZO300</strong> (est. ₹{firstOrderTotal})

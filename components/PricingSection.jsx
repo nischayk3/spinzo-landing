@@ -109,7 +109,7 @@ export const PricingSection = () => {
   const webAppBase = useTrackedUrl("https://spinzo.in/?coupon=SPINZO300");
 
   return (
-    <section id="pricing" className="py-16 lg:py-24 bg-[#FAF8F3] text-[#08142C] overflow-hidden">
+    <section id="pricing" className="py-16 lg:py-24 bg-[#FAF8F3] text-[#160C28] overflow-hidden">
       <div className="max-w-7xl mx-auto px-4 sm:px-6 md:px-8">
         <motion.div
           initial={{ opacity: 0, y: 16 }}
@@ -118,12 +118,12 @@ export const PricingSection = () => {
           transition={{ duration: 0.5, ease: STUDIO_EASE }}
           className="text-center mb-12 max-w-3xl mx-auto"
         >
-          <span className="inline-block font-spec text-[11px] font-bold uppercase tracking-[0.08em] text-[#0F52FF] bg-[#EDF5FF] px-3.5 py-1.5 rounded-full mb-3.5">
+          <span className="inline-block font-spec text-[11px] font-bold uppercase tracking-[0.08em] text-[#7C3AED] bg-[#F3EEFF] px-3.5 py-1.5 rounded-full mb-3.5">
             100% TRANSPARENT PRICING
           </span>
-          <h2 className="text-3xl sm:text-4xl lg:text-[46px] font-extrabold tracking-[-0.035em] text-[#08142C] mb-3 font-display">
+          <h2 className="text-3xl sm:text-4xl lg:text-[46px] font-extrabold tracking-[-0.035em] text-[#160C28] mb-3 font-display">
             Honest rates.{" "}
-            <em className="font-editorial font-normal italic text-[#0F52FF]">
+            <em className="font-editorial font-normal italic text-[#7C3AED]">
               Zero
             </em>{" "}
             hidden charges.
@@ -138,7 +138,7 @@ export const PricingSection = () => {
           <span className="font-spec text-[10.5px] font-bold uppercase tracking-[0.08em] text-[#475569]">
             SWIPE ALL 6 RATE CARDS
           </span>
-          <span className="font-spec text-[10.5px] font-bold text-[#0F52FF]">
+          <span className="font-spec text-[10.5px] font-bold text-[#7C3AED]">
             1 / 6 →
           </span>
         </div>
@@ -153,30 +153,30 @@ export const PricingSection = () => {
               transition={{ duration: 0.45, delay: i * 0.05, ease: STUDIO_EASE }}
               className={`relative rounded-[28px] p-6 sm:p-7 transition-all duration-200 flex flex-col justify-between w-[82vw] sm:w-auto shrink-0 snap-start ${
                 plan.popular
-                  ? "bg-[#07142E] text-white shadow-[0_24px_56px_-14px_rgba(7,20,46,0.45)] border border-[#10E5B2]/30"
+                  ? "bg-[#140A26] text-white shadow-[0_24px_56px_-14px_rgba(20,10,38,0.45)] border border-[#10E5B2]/30"
                   : "spinzo-card spinzo-card-hover"
               }`}
             >
               <div>
                 {plan.popular && (
-                  <div className="absolute -top-3.5 left-6 bg-[#FFB324] text-[#08142C] font-spec text-[10.5px] font-extrabold px-3.5 py-1 rounded-full uppercase tracking-[0.06em] shadow-sm">
+                  <div className="absolute -top-3.5 left-6 bg-[#FFB324] text-[#160C28] font-spec text-[10.5px] font-extrabold px-3.5 py-1 rounded-full uppercase tracking-[0.06em] shadow-sm">
                     MOST POPULAR
                   </div>
                 )}
 
                 <div className="flex items-center justify-between gap-2 mb-3">
-                  <h3 className={`text-xl font-extrabold font-display ${plan.popular ? "text-white" : "text-[#08142C]"}`}>
+                  <h3 className={`text-xl font-extrabold font-display ${plan.popular ? "text-white" : "text-[#160C28]"}`}>
                     {plan.name}
                   </h3>
                   <div className={`w-10 h-10 rounded-xl flex items-center justify-center shrink-0 ${
-                    plan.popular ? "bg-[#0F52FF]/30 text-[#10E5B2]" : "bg-[#EDF5FF] text-[#0F52FF]"
+                    plan.popular ? "bg-[#7C3AED]/30 text-[#10E5B2]" : "bg-[#F3EEFF] text-[#7C3AED]"
                   }`}>
                     <plan.icon className="w-5 h-5" />
                   </div>
                 </div>
 
                 <div className="flex items-baseline gap-1.5 mb-3">
-                  <span className={`text-3xl sm:text-4xl font-extrabold font-display tabular-nums ${plan.popular ? "text-white" : "text-[#08142C]"}`}>
+                  <span className={`text-3xl sm:text-4xl font-extrabold font-display tabular-nums ${plan.popular ? "text-white" : "text-[#160C28]"}`}>
                     {plan.price}
                   </span>
                   <span className={`text-xs font-bold ${plan.popular ? "text-[#94A3B8]" : "text-[#64748B]"}`}>
@@ -186,7 +186,7 @@ export const PricingSection = () => {
 
                 <div className={`mb-5 pb-4 border-b ${plan.popular ? "border-white/12" : "border-[#E4E8F0]"}`}>
                   <span className={`inline-flex items-center gap-1.5 font-spec text-[11px] font-bold px-3 py-1 rounded-full ${
-                    plan.popular ? "bg-[#10E5B2]/15 text-[#10E5B2]" : "bg-[#EDF5FF] text-[#0F52FF]"
+                    plan.popular ? "bg-[#10E5B2]/15 text-[#10E5B2]" : "bg-[#F3EEFF] text-[#7C3AED]"
                   }`}>
                     {plan.turnaround}
                   </span>
@@ -216,7 +216,7 @@ export const PricingSection = () => {
                   className={`w-full inline-flex items-center justify-center gap-1.5 py-3 px-4 text-sm font-bold rounded-full transition-colors ${
                     plan.popular
                       ? "spinzo-btn-light"
-                      : "bg-[#EDF5FF] text-[#0F52FF] hover:bg-[#0F52FF] hover:text-white"
+                      : "bg-[#F3EEFF] text-[#7C3AED] hover:bg-[#7C3AED] hover:text-white"
                   }`}
                 >
                   Book {plan.name}
@@ -225,7 +225,7 @@ export const PricingSection = () => {
                 <Link
                   href={`/services/${plan.slug}`}
                   className={`block text-center text-xs font-bold transition-colors py-1 ${
-                    plan.popular ? "text-[#94A3B8] hover:text-[#10E5B2]" : "text-[#64748B] hover:text-[#0F52FF]"
+                    plan.popular ? "text-[#94A3B8] hover:text-[#10E5B2]" : "text-[#64748B] hover:text-[#7C3AED]"
                   }`}
                 >
                   See details →
@@ -242,7 +242,7 @@ export const PricingSection = () => {
           <div className="flex flex-wrap justify-center items-center gap-4">
             <Link
               href="/pricing"
-              className="inline-flex items-center gap-1.5 text-sm font-bold text-[#0F52FF] hover:underline"
+              className="inline-flex items-center gap-1.5 text-sm font-bold text-[#7C3AED] hover:underline"
             >
               Complete Itemized Rate Card
               <ArrowRight className="w-4 h-4" />
@@ -250,7 +250,7 @@ export const PricingSection = () => {
             <span className="text-[#CBD5E1]">·</span>
             <Link
               href="/laundry-charges-bangalore"
-              className="inline-flex items-center gap-1.5 text-sm font-bold text-[#08142C] hover:text-[#0F52FF] transition-colors"
+              className="inline-flex items-center gap-1.5 text-sm font-bold text-[#160C28] hover:text-[#7C3AED] transition-colors"
             >
               Compare Bangalore Laundry Charges
             </Link>

@@ -42,7 +42,7 @@ export default function ServiceAreasPage() {
   };
 
   return (
-    <div className="flex flex-col min-h-screen bg-[#FAF8F3] text-[#08142C]">
+    <div className="flex flex-col min-h-screen bg-[#FAF8F3] text-[#160C28]">
       <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(breadcrumbLd) }} />
       <Navbar />
 
@@ -51,13 +51,13 @@ export default function ServiceAreasPage() {
         <section className="pt-10 pb-12 sm:pt-14 sm:pb-16">
           <div className="max-w-7xl mx-auto px-5 md:px-8">
             <div className="max-w-3xl">
-              <span className="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-[#EDF5FF] text-[#0F52FF] font-spec text-[11px] font-bold uppercase tracking-[0.08em] mb-4">
+              <span className="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-[#F3EEFF] text-[#7C3AED] font-spec text-[11px] font-bold uppercase tracking-[0.08em] mb-4">
                 <span className="w-2 h-2 rounded-full bg-[#10E5B2]" />
                 20 SOUTH BENGALURU ZONES · SILK BOARD HUB
               </span>
-              <h1 className="text-4xl sm:text-5xl lg:text-[56px] font-extrabold tracking-[-0.035em] leading-[1.02] text-[#08142C] mb-5 font-display">
+              <h1 className="text-4xl sm:text-5xl lg:text-[56px] font-extrabold tracking-[-0.035em] leading-[1.02] text-[#160C28] mb-5 font-display">
                 Doorstep laundry across{" "}
-                <em className="font-editorial font-normal italic text-[#0F52FF]">
+                <em className="font-editorial font-normal italic text-[#7C3AED]">
                   20 neighborhoods.
                 </em>
               </h1>
@@ -74,10 +74,10 @@ export default function ServiceAreasPage() {
           <div className="max-w-7xl mx-auto px-5 md:px-8">
             <div className="flex flex-wrap items-end justify-between gap-4 mb-8">
               <div>
-                <p className="font-spec text-[11px] font-bold uppercase tracking-[0.08em] text-[#0F52FF] mb-1.5">
+                <p className="font-spec text-[11px] font-bold uppercase tracking-[0.08em] text-[#7C3AED] mb-1.5">
                   ACTIVE RIDER ROUTES
                 </p>
-                <h2 className="text-2xl sm:text-3xl font-extrabold tracking-[-0.03em] text-[#08142C] font-display">
+                <h2 className="text-2xl sm:text-3xl font-extrabold tracking-[-0.03em] text-[#160C28] font-display">
                   All 20 South Bangalore Service Areas
                 </h2>
               </div>
@@ -95,21 +95,21 @@ export default function ServiceAreasPage() {
                 >
                   <div>
                     <div className="flex items-center justify-between gap-2 mb-2.5">
-                      <span className="font-spec text-[10.5px] font-bold text-[#0F52FF] bg-[#EDF5FF] px-2.5 py-0.5 rounded-full">
+                      <span className="font-spec text-[10.5px] font-bold text-[#7C3AED] bg-[#F3EEFF] px-2.5 py-0.5 rounded-full">
                         {loc.pincode}
                       </span>
                       <span className="font-spec text-[10.5px] font-bold text-[#059669]">
                         {loc.pickupTime || '30-min'}
                       </span>
                     </div>
-                    <h3 className="text-lg font-extrabold text-[#08142C] group-hover:text-[#0F52FF] transition-colors font-display mb-1.5">
+                    <h3 className="text-lg font-extrabold text-[#160C28] group-hover:text-[#7C3AED] transition-colors font-display mb-1.5">
                       {loc.name}
                     </h3>
                     <p className="text-xs text-[#64748B] leading-relaxed">
                       {loc.nearby.slice(0, 3).join(' · ')}
                     </p>
                   </div>
-                  <div className="pt-3.5 mt-4 border-t border-[#E4E8F0] flex items-center justify-between text-xs font-bold text-[#08142C] group-hover:text-[#0F52FF]">
+                  <div className="pt-3.5 mt-4 border-t border-[#E4E8F0] flex items-center justify-between text-xs font-bold text-[#160C28] group-hover:text-[#7C3AED]">
                     <span>View local route</span>
                     <span>→</span>
                   </div>
@@ -120,15 +120,15 @@ export default function ServiceAreasPage() {
         </section>
 
         {/* Core Express Hubs & Dedicated Service Links */}
-        <section className="py-16 bg-[#EDF5FF] border-y border-[#08142C]/6">
+        <section className="py-16 bg-[#F3EEFF] border-y border-[#160C28]/6">
           <div className="max-w-7xl mx-auto px-5 md:px-8">
             <div className="max-w-2xl mb-10">
-              <span className="font-spec text-[11px] font-bold uppercase tracking-[0.08em] text-[#0F52FF] mb-2 block">
+              <span className="font-spec text-[11px] font-bold uppercase tracking-[0.08em] text-[#7C3AED] mb-2 block">
                 DIRECT SERVICE MATRIX
               </span>
-              <h2 className="text-3xl sm:text-4xl font-extrabold tracking-[-0.03em] text-[#08142C] mb-3 font-display">
+              <h2 className="text-3xl sm:text-4xl font-extrabold tracking-[-0.03em] text-[#160C28] mb-3 font-display">
                 Express Hubs by{" "}
-                <em className="font-editorial font-normal italic text-[#0F52FF]">
+                <em className="font-editorial font-normal italic text-[#7C3AED]">
                   Neighborhood
                 </em>
               </h2>
@@ -141,10 +141,10 @@ export default function ServiceAreasPage() {
               {SERVICE_LOCATIONS.filter(l => CORE_SERVICE_AREAS.includes(l.slug)).map((loc) => (
                 <div key={loc.slug} className="spinzo-card rounded-[26px] p-6">
                   <div className="flex items-center justify-between gap-2 pb-3.5 mb-4 border-b border-[#E4E8F0]">
-                    <h3 className="font-extrabold text-[#08142C] font-display text-lg">
+                    <h3 className="font-extrabold text-[#160C28] font-display text-lg">
                       {loc.name}
                     </h3>
-                    <span className="font-spec text-[11px] font-bold text-[#0F52FF] bg-[#EDF5FF] px-2.5 py-1 rounded-full">
+                    <span className="font-spec text-[11px] font-bold text-[#7C3AED] bg-[#F3EEFF] px-2.5 py-1 rounded-full">
                       {loc.pickupTime || '30-min'}
                     </span>
                   </div>
@@ -153,7 +153,7 @@ export default function ServiceAreasPage() {
                       <Link
                         key={s.slug}
                         href={`/locations/${loc.slug}/${s.slug}`}
-                        className="flex items-center justify-between text-[#3F4E6B] hover:text-[#0F52FF] font-medium transition-colors py-0.5"
+                        className="flex items-center justify-between text-[#3F4E6B] hover:text-[#7C3AED] font-medium transition-colors py-0.5"
                       >
                         <span>{s.shortName || s.name} in {loc.name}</span>
                         <span className="text-xs opacity-60">→</span>
@@ -161,7 +161,7 @@ export default function ServiceAreasPage() {
                     ))}
                     <Link
                       href={`/locations/${loc.slug}`}
-                      className="inline-flex items-center gap-1 text-[#0F52FF] font-bold pt-2 text-xs hover:underline"
+                      className="inline-flex items-center gap-1 text-[#7C3AED] font-bold pt-2 text-xs hover:underline"
                     >
                       View all {loc.name} services →
                     </Link>
@@ -177,12 +177,12 @@ export default function ServiceAreasPage() {
 
         {/* Expansion Request Banner */}
         <section className="py-10 px-5 md:px-8">
-          <div className="max-w-7xl mx-auto rounded-[32px] bg-white p-8 sm:p-12 shadow-[0_16px_40px_-12px_rgba(7,20,46,0.10),0_0_0_1px_rgba(15,82,255,0.08)] flex flex-col lg:flex-row lg:items-center justify-between gap-6">
+          <div className="max-w-7xl mx-auto rounded-[32px] bg-white p-8 sm:p-12 shadow-[0_16px_40px_-12px_rgba(20,10,38,0.10),0_0_0_1px_rgba(124,58,237,0.08)] flex flex-col lg:flex-row lg:items-center justify-between gap-6">
             <div className="max-w-2xl">
-              <span className="font-spec text-[11px] font-bold uppercase tracking-[0.08em] text-[#0F52FF] mb-2 block">
+              <span className="font-spec text-[11px] font-bold uppercase tracking-[0.08em] text-[#7C3AED] mb-2 block">
                 EXPANDING FAST ACROSS BENGALURU
               </span>
-              <h2 className="text-2xl sm:text-3xl font-extrabold text-[#08142C] mb-2 font-display">
+              <h2 className="text-2xl sm:text-3xl font-extrabold text-[#160C28] mb-2 font-display">
                 Don&apos;t see your apartment or pin code?
               </h2>
               <p className="text-sm sm:text-base text-[#3F4E6B] leading-relaxed">

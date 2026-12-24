@@ -108,7 +108,7 @@ export default function IroningPricesPage() {
       <main>
         <section className="pt-12 pb-12 md:pt-16 md:pb-16 bg-[#FAF8F3] border-b border-[#E4E0D8]">
           <div className="max-w-4xl mx-auto px-5 md:px-8">
-            <span className="font-spec text-xs font-semibold uppercase tracking-[0.12em] text-[#0F52FF] mb-3 block">
+            <span className="font-spec text-xs font-semibold uppercase tracking-[0.12em] text-[#7C3AED] mb-3 block">
               STEAM IRONING RATE CARD · BENGALURU
             </span>
             <h1 className="text-4xl md:text-5xl font-bold tracking-[-0.03em] text-[#141316] mb-4 font-display">
@@ -136,7 +136,7 @@ export default function IroningPricesPage() {
               href="https://spinzo.in/?service=steam-ironing&coupon=SPINZO300"
               planName="Ironing Prices Hero Web"
               extra={{ service: "steam-ironing" }}
-              className="inline-flex items-center gap-2 px-6 py-3.5 rounded-lg bg-[#0F52FF] hover:bg-[#0B3FD2] text-white font-semibold text-sm transition-colors"
+              className="inline-flex items-center gap-2 px-6 py-3.5 rounded-lg bg-[#7C3AED] hover:bg-[#6D28D9] text-white font-semibold text-sm transition-colors"
             >
               Schedule Steam Ironing Pickup →
             </BookingCTA>
@@ -156,7 +156,7 @@ export default function IroningPricesPage() {
                 <thead>
                   <tr className="bg-[#EFECE4] border-b border-[#D6D1C7] font-spec text-xs uppercase">
                     <th className="py-3.5 px-5 text-left font-bold text-[#141316]">Garment Category</th>
-                    <th className="py-3.5 px-5 text-left font-bold text-[#0F52FF]">SpinZo Steam Press</th>
+                    <th className="py-3.5 px-5 text-left font-bold text-[#7C3AED]">SpinZo Steam Press</th>
                     <th className="py-3.5 px-5 text-left font-bold text-[#57534E]">Corner Coal Shop</th>
                     <th className="py-3.5 px-5 text-left font-bold text-[#141316]">Turnaround</th>
                   </tr>
@@ -165,7 +165,7 @@ export default function IroningPricesPage() {
                   {IRONING_RATES.map((r) => (
                     <tr key={r.garment}>
                       <td className="py-3.5 px-5 font-semibold text-[#141316]">{r.garment}</td>
-                      <td className="py-3.5 px-5 font-spec font-bold text-[#0F52FF]">{r.ourRate}</td>
+                      <td className="py-3.5 px-5 font-spec font-bold text-[#7C3AED]">{r.ourRate}</td>
                       <td className="py-3.5 px-5 text-[#57534E]">{r.localRate}</td>
                       <td className="py-3.5 px-5 font-spec text-xs text-[#57534E]">{r.turnaround}</td>
                     </tr>
@@ -174,7 +174,7 @@ export default function IroningPricesPage() {
               </table>
             </div>
             <div className="mt-6">
-              <Link href="/pricing" className="text-sm font-semibold text-[#0F52FF] hover:underline">
+              <Link href="/pricing" className="text-sm font-semibold text-[#7C3AED] hover:underline">
                 View Full Per-Kg Wash &amp; Fold and Wash &amp; Iron Rate Card →
               </Link>
             </div>

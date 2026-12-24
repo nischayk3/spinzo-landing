@@ -63,18 +63,18 @@ export const TurnaroundModes = () => {
   return (
     <section
       id="speed"
-      className="py-12 lg:py-24 bg-[#EDF5FF] text-[#08142C] relative overflow-hidden"
+      className="py-12 lg:py-24 bg-[#F3EEFF] text-[#160C28] relative overflow-hidden"
     >
       <div className="max-w-7xl mx-auto px-4 sm:px-6 md:px-8 relative z-10">
         {/* Centered Header + Spring-Gliding Pickup Window Selector */}
         <div className="max-w-3xl mx-auto text-center mb-7 sm:mb-12">
-          <span className="inline-flex items-center gap-1.5 px-3.5 py-1 rounded-full bg-white text-[#0F52FF] font-spec text-[10.5px] sm:text-[11px] font-bold uppercase tracking-[0.08em] shadow-[0_2px_10px_-2px_rgba(15,82,255,0.12)] mb-3.5">
+          <span className="inline-flex items-center gap-1.5 px-3.5 py-1 rounded-full bg-white text-[#7C3AED] font-spec text-[10.5px] sm:text-[11px] font-bold uppercase tracking-[0.08em] shadow-[0_2px_10px_-2px_rgba(124,58,237,0.12)] mb-3.5">
             <ClockIcon size={14} weight="fill" />
             ON YOUR SCHEDULE
           </span>
-          <h2 className="text-[28px] sm:text-4xl lg:text-[48px] font-extrabold tracking-[-0.035em] leading-[1.04] text-[#08142C] font-display mb-3 lg:mb-4">
+          <h2 className="text-[28px] sm:text-4xl lg:text-[48px] font-extrabold tracking-[-0.035em] leading-[1.04] text-[#160C28] font-display mb-3 lg:mb-4">
             Back in{" "}
-            <em className="font-editorial font-normal italic text-[#0F52FF]">
+            <em className="font-editorial font-normal italic text-[#7C3AED]">
               hours,
             </em>{" "}
             not four rainy days.
@@ -84,7 +84,7 @@ export const TurnaroundModes = () => {
           </p>
 
           {/* Spring-Gliding Pickup Slot Switcher (Crisp 1-Row 3-Col Grid on Mobile, Pill on Desktop) */}
-          <div className="grid grid-cols-3 w-full max-w-md mx-auto sm:inline-flex sm:w-auto sm:max-w-none gap-1 p-1 sm:p-1.5 rounded-2xl sm:rounded-full bg-white shadow-[0_8px_24px_-6px_rgba(7,20,46,0.10),0_0_0_1px_rgba(15,82,255,0.08)]">
+          <div className="grid grid-cols-3 w-full max-w-md mx-auto sm:inline-flex sm:w-auto sm:max-w-none gap-1 p-1 sm:p-1.5 rounded-2xl sm:rounded-full bg-white shadow-[0_8px_24px_-6px_rgba(20,10,38,0.10),0_0_0_1px_rgba(124,58,237,0.08)]">
             {Object.entries(DISPATCH_WINDOWS).map(([key, item]) => {
               const isActive = slot === key;
               const Icon = item.icon;
@@ -94,20 +94,20 @@ export const TurnaroundModes = () => {
                   type="button"
                   onClick={() => setSlot(key)}
                   className={`relative px-2 py-2 sm:px-5 sm:py-2.5 rounded-xl sm:rounded-full text-[11px] sm:text-[13.5px] font-bold transition-colors flex flex-col sm:flex-row items-center justify-center gap-0.5 sm:gap-1.5 ${
-                    isActive ? "text-white" : "text-[#3F4E6B] hover:text-[#08142C]"
+                    isActive ? "text-white" : "text-[#3F4E6B] hover:text-[#160C28]"
                   }`}
                 >
                   {isActive && (
                     <motion.span
                       layoutId="dispatch-slot-pill"
                       transition={SPRING_SNAPPY}
-                      className="absolute inset-0 rounded-xl sm:rounded-full bg-[#08142C] shadow-sm"
+                      className="absolute inset-0 rounded-xl sm:rounded-full bg-[#160C28] shadow-sm"
                     />
                   )}
                   <Icon
                     size={15}
                     weight="duotone"
-                    className={`relative z-10 ${isActive ? "text-[#10E5B2]" : "text-[#0F52FF]"}`}
+                    className={`relative z-10 ${isActive ? "text-[#10E5B2]" : "text-[#7C3AED]"}`}
                   />
                   <span className="relative z-10 leading-tight">{item.label}</span>
                 </button>
@@ -121,7 +121,7 @@ export const TurnaroundModes = () => {
           <span className="font-spec text-[10.5px] font-bold uppercase tracking-[0.08em] text-[#475569]">
             SWIPE TO COMPARE EXPRESS &amp; STANDARD
           </span>
-          <span className="font-spec text-[10.5px] font-bold text-[#0F52FF]">
+          <span className="font-spec text-[10.5px] font-bold text-[#7C3AED]">
             2 MODES →
           </span>
         </div>
@@ -129,7 +129,7 @@ export const TurnaroundModes = () => {
         {/* Two Contrasting High-Craft Speed Cards (Horizontal snap-scroll on Mobile/Tablet, 2-col Grid on Desktop) */}
         <div className="flex lg:grid lg:grid-cols-2 overflow-x-auto lg:overflow-visible snap-x snap-mandatory scroll-px-4 gap-4 sm:gap-6 lg:gap-8 -mx-4 px-4 sm:-mx-6 sm:px-6 lg:mx-0 lg:px-0 pb-4 lg:pb-0 no-scrollbar">
           {/* Card 1: Vibrant Electric Hydro Cobalt Express Card */}
-          <div className="relative rounded-[26px] lg:rounded-[32px] bg-[#0B42DC] bg-gradient-to-br from-[#0F52FF] via-[#0B42DC] to-[#002FB0] text-white p-5 sm:p-8 lg:p-9 overflow-hidden shadow-[0_28px_60px_-14px_rgba(15,82,255,0.45)] flex flex-col justify-between w-[84vw] sm:w-[68vw] lg:w-auto shrink-0 snap-start">
+          <div className="relative rounded-[26px] lg:rounded-[32px] bg-[#6D28D9] bg-gradient-to-br from-[#7C3AED] via-[#6D28D9] to-[#4C1D95] text-white p-5 sm:p-8 lg:p-9 overflow-hidden shadow-[0_28px_60px_-14px_rgba(124,58,237,0.45)] flex flex-col justify-between w-[84vw] sm:w-[68vw] lg:w-auto shrink-0 snap-start">
             <HydroWaveCanvas
               variant="cobalt"
               className="absolute inset-0 w-full h-full opacity-75"
@@ -137,7 +137,7 @@ export const TurnaroundModes = () => {
 
             <div className="relative z-10">
               <div className="flex flex-wrap items-center justify-between gap-2 mb-6">
-                <span className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-[#FFB324] text-[#08142C] font-spec text-[11px] font-extrabold uppercase tracking-[0.05em]">
+                <span className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-[#FFB324] text-[#160C28] font-spec text-[11px] font-extrabold uppercase tracking-[0.05em]">
                   <LightningIcon size={14} weight="fill" />
                   FASTEST · EXPRESS
                 </span>
@@ -207,12 +207,12 @@ export const TurnaroundModes = () => {
                 <span className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-[#D1FAE5] text-[#064E3B] font-spec text-[11px] font-extrabold uppercase tracking-[0.05em]">
                   EVERYDAY CADENCE
                 </span>
-                <span className="font-spec text-xs font-bold bg-[#EDF5FF] text-[#0F52FF] px-3 py-1 rounded-full">
+                <span className="font-spec text-xs font-bold bg-[#F3EEFF] text-[#7C3AED] px-3 py-1 rounded-full">
                   Pickup: {active.pickupTime}
                 </span>
               </div>
 
-              <h3 className="text-2xl sm:text-[32px] font-extrabold font-display tracking-[-0.03em] text-[#08142C] leading-tight mb-2">
+              <h3 className="text-2xl sm:text-[32px] font-extrabold font-display tracking-[-0.03em] text-[#160C28] leading-tight mb-2">
                 12 to 24 Hr Standard Care
               </h3>
               <AnimatePresence mode="wait">
@@ -223,7 +223,7 @@ export const TurnaroundModes = () => {
                   exit={{ opacity: 0, y: -4 }}
                   transition={{ duration: 0.2, ease: STUDIO_EASE }}
                 >
-                  <p className="inline-block font-spec text-xs font-bold text-[#0F52FF] mb-4">
+                  <p className="inline-block font-spec text-xs font-bold text-[#7C3AED] mb-4">
                     RETURN ESTIMATE: {active.standardReturn.toUpperCase()}
                   </p>
                   <p className="text-[15px] text-[#3F4E6B] leading-[1.6] mb-6">
@@ -232,17 +232,17 @@ export const TurnaroundModes = () => {
                 </motion.div>
               </AnimatePresence>
 
-              <ul className="space-y-2.5 mb-8 text-sm font-medium text-[#08142C]">
+              <ul className="space-y-2.5 mb-8 text-sm font-medium text-[#160C28]">
                 <li className="flex items-center gap-2">
-                  <CheckCircleIcon size={18} weight="fill" className="text-[#0F52FF] shrink-0" />
+                  <CheckCircleIcon size={18} weight="fill" className="text-[#7C3AED] shrink-0" />
                   <span>Wash &amp; Fold, Wash &amp; Steam Iron, or Pressing Only</span>
                 </li>
                 <li className="flex items-center gap-2">
-                  <CheckCircleIcon size={18} weight="fill" className="text-[#0F52FF] shrink-0" />
+                  <CheckCircleIcon size={18} weight="fill" className="text-[#7C3AED] shrink-0" />
                   <span>Pay per order via UPI or card — zero wallet lock-in</span>
                 </li>
                 <li className="flex items-center gap-2">
-                  <CheckCircleIcon size={18} weight="fill" className="text-[#0F52FF] shrink-0" />
+                  <CheckCircleIcon size={18} weight="fill" className="text-[#7C3AED] shrink-0" />
                   <span>2x garment protection on every sealed bag</span>
                 </li>
               </ul>
@@ -263,7 +263,7 @@ export const TurnaroundModes = () => {
               </a>
               <Link
                 href="/pricing"
-                className="text-xs font-bold text-[#3F4E6B] hover:text-[#0F52FF] transition-colors"
+                className="text-xs font-bold text-[#3F4E6B] hover:text-[#7C3AED] transition-colors"
               >
                 Full rate card →
               </Link>
