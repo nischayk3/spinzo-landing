@@ -6,22 +6,22 @@
   --font-serif: var(--font-instrument), Georgia, serif;
   --font-mono: var(--font-jb-mono), ui-monospace, SFMono-Regular, Menlo, monospace;
 
-  /* Sunlit Linen & Pure Hydro Cobalt Palette */
+  /* Sunlit Cream, Deep Obsidian & SpinZo Violet Palette */
   --color-primary: #7C3AED;
   --color-secondary: #5B21B6;
   --color-cta: #7C3AED;
   --color-background: #FAF8F3;
   --color-surface: #FFFFFF;
-  --color-surface-muted: #F1EFE8;
+  --color-surface-muted: #F2EFE7;
   --color-sky-wash: #F3EEFF;
-  --color-midnight: #140A26;
+  --color-midnight: #120822;
   --color-mint: #10E5B2;
   --color-mint-deep: #064E3B;
   --color-sunburst: #FFB324;
   --color-text: #160C28;
-  --color-graphite: #3F4E6B;
-  --color-stone: #64748B;
-  --color-rule: #E4E8F0;
+  --color-graphite: #4A4252;
+  --color-stone: #78717E;
+  --color-rule: #E8E3D9;
   --color-signal: #059669;
 
   --color-border: hsl(var(--border));
@@ -39,24 +39,24 @@
 @layer base {
   :root {
     --background: 43 38% 97%;
-    --foreground: 220 69% 10%;
+    --foreground: 263 54% 10%;
 
-    --primary: 223 100% 53%;
+    --primary: 262 83% 58%;
     --primary-foreground: 0 0% 100%;
-    --secondary: 224 100% 42%;
+    --secondary: 263 70% 42%;
     --secondary-foreground: 0 0% 100%;
     --accent: 165 87% 48%;
-    --accent-foreground: 220 69% 10%;
+    --accent-foreground: 263 54% 10%;
 
     --destructive: 0 84.2% 60.2%;
     --destructive-foreground: 0 0% 98%;
-    --border: 220 26% 90%;
-    --input: 220 26% 90%;
-    --ring: 223 100% 53%;
+    --border: 40 24% 88%;
+    --input: 40 24% 88%;
+    --ring: 262 83% 58%;
     --radius: 1rem;
 
-    /* Hue-tinted Cobalt shadow base (Josh Comeau method — zero muddy black shadows) */
-    --shadow-hue: 266deg 58% 18%;
+    /* Hue-tinted Plum-Obsidian shadow base */
+    --shadow-hue: 266deg 58% 14%;
   }
 
   * {
@@ -117,59 +117,40 @@
     0 20px 40px -8px rgba(124, 58, 237, 0.12);
 }
 
-/* Tactile Diamorphic Primary SpinZo Violet CTA */
+/* Flat Architectural SpinZo Violet CTA (Matte-Tactile, Zero Blue Mud) */
 .spinzo-btn-primary {
   position: relative;
   overflow: hidden;
-  background: linear-gradient(180deg, #9333EA 0%, #7C3AED 55%, #6D28D9 100%);
-  color: #FFFFFF;
+  background: #7C3AED;
+  color: #FAF8F3;
   box-shadow:
-    inset 0 1.5px 0.5px rgba(255, 255, 255, 0.36),
-    inset 0 -2px 3px rgba(36, 10, 82, 0.32),
-    0 0 0 1px #5B21B6,
-    0 10px 24px -6px rgba(124, 58, 237, 0.52),
-    0 2px 5px -1px rgba(20, 10, 38, 0.22);
+    inset 0 1px 0 rgba(255, 255, 255, 0.22),
+    0 10px 26px -6px rgba(124, 58, 237, 0.48),
+    0 2px 5px -1px rgba(18, 8, 34, 0.20);
   transition: transform 180ms cubic-bezier(0.22, 1, 0.36, 1),
-    box-shadow 180ms cubic-bezier(0.22, 1, 0.36, 1),
-    filter 180ms ease;
-}
-
-.spinzo-btn-primary::after {
-  content: "";
-  position: absolute;
-  inset: 0;
-  background: linear-gradient(110deg, transparent 25%, rgba(255, 255, 255, 0.22) 50%, transparent 75%);
-  transform: translateX(-110%);
-  animation: spinzo-sheen 4.4s cubic-bezier(0.22, 1, 0.36, 1) infinite;
-  pointer-events: none;
-}
-
-@keyframes spinzo-sheen {
-  0%, 64% { transform: translateX(-110%); }
-  100% { transform: translateX(110%); }
+    background-color 180ms ease,
+    box-shadow 180ms cubic-bezier(0.22, 1, 0.36, 1);
 }
 
 .spinzo-btn-primary:hover {
+  background: #8B5CF6;
   transform: translateY(-2px);
-  filter: brightness(1.04);
   box-shadow:
-    inset 0 1.5px 0.5px rgba(255, 255, 255, 0.42),
-    inset 0 -2px 3px rgba(36, 10, 82, 0.32),
-    0 0 0 1px #5B21B6,
-    0 14px 30px -6px rgba(124, 58, 237, 0.58),
-    0 4px 8px -1px rgba(20, 10, 38, 0.24);
+    inset 0 1px 0 rgba(255, 255, 255, 0.28),
+    0 14px 32px -6px rgba(124, 58, 237, 0.56),
+    0 4px 8px -1px rgba(18, 8, 34, 0.22);
 }
 
 .spinzo-btn-primary:active {
   transform: translateY(1px) scale(0.985);
 }
 
-/* Tactile Glossy White CTA for Dark / Cobalt Surfaces */
+/* Tactile Warm Cream CTA for Deep Obsidian Surfaces */
 .spinzo-btn-light {
-  background: linear-gradient(180deg, #FFFFFF 0%, #F4F7FF 100%);
-  color: #140A26;
+  background: #FAF8F3;
+  color: #120822;
   box-shadow:
-    inset 0 1.5px 0.5px rgba(255, 255, 255, 1),
+    inset 0 1px 0 rgba(255, 255, 255, 1),
     inset 0 -2px 3px rgba(124, 58, 237, 0.08),
     0 0 0 1px rgba(255, 255, 255, 0.8),
     0 10px 26px -6px rgba(20, 10, 38, 0.34);

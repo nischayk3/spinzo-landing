@@ -52,13 +52,18 @@ export const Navbar = () => {
     setMobileOpen(false);
   };
 
+  const isHome = pathname === "/";
+  const isMobileGhost = isHome && !scrolled && !mobileOpen;
+
   return (
     <>
       <header className="fixed top-0 left-0 right-0 z-50 px-4 sm:px-6 pt-2 lg:pt-3 pointer-events-none">
         <div
           className={`pointer-events-auto max-w-7xl mx-auto transition-all duration-300 ease-out rounded-full ${
             scrolled || mobileOpen
-              ? "bg-white/90 backdrop-blur-xl shadow-[0_8px_32px_-8px_rgba(20,10,38,0.14),0_0_0_1px_rgba(124,58,237,0.10)] px-3 sm:px-5 h-14 lg:h-15"
+              ? "bg-white/92 backdrop-blur-xl shadow-[0_8px_32px_-8px_rgba(20,10,38,0.14),0_0_0_1px_rgba(124,58,237,0.10)] px-3 sm:px-5 h-14 lg:h-15"
+              : isMobileGhost
+              ? "bg-transparent lg:bg-white/75 lg:backdrop-blur-md lg:shadow-[0_2px_12px_-4px_rgba(20,10,38,0.06),0_0_0_1px_rgba(22,12,40,0.06)] px-1 sm:px-6 h-14 lg:h-16"
               : "bg-white/75 backdrop-blur-md shadow-[0_2px_12px_-4px_rgba(20,10,38,0.06),0_0_0_1px_rgba(22,12,40,0.06)] px-3.5 sm:px-6 h-14 lg:h-16"
           } flex items-center justify-between`}
         >
@@ -68,7 +73,7 @@ export const Navbar = () => {
             onClick={handleBrandClick}
             className="inline-flex items-center gap-2.5 select-none group focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#7C3AED] rounded-full pr-2"
           >
-            <span className="relative w-9 h-9 rounded-xl overflow-hidden shadow-[0_4px_12px_-2px_rgba(22,12,40,0.16)] transition-transform duration-300 group-hover:scale-105 shrink-0">
+            <span className="relative w-8 h-8 lg:w-9 lg:h-9 rounded-xl overflow-hidden shadow-[0_4px_12px_-2px_rgba(18,8,34,0.22)] transition-transform duration-300 group-hover:scale-105 shrink-0">
               <Image
                 src="/SpinZo.png"
                 alt="SpinZo logo"
@@ -78,7 +83,11 @@ export const Navbar = () => {
               />
             </span>
             <div className="flex items-baseline gap-2">
-              <span className="font-extrabold text-[21px] tracking-[-0.04em] text-[#160C28] font-display">
+              <span
+                className={`font-extrabold text-[20px] lg:text-[21px] tracking-[-0.04em] font-display transition-colors ${
+                  isMobileGhost ? "text-[#FAF8F3] lg:text-[#160C28]" : "text-[#160C28]"
+                }`}
+              >
                 SpinZo
               </span>
               <span className="hidden sm:inline-flex items-center gap-1 font-spec text-[10px] font-semibold uppercase tracking-[0.1em] text-[#7C3AED] bg-[#F3EEFF] px-2 py-0.5 rounded-full">
@@ -145,35 +154,57 @@ export const Navbar = () => {
             </a>
           </div>
 
-          {/* Mobile Controls (Compact sticky Book CTA + Phone + Menu) */}
-          <div className="lg:hidden flex items-center gap-1.5">
-            <a
-              href={webAppUrl}
-              target="_blank"
-              rel="noopener noreferrer"
-              onClick={() => trackBookingConversion("Schedule Pickup Navbar Mobile")}
-              className="spinzo-btn-primary inline-flex items-center gap-1 px-3.5 py-2 text-xs font-bold rounded-full whitespace-nowrap"
-            >
-              <span>Book</span>
-              <ArrowUpRightIcon size={13} weight="bold" />
-            </a>
-            <a
-              href="tel:+917676878832"
-              onClick={() => trackPhoneClick("navbar_mobile")}
-              className="w-10 h-10 rounded-full bg-[#F3EEFF] text-[#7C3AED] flex items-center justify-center hover:bg-[#7C3AED] hover:text-white transition-colors"
-              aria-label="Call SpinZo"
-            >
-              <PhoneIcon size={17} weight="duotone" />
-            </a>
-            <button
-              type="button"
-              className="w-10 h-10 rounded-full bg-[#160C28] text-white flex items-center justify-center"
-              onClick={() => setMobileOpen(!mobileOpen)}
-              aria-label="Toggle navigation menu"
-              aria-expanded={mobileOpen}
-            >
-              {mobileOpen ? <XIcon size={18} weight="bold" /> : <ListIcon size={18} weight="bold" />}
-            </button>
+          {/* Mobile Controls: Ghost Architectural on Home Top, Crisp Pill on Scroll */}
+          <div className="lg:hidden flex items-center gap-2">
+            {isMobileGhost ? (
+              <>
+                <Link
+                  href="/pricing"
+                  className="px-2.5 py-1.5 text-[13px] font-semibold text-[#FAF8F3]/90 hover:text-white transition-colors"
+                >
+                  Pricing
+                </Link>
+                <button
+                  type="button"
+                  className="w-10 h-10 rounded-full text-[#FAF8F3] hover:bg-white/10 flex items-center justify-center transition-colors"
+                  onClick={() => setMobileOpen(!mobileOpen)}
+                  aria-label="Toggle navigation menu"
+                  aria-expanded={mobileOpen}
+                >
+                  <ListIcon size={22} weight="bold" />
+                </button>
+              </>
+            ) : (
+              <>
+                <a
+                  href={webAppUrl}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  onClick={() => trackBookingConversion("Schedule Pickup Navbar Mobile")}
+                  className="spinzo-btn-primary inline-flex items-center gap-1 px-3.5 py-2 text-xs font-bold rounded-full whitespace-nowrap"
+                >
+                  <span>Book</span>
+                  <ArrowUpRightIcon size={13} weight="bold" />
+                </a>
+                <a
+                  href="tel:+917676878832"
+                  onClick={() => trackPhoneClick("navbar_mobile")}
+                  className="w-10 h-10 rounded-full bg-[#F3EEFF] text-[#7C3AED] flex items-center justify-center hover:bg-[#7C3AED] hover:text-white transition-colors"
+                  aria-label="Call SpinZo"
+                >
+                  <PhoneIcon size={17} weight="duotone" />
+                </a>
+                <button
+                  type="button"
+                  className="w-10 h-10 rounded-full bg-[#160C28] text-white flex items-center justify-center"
+                  onClick={() => setMobileOpen(!mobileOpen)}
+                  aria-label="Toggle navigation menu"
+                  aria-expanded={mobileOpen}
+                >
+                  {mobileOpen ? <XIcon size={18} weight="bold" /> : <ListIcon size={18} weight="bold" />}
+                </button>
+              </>
+            )}
           </div>
         </div>
 
@@ -236,8 +267,8 @@ export const Navbar = () => {
         </AnimatePresence>
       </header>
 
-      {/* Fixed header spacer across all routes */}
-      <div className="h-[68px] sm:h-20 lg:h-22" />
+      {/* Fixed header spacer (hidden on mobile homepage so full-bleed Hero starts at y=0) */}
+      <div className={isHome ? "hidden lg:block lg:h-22" : "h-[68px] sm:h-20 lg:h-22"} />
     </>
   );
 };
