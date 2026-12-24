@@ -85,19 +85,28 @@ export const HowItWorks = () => {
             </p>
           </div>
 
-          {/* Right Column (7 cols): Scroll-Linked Tactile Sticky Card Stack */}
-          <div className="lg:col-span-7 space-y-5">
-            {CUSTODY_STAGES.map((stage, idx) => {
-              const Icon = stage.icon;
-              return (
-                <motion.article
-                  key={stage.step}
-                  initial={{ opacity: 0, y: 24 }}
-                  whileInView={{ opacity: 1, y: 0 }}
-                  viewport={{ once: true, amount: 0.25 }}
-                  transition={{ duration: 0.6, delay: idx * 0.05, ease: STUDIO_EASE }}
-                  className={`lg:sticky ${stage.stickyTop} ${stage.cardBg} rounded-[28px] p-6 sm:p-8 shadow-[0_18px_44px_-12px_rgba(7,20,46,0.12),0_0_0_1px_rgba(8,20,44,0.07)]`}
-                >
+          {/* Right Column (7 cols): Horizontal Snap Rail on Mobile/Tablet, Sticky Card Stack on Desktop */}
+          <div className="lg:col-span-7">
+            <div className="flex lg:hidden items-center justify-between mb-3 px-1">
+              <span className="font-spec text-[10.5px] font-bold uppercase tracking-[0.08em] text-[#475569]">
+                SWIPE THROUGH ALL 4 STEPS
+              </span>
+              <span className="font-spec text-[10.5px] font-bold text-[#0F52FF]">
+                01 → 04
+              </span>
+            </div>
+            <div className="flex lg:block overflow-x-auto lg:overflow-visible snap-x snap-mandatory gap-4 lg:space-y-5 -mx-5 px-5 lg:mx-0 lg:px-0 pb-4 lg:pb-0 no-scrollbar">
+              {CUSTODY_STAGES.map((stage, idx) => {
+                const Icon = stage.icon;
+                return (
+                  <motion.article
+                    key={stage.step}
+                    initial={{ opacity: 0, y: 20 }}
+                    whileInView={{ opacity: 1, y: 0 }}
+                    viewport={{ once: true, amount: 0.25 }}
+                    transition={{ duration: 0.55, delay: idx * 0.04, ease: STUDIO_EASE }}
+                    className={`lg:sticky ${stage.stickyTop} ${stage.cardBg} rounded-[28px] p-6 sm:p-8 shadow-[0_18px_44px_-12px_rgba(7,20,46,0.12),0_0_0_1px_rgba(8,20,44,0.07)] w-[84vw] sm:w-[62vw] lg:w-auto shrink-0 snap-start flex flex-col justify-between`}
+                  >
                   <div className="flex flex-wrap items-center justify-between gap-3 mb-5">
                     <div className="flex items-center gap-3">
                       <span
@@ -129,13 +138,14 @@ export const HowItWorks = () => {
                     {stage.detail}
                   </p>
 
-                  <div className="pt-4 border-t border-[#E4E8F0] flex items-center gap-2 text-xs font-bold text-[#059669]">
-                    <CheckCircleIcon size={17} weight="fill" />
-                    <span>{stage.checkpoint}</span>
-                  </div>
-                </motion.article>
-              );
-            })}
+                    <div className="pt-4 border-t border-[#E4E8F0] flex items-center gap-2 text-xs font-bold text-[#059669]">
+                      <CheckCircleIcon size={17} weight="fill" />
+                      <span>{stage.checkpoint}</span>
+                    </div>
+                  </motion.article>
+                );
+              })}
+            </div>
           </div>
         </div>
       </div>

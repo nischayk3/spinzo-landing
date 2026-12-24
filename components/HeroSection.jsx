@@ -388,7 +388,7 @@ export const HeroSection = () => {
               style={{ rotateX: cardRotateX, rotateY: cardRotateY }}
               className="relative rounded-[34px] p-3 bg-white shadow-[0_28px_64px_-16px_rgba(7,20,46,0.22),0_0_0_1px_rgba(15,82,255,0.08)]"
             >
-              <div className="relative aspect-[4/4.35] w-full rounded-[24px] overflow-hidden bg-[#EDF5FF]">
+              <div className="relative aspect-[16/11] sm:aspect-[16/10] lg:aspect-[4/4.35] w-full rounded-[24px] overflow-hidden bg-[#EDF5FF]">
                 <Image
                   src="/images/hero-doorstep.jpg"
                   alt="Freshly laundered and steam-pressed cotton shirts on wooden hangers beside a structured canvas laundry bag at a sunlit South Bangalore apartment doorway"

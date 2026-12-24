@@ -1,5 +1,6 @@
 "use client";
 import { useState, useEffect } from "react";
+import Image from "next/image";
 import { XIcon } from "@phosphor-icons/react";
 import { useTrackedUrl } from "../lib/useTrackedUrl";
 import { trackBookingConversion } from "../lib/deviceRouting";
@@ -50,11 +51,14 @@ export const MobileAppBanner = () => {
     >
       <div className="flex items-center justify-between gap-2.5 max-w-lg mx-auto bg-[#07142E]/96 backdrop-blur-xl border border-white/15 rounded-2xl px-3.5 py-2.5 shadow-[0_18px_40px_-8px_rgba(7,20,46,0.55)]">
         <div className="flex items-center gap-2.5 min-w-0">
-          <span
-            aria-hidden="true"
-            className="w-9 h-9 rounded-full bg-gradient-to-br from-[#2563FF] to-[#0038D6] text-white flex items-center justify-center shrink-0 font-display font-extrabold text-sm"
-          >
-            S
+          <span className="relative w-10 h-10 rounded-xl overflow-hidden shadow-md shrink-0">
+            <Image
+              src="/SpinZo.png"
+              alt="SpinZo logo"
+              fill
+              sizes="40px"
+              className="object-cover"
+            />
           </span>
           <div className="min-w-0">
             <p className="text-xs font-bold text-white leading-tight truncate">

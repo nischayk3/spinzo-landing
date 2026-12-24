@@ -116,10 +116,20 @@ export const TurnaroundModes = () => {
           </div>
         </div>
 
-        {/* Two Contrasting High-Craft Speed Cards (Canvas hoisted outside AnimatePresence to prevent remount flash) */}
-        <div className="grid grid-cols-1 lg:grid-cols-2 gap-6 lg:gap-8">
+        {/* Mobile/Tablet Swipe Hint */}
+        <div className="flex lg:hidden items-center justify-between mb-3 px-1">
+          <span className="font-spec text-[10.5px] font-bold uppercase tracking-[0.08em] text-[#475569]">
+            SWIPE TO COMPARE EXPRESS &amp; STANDARD
+          </span>
+          <span className="font-spec text-[10.5px] font-bold text-[#0F52FF]">
+            2 MODES →
+          </span>
+        </div>
+
+        {/* Two Contrasting High-Craft Speed Cards (Horizontal snap-scroll on Mobile/Tablet, 2-col Grid on Desktop) */}
+        <div className="flex lg:grid lg:grid-cols-2 overflow-x-auto lg:overflow-visible snap-x snap-mandatory gap-4 sm:gap-6 lg:gap-8 -mx-5 px-5 lg:mx-0 lg:px-0 pb-4 lg:pb-0 no-scrollbar">
           {/* Card 1: Vibrant Electric Hydro Cobalt Express Card */}
-          <div className="relative rounded-[32px] bg-[#0B42DC] bg-gradient-to-br from-[#0F52FF] via-[#0B42DC] to-[#002FB0] text-white p-7 sm:p-9 overflow-hidden shadow-[0_28px_60px_-14px_rgba(15,82,255,0.45)] flex flex-col justify-between">
+          <div className="relative rounded-[32px] bg-[#0B42DC] bg-gradient-to-br from-[#0F52FF] via-[#0B42DC] to-[#002FB0] text-white p-6 sm:p-8 lg:p-9 overflow-hidden shadow-[0_28px_60px_-14px_rgba(15,82,255,0.45)] flex flex-col justify-between w-[86vw] sm:w-[68vw] lg:w-auto shrink-0 snap-center">
             <HydroWaveCanvas
               variant="cobalt"
               className="absolute inset-0 w-full h-full opacity-75"
@@ -191,7 +201,7 @@ export const TurnaroundModes = () => {
           </div>
 
           {/* Card 2: Crisp Starch White Standard Card */}
-          <div className="spinzo-card rounded-[32px] p-7 sm:p-9 flex flex-col justify-between">
+          <div className="spinzo-card rounded-[32px] p-6 sm:p-8 lg:p-9 flex flex-col justify-between w-[86vw] sm:w-[68vw] lg:w-auto shrink-0 snap-center">
             <div>
               <div className="flex flex-wrap items-center justify-between gap-2 mb-6">
                 <span className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-[#D1FAE5] text-[#064E3B] font-spec text-[11px] font-extrabold uppercase tracking-[0.05em]">

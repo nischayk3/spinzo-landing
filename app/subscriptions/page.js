@@ -94,12 +94,20 @@ export default function SubscriptionsPage() {
           </div>
         </section>
 
-        {/* Subscription Tiers */}
+        {/* Subscription Tiers (Horizontal snap-scroll on Mobile, 3-col Grid on Tablet/Desktop) */}
         <section className="pb-16">
           <div className="max-w-7xl mx-auto px-5 md:px-8">
-            <div className="grid grid-cols-1 md:grid-cols-3 gap-6 lg:gap-8 max-w-6xl mx-auto items-stretch">
+            <div className="flex md:hidden items-center justify-between mb-3 px-1">
+              <span className="font-spec text-[10.5px] font-bold uppercase tracking-[0.08em] text-[#475569]">
+                SWIPE TO COMPARE PLANS
+              </span>
+              <span className="font-spec text-[10.5px] font-bold text-[#0F52FF]">
+                3 PASSES →
+              </span>
+            </div>
+            <div className="flex md:grid md:grid-cols-3 overflow-x-auto md:overflow-visible snap-x snap-mandatory gap-4 sm:gap-6 lg:gap-8 -mx-5 px-5 md:mx-0 md:px-0 pt-5 md:pt-0 pb-4 md:pb-0 max-w-6xl md:mx-auto items-stretch no-scrollbar">
               {/* Plan 1: Bachelor */}
-              <div className="spinzo-card spinzo-card-hover rounded-[30px] p-8 flex flex-col">
+              <div className="spinzo-card spinzo-card-hover rounded-[30px] p-7 sm:p-8 flex flex-col w-[84vw] sm:w-[62vw] md:w-auto shrink-0 snap-center">
                 <span className="font-spec text-[10.5px] font-bold uppercase tracking-[0.08em] text-[#0F52FF] mb-2">
                   SOLO PROFESSIONAL
                 </span>
@@ -134,7 +142,7 @@ export default function SubscriptionsPage() {
               </div>
 
               {/* Plan 2: Featured Midnight Cobalt Couples Pass */}
-              <div className="rounded-[30px] p-8 bg-[#07142E] text-white shadow-[0_28px_60px_-14px_rgba(7,20,46,0.45)] border border-[#10E5B2]/30 relative md:-translate-y-3 flex flex-col">
+              <div className="rounded-[30px] p-7 sm:p-8 bg-[#07142E] text-white shadow-[0_28px_60px_-14px_rgba(7,20,46,0.45)] border border-[#10E5B2]/30 relative md:-translate-y-3 flex flex-col w-[84vw] sm:w-[62vw] md:w-auto shrink-0 snap-center">
                 <div className="absolute -top-3.5 left-1/2 -translate-x-1/2 bg-[#FFB324] text-[#08142C] font-spec text-[10.5px] font-extrabold px-4 py-1 rounded-full uppercase tracking-[0.08em] shadow-md">
                   MOST POPULAR
                 </div>
@@ -175,7 +183,7 @@ export default function SubscriptionsPage() {
               </div>
 
               {/* Plan 3: Family */}
-              <div className="spinzo-card spinzo-card-hover rounded-[30px] p-8 flex flex-col">
+              <div className="spinzo-card spinzo-card-hover rounded-[30px] p-7 sm:p-8 flex flex-col w-[84vw] sm:w-[62vw] md:w-auto shrink-0 snap-center">
                 <span className="font-spec text-[10.5px] font-bold uppercase tracking-[0.08em] text-[#0F52FF] mb-2">
                   FULL HOUSEHOLD
                 </span>

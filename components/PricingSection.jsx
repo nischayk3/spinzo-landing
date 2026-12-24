@@ -133,7 +133,17 @@ export const PricingSection = () => {
           </p>
         </motion.div>
 
-        <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6">
+        {/* Mobile Swipe Hint */}
+        <div className="flex sm:hidden items-center justify-between mb-3 px-1">
+          <span className="font-spec text-[10.5px] font-bold uppercase tracking-[0.08em] text-[#475569]">
+            SWIPE ALL 6 RATE CARDS
+          </span>
+          <span className="font-spec text-[10.5px] font-bold text-[#0F52FF]">
+            1 / 6 →
+          </span>
+        </div>
+
+        <div className="flex sm:grid sm:grid-cols-2 lg:grid-cols-3 overflow-x-auto sm:overflow-visible snap-x snap-mandatory gap-4 sm:gap-6 -mx-5 px-5 sm:mx-0 sm:px-0 pt-4 sm:pt-0 pb-4 sm:pb-0 no-scrollbar">
           {pricingPlans.map((plan, i) => (
             <motion.div
               key={plan.name}
@@ -141,7 +151,7 @@ export const PricingSection = () => {
               whileInView={{ opacity: 1, y: 0 }}
               viewport={{ once: true }}
               transition={{ duration: 0.45, delay: i * 0.05, ease: STUDIO_EASE }}
-              className={`relative rounded-[28px] p-7 transition-all duration-200 flex flex-col justify-between ${
+              className={`relative rounded-[28px] p-6 sm:p-7 transition-all duration-200 flex flex-col justify-between w-[82vw] sm:w-auto shrink-0 snap-start ${
                 plan.popular
                   ? "bg-[#07142E] text-white shadow-[0_24px_56px_-14px_rgba(7,20,46,0.45)] border border-[#10E5B2]/30"
                   : "spinzo-card spinzo-card-hover"

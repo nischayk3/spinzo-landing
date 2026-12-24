@@ -145,13 +145,23 @@ export const Services = () => {
           </div>
         </div>
 
-        {/* All 6 Services: Cohesive Daylight-Photographed 2x3 Editorial Grid */}
-        <ScrollRevealGroup className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6 lg:gap-7 mb-10">
+        {/* Mobile/Tablet Swipe Hint */}
+        <div className="flex lg:hidden items-center justify-between mb-3 px-1">
+          <span className="font-spec text-[10.5px] font-bold uppercase tracking-[0.08em] text-[#475569]">
+            SWIPE TO EXPLORE ALL 6 SERVICES
+          </span>
+          <span className="font-spec text-[10.5px] font-bold text-[#0F52FF]">
+            1 / 6 →
+          </span>
+        </div>
+
+        {/* All 6 Services: Horizontal Snap-Scroll Rail on Mobile/Tablet, 3x2 Grid on Desktop */}
+        <ScrollRevealGroup className="flex lg:grid lg:grid-cols-3 overflow-x-auto lg:overflow-visible snap-x snap-mandatory gap-4 sm:gap-5 lg:gap-7 -mx-5 px-5 lg:mx-0 lg:px-0 pb-4 lg:pb-0 mb-8 lg:mb-10 no-scrollbar">
           {ALL_SIX_DISCIPLINES.map((item) => (
             <article
               key={item.slug}
               data-reveal
-              className="group spinzo-card spinzo-card-hover rounded-[28px] p-2.5 flex flex-col justify-between"
+              className="group spinzo-card spinzo-card-hover rounded-[28px] p-2.5 flex flex-col justify-between w-[82vw] sm:w-[56vw] lg:w-auto shrink-0 snap-start"
             >
               <div>
                 <Link

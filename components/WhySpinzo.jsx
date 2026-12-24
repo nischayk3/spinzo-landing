@@ -131,7 +131,7 @@ export const WhySpinzo = () => {
                 South Bangalore tanker and borewell water routinely hits 500–750 PPM hardness — turning crisp whites chalky and stiffening cotton towels within weeks. We run every single customer bag through its own isolated drum with RO-softened water and vacuum steam finishing.
               </p>
 
-              <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
+              <div className="grid grid-cols-2 gap-2.5 sm:gap-3">
                 <AnimatedCareSymbol
                   title="1 Order = 1 Drum"
                   subtitle="Your clothes never touch another household's load."
@@ -265,7 +265,7 @@ export const WhySpinzo = () => {
                   if (isDragging) updatePosFromClientX(e.clientX);
                 }}
                 onPointerUp={() => setIsDragging(false)}
-                className="relative h-[380px] sm:h-[410px] rounded-[28px] overflow-hidden select-none touch-none cursor-ew-resize border border-white/15 shadow-[0_24px_56px_-12px_rgba(0,0,0,0.55)] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#10E5B2]"
+                className="relative h-[320px] sm:h-[390px] lg:h-[410px] rounded-[28px] overflow-hidden select-none touch-none cursor-ew-resize border border-white/15 shadow-[0_24px_56px_-12px_rgba(0,0,0,0.55)] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#10E5B2]"
               >
                 {/* RIGHT LAYER (Underneath): SpinZo Pure RO Standard */}
                 <div className="absolute inset-0 bg-gradient-to-br from-[#0F52FF] via-[#0B3AC7] to-[#08227A] p-6 sm:p-8 flex flex-col justify-between">
