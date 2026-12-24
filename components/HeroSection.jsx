@@ -297,16 +297,16 @@ export const HeroSection = () => {
           headline, hairline inline area selector & iOS Slide-to-Schedule CTA.
       ===================================================================== */}
       <div className="lg:hidden relative min-h-[94svh] w-full bg-[#120822] text-[#FAF8F3] flex flex-col justify-end overflow-hidden">
-        {/* Full-Bleed Edge-to-Edge Editorial Photograph (positioned cleanly below Ghost Nav) */}
+        {/* Full-Bleed Edge-to-Edge Editorial Photograph */}
         <motion.div
           initial={{ scale: 1.04 }}
           animate={{ scale: 1 }}
           transition={{ duration: 1.4, ease: STUDIO_EASE }}
-          className="absolute inset-0 pt-10"
+          className="absolute inset-0"
         >
           <Image
             src="/images/spinzo-mobile-hero-editorial-bangalore.jpg"
-            alt="Sunlit pressed cream linen shirt with SpinZo violet tag beside a charcoal overshirt on matte walnut hangers in Bangalore morning light"
+            alt="Sunlit steam-pressed ivory linen midi dress with SpinZo violet tag, oatmeal cotton kurta, and charcoal shirt hanging on matte walnut hangers in Bangalore morning light"
             fill
             preload={true}
             sizes="100vw"
