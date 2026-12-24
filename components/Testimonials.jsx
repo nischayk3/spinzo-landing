@@ -71,7 +71,7 @@ export const Testimonials = () => {
       id="testimonials"
       className="py-12 lg:py-24 bg-[#FAF8F3] text-[#08142C] overflow-hidden"
     >
-      <div className="max-w-7xl mx-auto px-5 md:px-8 mb-6 sm:mb-12">
+      <div className="max-w-7xl mx-auto px-4 sm:px-6 md:px-8 mb-6 sm:mb-12">
         <div className="flex flex-col md:flex-row md:items-end justify-between gap-3 sm:gap-4">
           <div className="max-w-2xl">
             <span className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-[#FEF3C7] text-[#92400E] font-spec text-[10.5px] sm:text-[11px] font-bold uppercase tracking-[0.08em] mb-3">
@@ -96,13 +96,13 @@ export const Testimonials = () => {
       </div>
 
       {/* Smooth Infinite Auto-Scrolling Editorial Review Strip */}
-      <div className="marquee-mask">
-        <div ref={emblaRef} className="overflow-hidden cursor-grab active:cursor-grabbing">
-          <div className="flex">
+      <div className="lg:marquee-mask">
+        <div ref={emblaRef} className="overflow-hidden cursor-grab active:cursor-grabbing px-4 sm:px-0">
+          <div className="flex gap-4 sm:gap-5">
             {[...DISPATCH_NOTES, ...DISPATCH_NOTES].map((item, idx) => (
               <article
                 key={`${item.zone}-${item.author}-${idx}`}
-                className="flex-[0_0_82%] sm:flex-[0_0_46%] lg:flex-[0_0_34%] min-w-0 pl-4 sm:pl-6 py-2"
+                className="shrink-0 grow-0 w-[82vw] sm:w-[360px] lg:w-[400px] py-2"
               >
                 <div className="spinzo-card spinzo-card-hover h-full rounded-[24px] lg:rounded-[28px] p-5 sm:p-7 flex flex-col justify-between">
                   <div>

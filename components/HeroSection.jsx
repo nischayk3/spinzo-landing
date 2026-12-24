@@ -219,7 +219,7 @@ export const HeroSection = () => {
           Everything — sunlit photo, H1, live FOMO wave, 1-row zone chips,
           primary CTA & View Rates — locked inside the very first 390x844 view.
       ===================================================================== */}
-      <div className="lg:hidden relative z-10 px-3.5 sm:px-6 pt-1 pb-7">
+      <div className="lg:hidden relative z-10 px-4 sm:px-6 pt-1 pb-7">
         {/* 1. Tappable iOS Dynamic Island Live Neighborhood Pulse */}
         <LayoutGroup id="mobile-live-island">
           <div className="flex justify-center mb-3">
@@ -361,7 +361,7 @@ export const HeroSection = () => {
               ~<NumberFlow value={etaMinutes} suffix=" min" />
             </span>
           </div>
-          <div className="flex overflow-x-auto snap-x snap-mandatory gap-1.5 -mx-3.5 px-3.5 pb-1 no-scrollbar">
+          <div className="flex overflow-x-auto snap-x snap-mandatory scroll-px-4 gap-1.5 -mx-4 px-4 pb-1 no-scrollbar">
             {HERO_AREAS.map((area) => {
               const isActive = selectedArea.slug === area.slug;
               return (
@@ -692,7 +692,7 @@ export const HeroSection = () => {
             {[...TRUST_MARQUEE, ...TRUST_MARQUEE].map((item, idx) => (
               <div
                 key={`${item.label}-${idx}`}
-                className="flex-[0_0_auto] inline-flex items-center gap-4 lg:gap-5 px-4 lg:px-5 whitespace-nowrap"
+                className="shrink-0 grow-0 inline-flex items-center gap-4 lg:gap-5 px-4 lg:px-5 whitespace-nowrap"
               >
                 <span className="w-1.5 h-1.5 rounded-full bg-[#0F52FF]" />
                 <span className={`text-xs sm:text-[13px] font-bold tracking-[-0.01em] ${item.accent}`}>

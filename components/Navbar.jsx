@@ -54,7 +54,7 @@ export const Navbar = () => {
 
   return (
     <>
-      <header className="fixed top-0 left-0 right-0 z-50 px-2.5 sm:px-6 pt-2 lg:pt-3 pointer-events-none">
+      <header className="fixed top-0 left-0 right-0 z-50 px-4 sm:px-6 pt-2 lg:pt-3 pointer-events-none">
         <div
           className={`pointer-events-auto max-w-7xl mx-auto transition-all duration-300 ease-out rounded-full ${
             scrolled || mobileOpen

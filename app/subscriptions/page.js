@@ -105,7 +105,7 @@ export default function SubscriptionsPage() {
                 3 PASSES →
               </span>
             </div>
-            <div className="flex md:grid md:grid-cols-3 overflow-x-auto md:overflow-visible snap-x snap-mandatory gap-4 sm:gap-6 lg:gap-8 -mx-5 px-5 md:mx-0 md:px-0 pt-5 md:pt-0 pb-4 md:pb-0 max-w-6xl md:mx-auto items-stretch no-scrollbar">
+            <div className="flex md:grid md:grid-cols-3 overflow-x-auto md:overflow-visible snap-x snap-mandatory scroll-px-4 gap-4 sm:gap-6 lg:gap-8 -mx-5 px-5 md:mx-0 md:px-0 pt-5 md:pt-0 pb-4 md:pb-0 max-w-6xl md:mx-auto items-stretch no-scrollbar">
               {/* Plan 1: Bachelor */}
               <div className="spinzo-card spinzo-card-hover rounded-[30px] p-7 sm:p-8 flex flex-col w-[84vw] sm:w-[62vw] md:w-auto shrink-0 snap-center">
                 <span className="font-spec text-[10.5px] font-bold uppercase tracking-[0.08em] text-[#0F52FF] mb-2">

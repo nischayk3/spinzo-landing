@@ -67,7 +67,7 @@ const CUSTODY_STAGES = [
 export const HowItWorks = () => {
   return (
     <section id="how-it-works" className="py-12 lg:py-28 bg-white text-[#08142C]">
-      <div className="max-w-7xl mx-auto px-5 md:px-8">
+      <div className="max-w-7xl mx-auto px-4 sm:px-6 md:px-8">
         <div className="grid grid-cols-1 lg:grid-cols-12 gap-6 lg:gap-14 items-start">
           {/* Left Sticky Editorial Rail (5 cols) */}
           <div className="lg:col-span-5 lg:sticky lg:top-28">
@@ -95,7 +95,7 @@ export const HowItWorks = () => {
                 01 → 04
               </span>
             </div>
-            <div className="flex lg:block overflow-x-auto lg:overflow-visible snap-x snap-mandatory gap-4 lg:space-y-5 -mx-5 px-5 lg:mx-0 lg:px-0 pb-4 lg:pb-0 no-scrollbar">
+            <div className="flex lg:block overflow-x-auto lg:overflow-visible snap-x snap-mandatory scroll-px-4 gap-4 lg:space-y-5 -mx-4 px-4 sm:-mx-6 sm:px-6 lg:mx-0 lg:px-0 pb-4 lg:pb-0 no-scrollbar">
               {CUSTODY_STAGES.map((stage, idx) => {
                 const Icon = stage.icon;
                 return (

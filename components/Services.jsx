@@ -112,7 +112,7 @@ export const Services = () => {
 
   return (
     <section id="services" className="py-12 lg:py-24 bg-[#FAF8F3] text-[#08142C]">
-      <div className="max-w-7xl mx-auto px-5 md:px-8">
+      <div className="max-w-7xl mx-auto px-4 sm:px-6 md:px-8">
         {/* Expressive Studio Header */}
         <div className="flex flex-col md:flex-row md:items-end justify-between gap-4 lg:gap-5 mb-7 lg:mb-12">
           <div className="max-w-2xl">
@@ -156,7 +156,7 @@ export const Services = () => {
         </div>
 
         {/* All 6 Services: Horizontal Snap-Scroll Rail on Mobile/Tablet, 3x2 Grid on Desktop */}
-        <ScrollRevealGroup className="flex lg:grid lg:grid-cols-3 overflow-x-auto lg:overflow-visible snap-x snap-mandatory gap-3.5 sm:gap-5 lg:gap-7 -mx-5 px-5 lg:mx-0 lg:px-0 pb-4 lg:pb-0 mb-7 lg:mb-10 no-scrollbar">
+        <ScrollRevealGroup className="flex lg:grid lg:grid-cols-3 overflow-x-auto lg:overflow-visible snap-x snap-mandatory scroll-px-4 gap-3.5 sm:gap-5 lg:gap-7 -mx-4 px-4 sm:-mx-6 sm:px-6 lg:mx-0 lg:px-0 pb-4 lg:pb-0 mb-7 lg:mb-10 no-scrollbar">
           {ALL_SIX_DISCIPLINES.map((item) => (
             <article
               key={item.slug}

@@ -70,7 +70,7 @@ export const FAQ = ({ customFaqs }) => {
 
   return (
     <section id="faq" className="py-12 lg:py-24 bg-white text-[#08142C]">
-      <div className="max-w-7xl mx-auto px-5 md:px-8">
+      <div className="max-w-7xl mx-auto px-4 sm:px-6 md:px-8">
         <div className="grid grid-cols-1 lg:grid-cols-12 gap-6 lg:gap-14 items-start">
           {/* Left Rail (4 cols) */}
           <div className="lg:col-span-4 lg:sticky lg:top-28">

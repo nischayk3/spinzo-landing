@@ -67,7 +67,7 @@ export const WhySpinzo = () => {
     <section
       id="why-spinzo"
       ref={sectionRef}
-      className="py-8 sm:py-16 lg:py-20 px-2.5 sm:px-6 bg-[#FAF8F3]"
+      className="py-8 sm:py-16 lg:py-20 px-4 sm:px-6 bg-[#FAF8F3]"
     >
       {/* Full-Bleed Inset Deep Midnight Cobalt Showcase */}
       <div className="relative max-w-7xl mx-auto rounded-[24px] sm:rounded-[40px] bg-[#07142E] text-white overflow-hidden shadow-[0_32px_72px_-16px_rgba(7,20,46,0.42)] surface-grain">

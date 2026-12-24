@@ -50,7 +50,7 @@ export const MobileAppBanner = () => {
           animate={{ y: 0, opacity: 1 }}
           exit={{ y: 90, opacity: 0 }}
           transition={SPRING_SNAPPY}
-          className="fixed bottom-[max(0.75rem,env(safe-area-inset-bottom))] inset-x-2.5 z-50 md:hidden"
+          className="fixed bottom-[max(0.75rem,env(safe-area-inset-bottom))] inset-x-4 z-50 md:hidden"
           aria-label="Quick booking and rate card dock"
         >
           <div className="flex items-center justify-between gap-2 max-w-lg mx-auto bg-[#07142E]/95 backdrop-blur-md border border-white/15 rounded-full p-2 shadow-[0_18px_40px_-8px_rgba(7,20,46,0.58)]">

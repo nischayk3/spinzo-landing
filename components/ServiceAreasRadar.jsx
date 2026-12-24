@@ -38,7 +38,7 @@ export const ServiceAreasRadar = () => {
   });
 
   return (
-    <section className="py-8 sm:py-16 lg:py-20 px-2.5 sm:px-6 bg-white">
+    <section className="py-8 sm:py-16 lg:py-20 px-4 sm:px-6 bg-white">
       <div className="relative max-w-7xl mx-auto rounded-[24px] sm:rounded-[40px] bg-[#0B3FD2] bg-gradient-to-br from-[#0F52FF] via-[#0B3FD2] to-[#07217A] text-white overflow-hidden shadow-[0_32px_72px_-16px_rgba(15,82,255,0.42)] surface-grain">
         <HydroWaveCanvas
           variant="cobalt"
@@ -65,7 +65,7 @@ export const ServiceAreasRadar = () => {
               </p>
 
               {/* Interactive Zone Chips (1-Row Horizontal Scroll on Mobile, Wrapped on Desktop) */}
-              <div className="flex flex-nowrap sm:flex-wrap overflow-x-auto sm:overflow-visible no-scrollbar gap-1.5 sm:gap-2 -mx-4 px-4 sm:mx-0 sm:px-0 pb-1 mb-5 sm:mb-7">
+              <div className="flex flex-nowrap sm:flex-wrap overflow-x-auto sm:overflow-visible no-scrollbar scroll-px-4 gap-1.5 sm:gap-2 -mx-4 px-4 sm:mx-0 sm:px-0 pb-1 mb-5 sm:mb-7">
                 {RADAR_ZONES.map((zone) => {
                   const isActive = zone.slug === activeZone.slug;
                   return (

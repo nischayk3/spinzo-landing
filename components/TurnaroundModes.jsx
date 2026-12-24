@@ -65,7 +65,7 @@ export const TurnaroundModes = () => {
       id="speed"
       className="py-12 lg:py-24 bg-[#EDF5FF] text-[#08142C] relative overflow-hidden"
     >
-      <div className="max-w-7xl mx-auto px-5 md:px-8 relative z-10">
+      <div className="max-w-7xl mx-auto px-4 sm:px-6 md:px-8 relative z-10">
         {/* Centered Header + Spring-Gliding Pickup Window Selector */}
         <div className="max-w-3xl mx-auto text-center mb-7 sm:mb-12">
           <span className="inline-flex items-center gap-1.5 px-3.5 py-1 rounded-full bg-white text-[#0F52FF] font-spec text-[10.5px] sm:text-[11px] font-bold uppercase tracking-[0.08em] shadow-[0_2px_10px_-2px_rgba(15,82,255,0.12)] mb-3.5">
@@ -127,7 +127,7 @@ export const TurnaroundModes = () => {
         </div>
 
         {/* Two Contrasting High-Craft Speed Cards (Horizontal snap-scroll on Mobile/Tablet, 2-col Grid on Desktop) */}
-        <div className="flex lg:grid lg:grid-cols-2 overflow-x-auto lg:overflow-visible snap-x snap-mandatory gap-4 sm:gap-6 lg:gap-8 -mx-5 px-5 lg:mx-0 lg:px-0 pb-4 lg:pb-0 no-scrollbar">
+        <div className="flex lg:grid lg:grid-cols-2 overflow-x-auto lg:overflow-visible snap-x snap-mandatory scroll-px-4 gap-4 sm:gap-6 lg:gap-8 -mx-4 px-4 sm:-mx-6 sm:px-6 lg:mx-0 lg:px-0 pb-4 lg:pb-0 no-scrollbar">
           {/* Card 1: Vibrant Electric Hydro Cobalt Express Card */}
           <div className="relative rounded-[26px] lg:rounded-[32px] bg-[#0B42DC] bg-gradient-to-br from-[#0F52FF] via-[#0B42DC] to-[#002FB0] text-white p-5 sm:p-8 lg:p-9 overflow-hidden shadow-[0_28px_60px_-14px_rgba(15,82,255,0.45)] flex flex-col justify-between w-[84vw] sm:w-[68vw] lg:w-auto shrink-0 snap-start">
             <HydroWaveCanvas

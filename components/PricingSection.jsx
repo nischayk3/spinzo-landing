@@ -110,7 +110,7 @@ export const PricingSection = () => {
 
   return (
     <section id="pricing" className="py-16 lg:py-24 bg-[#FAF8F3] text-[#08142C] overflow-hidden">
-      <div className="max-w-7xl mx-auto px-5 md:px-8">
+      <div className="max-w-7xl mx-auto px-4 sm:px-6 md:px-8">
         <motion.div
           initial={{ opacity: 0, y: 16 }}
           whileInView={{ opacity: 1, y: 0 }}
@@ -143,7 +143,7 @@ export const PricingSection = () => {
           </span>
         </div>
 
-        <div className="flex sm:grid sm:grid-cols-2 lg:grid-cols-3 overflow-x-auto sm:overflow-visible snap-x snap-mandatory gap-4 sm:gap-6 -mx-5 px-5 sm:mx-0 sm:px-0 pt-4 sm:pt-0 pb-4 sm:pb-0 no-scrollbar">
+        <div className="flex sm:grid sm:grid-cols-2 lg:grid-cols-3 overflow-x-auto sm:overflow-visible snap-x snap-mandatory scroll-px-4 gap-4 sm:gap-6 -mx-4 px-4 sm:mx-0 sm:px-0 pt-4 sm:pt-0 pb-4 sm:pb-0 no-scrollbar">
           {pricingPlans.map((plan, i) => (
             <motion.div
               key={plan.name}
