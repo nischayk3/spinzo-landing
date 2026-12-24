@@ -197,29 +197,16 @@ export const HeroSection = () => {
       />
 
       {/* =====================================================================
-          MOBILE & TABLET (<lg): CRISP, MINIMAL EDITORIAL HERO (PRONTO/SNABBIT CLARITY)
-          1 live status pill + sunlit photo card + 1-row area strip + 1 dominant CTA.
+          MOBILE & TABLET (<lg): DRIBBBLE-GRADE EDITORIAL PHOTO + OVERLAPPING BOOKING CARD
+          No floating pill gap, no heavy black button-stack fatigue — 1 unmistakable CTA.
       ===================================================================== */}
-      <div className="lg:hidden relative z-10 px-4 sm:px-6 pt-1 pb-7">
-        {/* 1. Clean Single-Line Live Status Pill */}
-        <div className="flex justify-center mb-3">
-          <div className="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-white/92 border border-[#E4E8F0] shadow-xs max-w-full">
-            <span className="relative flex h-2 w-2 shrink-0">
-              <span className="animate-ping absolute inline-flex h-full w-full rounded-full bg-[#10E5B2] opacity-80" />
-              <span className="relative inline-flex rounded-full h-2 w-2 bg-[#059669]" />
-            </span>
-            <span className="text-[11.5px] font-bold text-[#160C28] truncate">
-              {returnPreview}
-            </span>
-          </div>
-        </div>
-
-        {/* 2. Clean Sunlit Editorial Photo Card with Ken Burns Breath + Live Photo ETA Pill */}
+      <div className="lg:hidden relative z-10 px-4 sm:px-6 pt-1 pb-6">
+        {/* 1. Lush Sunlit Editorial Photo Card (Live Return Clock + H1 integrated inside) */}
         <motion.div
           initial={{ opacity: 0, y: 10 }}
           animate={{ opacity: 1, y: 0 }}
           transition={{ duration: 0.5, ease: STUDIO_EASE }}
-          className="relative h-[268px] sm:h-[308px] w-full rounded-[26px] overflow-hidden shadow-[0_22px_48px_-14px_rgba(20,10,38,0.28)] ring-1 ring-[#7C3AED]/15 mb-3.5"
+          className="relative h-[284px] sm:h-[320px] w-full rounded-[28px] overflow-hidden shadow-[0_22px_48px_-14px_rgba(20,10,38,0.28)] ring-1 ring-[#7C3AED]/15"
         >
           <motion.div
             initial={{ scale: 1.06 }}
@@ -233,51 +220,60 @@ export const HeroSection = () => {
               fill
               preload={true}
               sizes="100vw"
-              className="object-cover object-[center_32%]"
+              className="object-cover object-[center_28%]"
             />
           </motion.div>
           <div
             aria-hidden="true"
-            className="absolute inset-0 bg-gradient-to-t from-[#140A26]/92 via-[#140A26]/32 to-transparent"
+            className="absolute inset-0 bg-gradient-to-t from-[#140A26]/94 via-[#140A26]/36 to-[#140A26]/20"
           />
 
+          {/* Top Bar Inside Photo: Live Return Clock Pill */}
           <div className="absolute top-3 inset-x-3 flex items-center justify-between gap-2">
-            <span className="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full bg-[#140A26]/78 backdrop-blur-md border border-white/15 text-white font-spec text-[10px] font-bold">
-              <StarIcon size={11} weight="fill" className="text-[#FFB324]" />
-              10,000+ FRESH LOADS
-            </span>
-            <span className="inline-flex items-center gap-1 px-2.5 py-1 rounded-full bg-[#10E5B2]/95 text-[#064E3B] font-spec text-[10px] font-extrabold shadow-sm">
-              <TimerIcon size={11} weight="bold" />
-              <NumberFlow value={etaMinutes} suffix="m pickup" />
+            <span className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-[#140A26]/78 backdrop-blur-md border border-white/15 text-white text-[10.5px] font-bold truncate">
+              <span className="relative flex h-1.5 w-1.5 shrink-0">
+                <span className="animate-ping absolute inline-flex h-full w-full rounded-full bg-[#10E5B2] opacity-80" />
+                <span className="relative inline-flex rounded-full h-1.5 w-1.5 bg-[#10E5B2]" />
+              </span>
+              <span className="truncate">{returnPreview}</span>
             </span>
           </div>
 
-          <div className="absolute inset-x-4 bottom-4 text-left">
-            <h1 className="text-[30px] sm:text-[38px] font-extrabold tracking-[-0.035em] leading-[1.03] text-white font-display mb-1.5">
+          {/* Bottom Anchored Headline (with extra bottom room for overlapping Booking Card) */}
+          <div className="absolute inset-x-4 bottom-8 text-left">
+            <p className="inline-flex items-center gap-1 font-spec text-[10px] font-bold uppercase tracking-[0.08em] text-[#10E5B2] mb-1.5">
+              <StarIcon size={11} weight="fill" className="text-[#FFB324]" />
+              10,000+ FRESH LOADS · 1 ORDER = 1 DRUM
+            </p>
+            <h1 className="text-[30px] sm:text-[38px] font-extrabold tracking-[-0.035em] leading-[1.03] text-white font-display">
               Fresh clothes in hours,{" "}
               <em className="font-editorial font-normal italic text-[#10E5B2] pr-0.5">
                 never
               </em>{" "}
               mixed with a stranger&apos;s.
             </h1>
-            <p className="text-[13px] sm:text-[14px] text-white/86 leading-[1.45] max-w-[36ch]">
-              30-min doorstep pickup. Solo-drum wash &amp; steam press. Back fresh tonight.
-            </p>
           </div>
         </motion.div>
 
-        {/* 3. 1-Row Swipeable South Bangalore Zone Chips (Zero-Typing Micro-Commitment) */}
-        <div className="mb-3">
-          <div className="flex items-center justify-between px-1 mb-1.5">
-            <span className="inline-flex items-center gap-1 text-[11px] font-bold text-[#160C28]">
-              <MapPinIcon size={13} weight="fill" className="text-[#7C3AED]" />
-              Tap your area for live pickup ETA
+        {/* 2. Overlapping Floating Booking Card (Area Selector + Split-Telemetry Primary CTA) */}
+        <motion.div
+          initial={{ opacity: 0, y: 12 }}
+          animate={{ opacity: 1, y: 0 }}
+          transition={{ duration: 0.55, delay: 0.08, ease: STUDIO_EASE }}
+          className="relative z-20 -mt-5 mx-1 bg-white rounded-[24px] p-3.5 shadow-[0_18px_42px_-12px_rgba(20,10,38,0.16),0_0_0_1px_rgba(124,58,237,0.12)] mb-3"
+        >
+          <div className="flex items-center justify-between gap-2 mb-2.5 px-0.5">
+            <span className="inline-flex items-center gap-1.5 text-[11.5px] font-extrabold text-[#160C28]">
+              <MapPinIcon size={14} weight="fill" className="text-[#7C3AED]" />
+              Pickup neighborhood
             </span>
-            <span className="font-spec text-[10.5px] font-bold text-[#059669]">
-              ~<NumberFlow value={etaMinutes} suffix=" min" />
+            <span className="inline-flex items-center gap-1 font-spec text-[10.5px] font-extrabold text-[#064E3B] bg-[#D1FAE5] px-2 py-0.5 rounded-full">
+              <TimerIcon size={11} weight="bold" />
+              <NumberFlow value={etaMinutes} suffix="m ETA" />
             </span>
           </div>
-          <div className="flex overflow-x-auto snap-x snap-mandatory scroll-px-4 gap-1.5 -mx-4 px-4 pb-1 no-scrollbar">
+
+          <div className="flex overflow-x-auto snap-x snap-mandatory scroll-px-3 gap-1.5 -mx-3.5 px-3.5 pb-3 no-scrollbar">
             {HERO_AREAS.map((area) => {
               const isActive = selectedArea.slug === area.slug;
               return (
@@ -286,16 +282,16 @@ export const HeroSection = () => {
                   type="button"
                   aria-pressed={isActive}
                   onClick={() => handleSelectArea(area)}
-                  className={`shrink-0 snap-start px-3.5 py-2 rounded-full text-xs font-bold transition-all ${
+                  className={`shrink-0 snap-start px-3 py-1.5 rounded-full text-xs font-bold transition-all ${
                     isActive
-                      ? "bg-[#7C3AED] text-white shadow-[0_6px_16px_-4px_rgba(124,58,237,0.5)]"
-                      : "bg-white text-[#160C28] border border-[#E4E8F0]"
+                      ? "bg-[#160C28] text-white shadow-sm"
+                      : "bg-[#F3EEFF] text-[#160C28] hover:bg-[#E9DFFE]"
                   }`}
                 >
                   <span>{area.name}</span>
                   <span
                     className={`ml-1.5 font-spec text-[10px] ${
-                      isActive ? "text-[#10E5B2]" : "text-[#475569]"
+                      isActive ? "text-[#10E5B2]" : "text-[#6D28D9]"
                     }`}
                   >
                     {area.shortEta}
@@ -304,10 +300,8 @@ export const HeroSection = () => {
               );
             })}
           </div>
-        </div>
 
-        {/* 4. Thumb-Zone Action Stack (Primary Web CTA + Official Store Badges + Quiet Utility Row) */}
-        <div className="space-y-2.5">
+          {/* Signature Split-Telemetry Primary SpinZo Violet CTA */}
           <a
             href={webAppUrl}
             target="_blank"
@@ -318,55 +312,24 @@ export const HeroSection = () => {
                 intent: heroIntent.id,
               })
             }
-            className="spinzo-btn-primary w-full inline-flex items-center justify-center gap-2 rounded-full px-5 py-3.5 text-[14.5px] font-extrabold whitespace-nowrap"
+            className="spinzo-btn-primary w-full flex items-center justify-between gap-2 rounded-2xl px-4 py-3.5 text-left"
           >
-            <span>
-              Schedule {selectedArea.shortEta} Pickup in {selectedArea.name}
+            <div className="min-w-0">
+              <span className="block text-[14.5px] font-extrabold leading-tight truncate">
+                Schedule Pickup · {selectedArea.name}
+              </span>
+              <span className="block text-[11px] text-white/80 font-medium mt-0.5">
+                Free doorstep pickup · Pay via UPI after weigh-in
+              </span>
+            </div>
+            <span className="shrink-0 inline-flex items-center gap-1 px-2.5 py-1.5 rounded-xl bg-white/18 backdrop-blur-xs font-spec text-xs font-extrabold text-white">
+              <span>{selectedArea.shortEta}</span>
+              <ArrowRightIcon size={13} weight="bold" />
             </span>
-            <ArrowRightIcon size={16} weight="bold" className="shrink-0" />
           </a>
 
-          {/* Official Google Play & App Store Badges */}
-          <div className="grid grid-cols-2 gap-2">
-            <a
-              href={appDownloadUrl}
-              target="_blank"
-              rel="noopener noreferrer"
-              data-appsflyer-link="true"
-              onClick={() => trackBookingConversion("Hero Mobile Google Play", { area: selectedArea.slug })}
-              className="store-download-btn inline-flex items-center justify-center gap-2 bg-[#160C28] hover:bg-[#7C3AED] text-white rounded-xl px-3 py-2.5 shadow-sm transition-colors"
-            >
-              <svg viewBox="0 0 24 24" className="w-4 h-4 shrink-0" xmlns="http://www.w3.org/2000/svg">
-                <path d="M3.25 1.585a1.5 1.5 0 0 0-.25 1v18.83a1.5 1.5 0 0 0 .25 1l10.42-10.42z" fill="#EA4335" />
-                <path d="M17.15 12.443L13.67 8.96 3.25 19.38a1.5 1.5 0 0 0 .97.35 1.5 1.5 0 0 0 1-.38l11.93-6.91" fill="#FBBC05" />
-                <path d="M17.15 11.557L5.22 4.65a1.5 1.5 0 0 0-1-.38 1.5 1.5 0 0 0-.97.35l10.42 10.42z" fill="#4285F4" />
-                <path d="M17.15 12L13.67 8.52l-3.25 3.25L13.67 15.48z" fill="#34A853" />
-              </svg>
-              <div className="text-left leading-none">
-                <span className="block text-[8.5px] uppercase tracking-[0.06em] text-white/75">GET IT ON</span>
-                <span className="block text-[12.5px] font-bold tracking-tight">Google Play</span>
-              </div>
-            </a>
-
-            <a
-              href={appDownloadUrl}
-              target="_blank"
-              rel="noopener noreferrer"
-              data-appsflyer-link="true"
-              onClick={() => trackBookingConversion("Hero Mobile App Store", { area: selectedArea.slug })}
-              className="store-download-btn inline-flex items-center justify-center gap-2 bg-[#160C28] hover:bg-[#7C3AED] text-white rounded-xl px-3 py-2.5 shadow-sm transition-colors"
-            >
-              <svg viewBox="0 0 24 24" className="w-4 h-4 fill-current shrink-0 text-white" xmlns="http://www.w3.org/2000/svg">
-                <path d="M18.71 19.5c-.83 1.24-1.71 2.45-3.05 2.47-1.34.03-1.77-.79-3.29-.79-1.53 0-2 .77-3.27.82-1.31.05-2.3-1.32-3.14-2.53C4.25 17 2.94 12.45 4.7 9.39c.87-1.52 2.43-2.48 4.12-2.51 1.28-.02 2.5.87 3.29.87.78 0 2.26-1.07 3.8-.91.65.03 2.47.26 3.64 1.98-.09.06-2.17 1.28-2.15 3.81.03 3.02 2.65 4.03 2.68 4.04-.03.07-.42 1.44-1.38 2.83M13 3.5c.73-.83 1.94-1.46 2.94-1.5.13 1.17-.34 2.35-1.04 3.19-.69.85-1.83 1.51-2.95 1.42-.15-1.15.41-2.35 1.05-3.11z" />
-              </svg>
-              <div className="text-left leading-none">
-                <span className="block text-[8.5px] tracking-[0.02em] text-white/75">Download on the</span>
-                <span className="block text-[12.5px] font-bold tracking-tight">App Store</span>
-              </div>
-            </a>
-          </div>
-
-          <div className="flex items-center justify-between gap-2 pt-0.5 px-1">
+          {/* Subtle Utility Row Inside Card: Rate Card + Welcome Code */}
+          <div className="flex items-center justify-between gap-2 pt-3 mt-3 border-t border-[#F1ECF9] px-0.5">
             <Link
               href="/pricing"
               className="inline-flex items-center gap-1 text-xs font-extrabold text-[#160C28] hover:text-[#7C3AED] transition-colors whitespace-nowrap"
@@ -379,14 +342,53 @@ export const HeroSection = () => {
               type="button"
               onClick={handleCopyCode}
               aria-label="Copy first-order promo code SPINZO300"
-              className="inline-flex items-center gap-1 text-xs font-extrabold text-[#7C3AED] whitespace-nowrap"
+              className="inline-flex items-center gap-1 px-2.5 py-1 rounded-full bg-[#F3EEFF] text-xs font-extrabold text-[#7C3AED] whitespace-nowrap"
             >
-              <SparkleIcon size={13} weight="fill" className="text-[#FFB324] shrink-0" />
-              <span className="font-spec text-[11px]">
-                {copied ? "COPIED!" : "CODE: SPINZO300"}
+              <SparkleIcon size={12} weight="fill" className="text-[#FFB324] shrink-0" />
+              <span className="font-spec text-[10.5px]">
+                {copied ? "COPIED!" : "SPINZO300"}
               </span>
-              {copied ? <CheckIcon size={12} weight="bold" /> : <CopyIcon size={12} />}
+              {copied ? <CheckIcon size={11} weight="bold" /> : <CopyIcon size={11} />}
             </button>
+          </div>
+        </motion.div>
+
+        {/* 3. Refined Light-Surface App Store & Google Play Strip (Never competes with Primary CTA!) */}
+        <div className="mx-1 flex items-center justify-between gap-2 px-3.5 py-2.5 rounded-2xl bg-white/85 border border-[#E4E8F0] shadow-xs">
+          <span className="font-spec text-[10px] font-bold uppercase tracking-[0.06em] text-[#475569] shrink-0">
+            GET THE APP
+          </span>
+          <div className="flex items-center gap-2">
+            <a
+              href={appDownloadUrl}
+              target="_blank"
+              rel="noopener noreferrer"
+              data-appsflyer-link="true"
+              onClick={() => trackBookingConversion("Hero Mobile Google Play", { area: selectedArea.slug })}
+              className="store-download-btn inline-flex items-center gap-1.5 bg-[#FAF8F3] hover:bg-[#F3EEFF] border border-[#E4E8F0] text-[#160C28] rounded-full px-3 py-1.5 text-[11.5px] font-bold transition-colors"
+            >
+              <svg viewBox="0 0 24 24" className="w-3.5 h-3.5 shrink-0" xmlns="http://www.w3.org/2000/svg">
+                <path d="M3.25 1.585a1.5 1.5 0 0 0-.25 1v18.83a1.5 1.5 0 0 0 .25 1l10.42-10.42z" fill="#EA4335" />
+                <path d="M17.15 12.443L13.67 8.96 3.25 19.38a1.5 1.5 0 0 0 .97.35 1.5 1.5 0 0 0 1-.38l11.93-6.91" fill="#FBBC05" />
+                <path d="M17.15 11.557L5.22 4.65a1.5 1.5 0 0 0-1-.38 1.5 1.5 0 0 0-.97.35l10.42 10.42z" fill="#4285F4" />
+                <path d="M17.15 12L13.67 8.52l-3.25 3.25L13.67 15.48z" fill="#34A853" />
+              </svg>
+              <span>Play Store</span>
+            </a>
+
+            <a
+              href={appDownloadUrl}
+              target="_blank"
+              rel="noopener noreferrer"
+              data-appsflyer-link="true"
+              onClick={() => trackBookingConversion("Hero Mobile App Store", { area: selectedArea.slug })}
+              className="store-download-btn inline-flex items-center gap-1.5 bg-[#FAF8F3] hover:bg-[#F3EEFF] border border-[#E4E8F0] text-[#160C28] rounded-full px-3 py-1.5 text-[11.5px] font-bold transition-colors"
+            >
+              <svg viewBox="0 0 24 24" className="w-3.5 h-3.5 fill-current shrink-0 text-[#160C28]" xmlns="http://www.w3.org/2000/svg">
+                <path d="M18.71 19.5c-.83 1.24-1.71 2.45-3.05 2.47-1.34.03-1.77-.79-3.29-.79-1.53 0-2 .77-3.27.82-1.31.05-2.3-1.32-3.14-2.53C4.25 17 2.94 12.45 4.7 9.39c.87-1.52 2.43-2.48 4.12-2.51 1.28-.02 2.5.87 3.29.87.78 0 2.26-1.07 3.8-.91.65.03 2.47.26 3.64 1.98-.09.06-2.17 1.28-2.15 3.81.03 3.02 2.65 4.03 2.68 4.04-.03.07-.42 1.44-1.38 2.83M13 3.5c.73-.83 1.94-1.46 2.94-1.5.13 1.17-.34 2.35-1.04 3.19-.69.85-1.83 1.51-2.95 1.42-.15-1.15.41-2.35 1.05-3.11z" />
+              </svg>
+              <span>App Store</span>
+            </a>
           </div>
         </div>
       </div>
