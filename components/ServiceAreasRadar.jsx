@@ -38,34 +38,34 @@ export const ServiceAreasRadar = () => {
   });
 
   return (
-    <section className="py-12 sm:py-16 lg:py-20 px-3 sm:px-6 bg-white">
-      <div className="relative max-w-7xl mx-auto rounded-[32px] sm:rounded-[40px] bg-[#0B3FD2] bg-gradient-to-br from-[#0F52FF] via-[#0B3FD2] to-[#07217A] text-white overflow-hidden shadow-[0_32px_72px_-16px_rgba(15,82,255,0.42)] surface-grain">
+    <section className="py-8 sm:py-16 lg:py-20 px-2.5 sm:px-6 bg-white">
+      <div className="relative max-w-7xl mx-auto rounded-[24px] sm:rounded-[40px] bg-[#0B3FD2] bg-gradient-to-br from-[#0F52FF] via-[#0B3FD2] to-[#07217A] text-white overflow-hidden shadow-[0_32px_72px_-16px_rgba(15,82,255,0.42)] surface-grain">
         <HydroWaveCanvas
           variant="cobalt"
           className="absolute inset-0 w-full h-full opacity-70"
         />
 
-        <div className="relative z-10 px-6 py-12 sm:px-10 sm:py-16 lg:px-14 lg:py-18">
-          <div className="grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-12 items-center">
+        <div className="relative z-10 px-4 py-8 sm:px-10 sm:py-16 lg:px-14 lg:py-18">
+          <div className="grid grid-cols-1 lg:grid-cols-12 gap-6 lg:gap-12 items-center">
             {/* Left Column (6 cols): Interactive Neighborhood Picker + Live Telemetry */}
             <div className="lg:col-span-6">
-              <span className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-white/14 border border-white/20 font-spec text-[11px] font-bold uppercase tracking-[0.08em] text-[#10E5B2] mb-4">
+              <span className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-white/14 border border-white/20 font-spec text-[10.5px] sm:text-[11px] font-bold uppercase tracking-[0.08em] text-[#10E5B2] mb-3.5">
                 <RadioIcon size={14} weight="bold" />
                 LIVE SOUTH BENGALURU DISPATCH RADAR
               </span>
-              <h2 className="text-3xl sm:text-4xl lg:text-[46px] font-extrabold tracking-[-0.035em] leading-[1.04] font-display mb-4">
+              <h2 className="text-[28px] sm:text-4xl lg:text-[46px] font-extrabold tracking-[-0.035em] leading-[1.04] font-display mb-3 lg:mb-4">
                 {SERVICE_LOCATIONS.length} neighborhoods,{" "}
                 <em className="font-editorial font-normal italic text-[#10E5B2]">
                   one
                 </em>{" "}
                 central Silk Board hub.
               </h2>
-              <p className="text-[15px] text-white/84 leading-[1.6] mb-6 max-w-xl">
+              <p className="text-[14.5px] sm:text-[15px] text-white/84 leading-[1.6] mb-5 lg:mb-6 max-w-xl">
                 Tap a zone to inspect rider distance and median pickup ETA from our BTM 1st Stage / Silk Board dispatch hub.
               </p>
 
-              {/* Interactive Zone Chips */}
-              <div className="flex flex-wrap gap-2 mb-7">
+              {/* Interactive Zone Chips (1-Row Horizontal Scroll on Mobile, Wrapped on Desktop) */}
+              <div className="flex flex-nowrap sm:flex-wrap overflow-x-auto sm:overflow-visible no-scrollbar gap-1.5 sm:gap-2 -mx-4 px-4 sm:mx-0 sm:px-0 pb-1 mb-5 sm:mb-7">
                 {RADAR_ZONES.map((zone) => {
                   const isActive = zone.slug === activeZone.slug;
                   return (
@@ -73,7 +73,7 @@ export const ServiceAreasRadar = () => {
                       key={zone.slug}
                       type="button"
                       onClick={() => setActiveSlug(zone.slug)}
-                      className={`relative px-3.5 py-2 rounded-full text-xs font-bold transition-colors ${
+                      className={`shrink-0 relative px-3.5 py-2 rounded-full text-xs font-bold transition-colors ${
                         isActive
                           ? "text-[#08142C]"
                           : "bg-white/12 text-white hover:bg-white/22 border border-white/15"
@@ -93,35 +93,35 @@ export const ServiceAreasRadar = () => {
               </div>
 
               {/* Active Zone Telemetry Readout */}
-              <div className="grid grid-cols-3 gap-3 p-4 rounded-2xl bg-[#07142E]/45 backdrop-blur-md border border-white/15 mb-6">
+              <div className="grid grid-cols-3 gap-2 sm:gap-3 p-3 sm:p-4 rounded-2xl bg-[#07142E]/45 backdrop-blur-md border border-white/15 mb-5 sm:mb-6">
                 <div>
-                  <div className="font-spec text-[10px] uppercase tracking-[0.08em] text-white/65">
+                  <div className="font-spec text-[9px] sm:text-[10px] uppercase tracking-[0.06em] text-white/65">
                     MEDIAN PICKUP
                   </div>
-                  <div className="font-spec text-xl sm:text-2xl font-extrabold text-[#10E5B2] mt-0.5 flex items-baseline gap-1">
+                  <div className="font-spec text-lg sm:text-2xl font-extrabold text-[#10E5B2] mt-0.5 flex items-baseline gap-1">
                     <NumberFlow value={activeZone.etaMin} suffix="m" />
                   </div>
                 </div>
                 <div>
-                  <div className="font-spec text-[10px] uppercase tracking-[0.08em] text-white/65">
+                  <div className="font-spec text-[9px] sm:text-[10px] uppercase tracking-[0.06em] text-white/65">
                     HUB DISTANCE
                   </div>
-                  <div className="font-spec text-xl sm:text-2xl font-extrabold text-white mt-0.5">
+                  <div className="font-spec text-lg sm:text-2xl font-extrabold text-white mt-0.5">
                     {activeZone.dist}
                   </div>
                 </div>
                 <div>
-                  <div className="font-spec text-[10px] uppercase tracking-[0.08em] text-white/65">
+                  <div className="font-spec text-[9px] sm:text-[10px] uppercase tracking-[0.06em] text-white/65">
                     PINCODE
                   </div>
-                  <div className="font-spec text-xl sm:text-2xl font-extrabold text-[#FFB324] mt-0.5">
+                  <div className="font-spec text-lg sm:text-2xl font-extrabold text-[#FFB324] mt-0.5">
                     {activeZone.pin}
                   </div>
                 </div>
               </div>
 
-              <div className="flex flex-wrap items-center gap-4">
-                <Magnetic>
+              <div className="flex flex-col sm:flex-row items-stretch sm:items-center gap-3 sm:gap-4">
+                <Magnetic className="w-full sm:w-auto">
                   <a
                     href={webAppUrl}
                     target="_blank"
@@ -131,7 +131,7 @@ export const ServiceAreasRadar = () => {
                         area: activeZone.slug,
                       })
                     }
-                    className="spinzo-btn-light inline-flex items-center gap-2 px-6 py-3.5 rounded-full text-sm font-extrabold"
+                    className="spinzo-btn-light w-full sm:w-auto inline-flex items-center justify-center gap-2 px-6 py-3.5 rounded-full text-sm font-extrabold"
                   >
                     <span>Book Pickup in {activeZone.name}</span>
                     <ArrowRightIcon size={16} weight="bold" />
@@ -139,7 +139,7 @@ export const ServiceAreasRadar = () => {
                 </Magnetic>
                 <Link
                   href="/service-areas"
-                  className="text-xs font-bold text-white/90 hover:text-[#10E5B2] transition-colors"
+                  className="text-xs font-bold text-white/90 hover:text-[#10E5B2] transition-colors text-center sm:text-left"
                 >
                   Full coverage map →
                 </Link>
@@ -250,17 +250,17 @@ export const ServiceAreasRadar = () => {
             </div>
           </div>
 
-          {/* All 20 Neighborhood SEO Directory Links (Preserved for Crawlability & Local SEO) */}
-          <div className="mt-10 pt-8 border-t border-white/15">
-            <div className="font-spec text-[10.5px] font-bold uppercase tracking-[0.1em] text-white/70 mb-3.5">
+          {/* All 20 Neighborhood SEO Directory Links (1-Row Horizontal Scroll on Mobile, Wrapped on Desktop) */}
+          <div className="mt-7 lg:mt-10 pt-6 lg:pt-8 border-t border-white/15">
+            <div className="font-spec text-[10px] sm:text-[10.5px] font-bold uppercase tracking-[0.1em] text-white/70 mb-3">
               ALL {SERVICE_LOCATIONS.length} SERVED SOUTH BENGALURU NEIGHBORHOODS:
             </div>
-            <div className="flex flex-wrap gap-2">
+            <div className="flex flex-nowrap lg:flex-wrap overflow-x-auto lg:overflow-visible no-scrollbar gap-1.5 lg:gap-2 -mx-4 px-4 lg:mx-0 lg:px-0 pb-1 lg:pb-0">
               {SERVICE_LOCATIONS.map((loc) => (
                 <Link
                   key={loc.slug}
                   href={`/locations/${loc.slug}`}
-                  className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-full bg-white/10 hover:bg-white text-white hover:text-[#08142C] text-xs font-semibold transition-colors"
+                  className="shrink-0 inline-flex items-center gap-1.5 px-3 py-1.5 rounded-full bg-white/10 hover:bg-white text-white hover:text-[#08142C] text-xs font-semibold transition-colors whitespace-nowrap"
                 >
                   <span>{loc.name}</span>
                   <span className="font-spec text-[10px] opacity-70">{loc.pincode}</span>

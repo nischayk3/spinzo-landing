@@ -54,12 +54,12 @@ export const Navbar = () => {
 
   return (
     <>
-      <header className="fixed top-0 left-0 right-0 z-50 px-3 sm:px-6 pt-3 pointer-events-none">
+      <header className="fixed top-0 left-0 right-0 z-50 px-2.5 sm:px-6 pt-2 lg:pt-3 pointer-events-none">
         <div
           className={`pointer-events-auto max-w-7xl mx-auto transition-all duration-300 ease-out rounded-full ${
             scrolled || mobileOpen
-              ? "bg-white/88 backdrop-blur-xl shadow-[0_8px_32px_-8px_rgba(7,20,46,0.14),0_0_0_1px_rgba(15,82,255,0.10)] px-3.5 sm:px-5 h-15"
-              : "bg-white/65 backdrop-blur-md shadow-[0_2px_12px_-4px_rgba(7,20,46,0.06),0_0_0_1px_rgba(8,20,44,0.06)] px-4 sm:px-6 h-16"
+              ? "bg-white/90 backdrop-blur-xl shadow-[0_8px_32px_-8px_rgba(7,20,46,0.14),0_0_0_1px_rgba(15,82,255,0.10)] px-3 sm:px-5 h-14 lg:h-15"
+              : "bg-white/75 backdrop-blur-md shadow-[0_2px_12px_-4px_rgba(7,20,46,0.06),0_0_0_1px_rgba(8,20,44,0.06)] px-3.5 sm:px-6 h-14 lg:h-16"
           } flex items-center justify-between`}
         >
           {/* Left: Authentic SpinZo Brand Icon + Wordmark */}
@@ -145,24 +145,34 @@ export const Navbar = () => {
             </a>
           </div>
 
-          {/* Mobile Controls (44x44px touch targets) */}
-          <div className="lg:hidden flex items-center gap-2">
+          {/* Mobile Controls (Compact sticky Book CTA + Phone + Menu) */}
+          <div className="lg:hidden flex items-center gap-1.5">
+            <a
+              href={webAppUrl}
+              target="_blank"
+              rel="noopener noreferrer"
+              onClick={() => trackBookingConversion("Schedule Pickup Navbar Mobile")}
+              className="spinzo-btn-primary inline-flex items-center gap-1 px-3.5 py-2 text-xs font-bold rounded-full whitespace-nowrap"
+            >
+              <span>Book</span>
+              <ArrowUpRightIcon size={13} weight="bold" />
+            </a>
             <a
               href="tel:+917676878832"
               onClick={() => trackPhoneClick("navbar_mobile")}
-              className="w-11 h-11 rounded-full bg-[#EDF5FF] text-[#0F52FF] flex items-center justify-center hover:bg-[#0F52FF] hover:text-white transition-colors"
+              className="w-10 h-10 rounded-full bg-[#EDF5FF] text-[#0F52FF] flex items-center justify-center hover:bg-[#0F52FF] hover:text-white transition-colors"
               aria-label="Call SpinZo"
             >
-              <PhoneIcon size={18} weight="duotone" />
+              <PhoneIcon size={17} weight="duotone" />
             </a>
             <button
               type="button"
-              className="w-11 h-11 rounded-full bg-[#08142C] text-white flex items-center justify-center"
+              className="w-10 h-10 rounded-full bg-[#08142C] text-white flex items-center justify-center"
               onClick={() => setMobileOpen(!mobileOpen)}
               aria-label="Toggle navigation menu"
               aria-expanded={mobileOpen}
             >
-              {mobileOpen ? <XIcon size={19} weight="bold" /> : <ListIcon size={19} weight="bold" />}
+              {mobileOpen ? <XIcon size={18} weight="bold" /> : <ListIcon size={18} weight="bold" />}
             </button>
           </div>
         </div>
@@ -191,33 +201,33 @@ export const Navbar = () => {
                     </Link>
                   ))}
                 </div>
-                <div className="pt-4 grid grid-cols-2 gap-2.5">
-                  <a
-                    href={appDownloadUrl}
-                    target="_blank"
-                    rel="noopener noreferrer"
-                    data-appsflyer-link="true"
-                    className="store-download-btn px-4 py-3 text-xs font-bold text-[#08142C] bg-[#EDF5FF] rounded-full flex items-center justify-center gap-1.5"
-                    onClick={() => {
-                      trackBookingConversion("Mobile Menu Download App");
-                      setMobileOpen(false);
-                    }}
-                  >
-                    <DeviceMobileIcon size={16} weight="duotone" className="text-[#0F52FF]" />
-                    <span>Get App</span>
-                  </a>
+                <div className="pt-4 flex flex-col sm:grid sm:grid-cols-2 gap-2.5">
                   <a
                     href={webAppUrl}
                     target="_blank"
                     rel="noopener noreferrer"
-                    className="spinzo-btn-primary px-4 py-3 text-xs font-bold rounded-full flex items-center justify-center gap-1"
+                    className="spinzo-btn-primary px-4 py-3.5 text-sm font-bold rounded-full flex items-center justify-center gap-1.5 whitespace-nowrap"
                     onClick={() => {
                       trackBookingConversion("Mobile Menu Schedule Pickup Web");
                       setMobileOpen(false);
                     }}
                   >
                     <span>Schedule Pickup</span>
-                    <ArrowUpRightIcon size={14} weight="bold" />
+                    <ArrowUpRightIcon size={15} weight="bold" />
+                  </a>
+                  <a
+                    href={appDownloadUrl}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    data-appsflyer-link="true"
+                    className="store-download-btn px-4 py-3 text-xs font-bold text-[#08142C] bg-[#EDF5FF] rounded-full flex items-center justify-center gap-1.5 whitespace-nowrap"
+                    onClick={() => {
+                      trackBookingConversion("Mobile Menu Download App");
+                      setMobileOpen(false);
+                    }}
+                  >
+                    <DeviceMobileIcon size={16} weight="duotone" className="text-[#0F52FF]" />
+                    <span>Get SpinZo App</span>
                   </a>
                 </div>
               </div>
@@ -227,7 +237,7 @@ export const Navbar = () => {
       </header>
 
       {/* Fixed header spacer across all routes */}
-      <div className="h-20 sm:h-22" />
+      <div className="h-[68px] sm:h-20 lg:h-22" />
     </>
   );
 };

@@ -66,21 +66,21 @@ const CUSTODY_STAGES = [
 
 export const HowItWorks = () => {
   return (
-    <section id="how-it-works" className="py-16 lg:py-28 bg-white text-[#08142C]">
+    <section id="how-it-works" className="py-12 lg:py-28 bg-white text-[#08142C]">
       <div className="max-w-7xl mx-auto px-5 md:px-8">
-        <div className="grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-14 items-start">
+        <div className="grid grid-cols-1 lg:grid-cols-12 gap-6 lg:gap-14 items-start">
           {/* Left Sticky Editorial Rail (5 cols) */}
           <div className="lg:col-span-5 lg:sticky lg:top-28">
-            <span className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-[#EDF5FF] text-[#0F52FF] font-spec text-[11px] font-bold uppercase tracking-[0.08em] mb-4">
+            <span className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-[#EDF5FF] text-[#0F52FF] font-spec text-[10.5px] sm:text-[11px] font-bold uppercase tracking-[0.08em] mb-3 lg:mb-4">
               HOW IT WORKS
             </span>
-            <h2 className="text-3xl sm:text-4xl lg:text-[46px] font-extrabold tracking-[-0.035em] leading-[1.04] text-[#08142C] font-display mb-5">
+            <h2 className="text-[28px] sm:text-4xl lg:text-[46px] font-extrabold tracking-[-0.035em] leading-[1.04] text-[#08142C] font-display mb-3 lg:mb-5">
               Track every spin like a{" "}
               <em className="font-editorial font-normal italic text-[#0F52FF]">
                 flight.
               </em>
             </h2>
-            <p className="text-[15.5px] text-[#3F4E6B] leading-[1.65]">
+            <p className="text-[14.5px] lg:text-[15.5px] text-[#3F4E6B] leading-[1.6]">
               Four simple handoffs — every bag weighed at your door, washed alone, and delivered crisp so you never wonder where your favorite white shirt went.
             </p>
           </div>
@@ -101,11 +101,11 @@ export const HowItWorks = () => {
                 return (
                   <motion.article
                     key={stage.step}
-                    initial={{ opacity: 0, y: 20 }}
+                    initial={{ opacity: 0, y: 16 }}
                     whileInView={{ opacity: 1, y: 0 }}
-                    viewport={{ once: true, amount: 0.25 }}
-                    transition={{ duration: 0.55, delay: idx * 0.04, ease: STUDIO_EASE }}
-                    className={`lg:sticky ${stage.stickyTop} ${stage.cardBg} rounded-[28px] p-6 sm:p-8 shadow-[0_18px_44px_-12px_rgba(7,20,46,0.12),0_0_0_1px_rgba(8,20,44,0.07)] w-[84vw] sm:w-[62vw] lg:w-auto shrink-0 snap-start flex flex-col justify-between`}
+                    viewport={{ once: true, amount: "some" }}
+                    transition={{ duration: 0.45, delay: idx * 0.04, ease: STUDIO_EASE }}
+                    className={`lg:sticky ${stage.stickyTop} ${stage.cardBg} rounded-[24px] lg:rounded-[28px] p-5 sm:p-8 shadow-[0_18px_44px_-12px_rgba(7,20,46,0.12),0_0_0_1px_rgba(8,20,44,0.07)] w-[80vw] sm:w-[62vw] lg:w-auto shrink-0 snap-start flex flex-col justify-between`}
                   >
                   <div className="flex flex-wrap items-center justify-between gap-3 mb-5">
                     <div className="flex items-center gap-3">

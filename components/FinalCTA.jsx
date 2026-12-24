@@ -33,28 +33,28 @@ export const FinalCTA = () => {
   };
 
   return (
-    <section id="cta" className="py-12 sm:py-16 lg:py-20 px-3 sm:px-6 bg-[#FAF8F3]">
-      <div className="relative max-w-7xl mx-auto rounded-[32px] sm:rounded-[40px] bg-[#07142E] text-white overflow-hidden shadow-[0_32px_72px_-16px_rgba(7,20,46,0.45)] surface-grain">
+    <section id="cta" className="py-8 sm:py-16 lg:py-20 px-2.5 sm:px-6 bg-[#FAF8F3]">
+      <div className="relative max-w-7xl mx-auto rounded-[26px] sm:rounded-[40px] bg-[#07142E] text-white overflow-hidden shadow-[0_32px_72px_-16px_rgba(7,20,46,0.45)] surface-grain">
         <HydroWaveCanvas
           variant="dark"
           className="absolute inset-0 w-full h-full opacity-90"
         />
 
-        <div className="relative z-10 p-7 sm:p-12 lg:p-16 grid grid-cols-1 lg:grid-cols-12 gap-10 items-center">
+        <div className="relative z-10 p-5 sm:p-12 lg:p-16 grid grid-cols-1 lg:grid-cols-12 gap-6 lg:gap-10 items-center">
           <div className="lg:col-span-7 text-left">
-            <span className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-[#10E5B2]/15 border border-[#10E5B2]/30 font-spec text-[11px] font-bold uppercase tracking-[0.08em] text-[#10E5B2] mb-4">
+            <span className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-[#10E5B2]/15 border border-[#10E5B2]/30 font-spec text-[10.5px] sm:text-[11px] font-bold uppercase tracking-[0.08em] text-[#10E5B2] mb-3.5">
               <span className="w-1.5 h-1.5 rounded-full bg-[#10E5B2]" />
               OPEN 7 DAYS · 08:00 TO 22:00
             </span>
 
-            <h2 className="text-3xl sm:text-4xl lg:text-[50px] font-extrabold tracking-[-0.035em] leading-[1.03] text-white font-display mb-4">
+            <h2 className="text-[28px] sm:text-4xl lg:text-[50px] font-extrabold tracking-[-0.035em] leading-[1.03] text-white font-display mb-3 lg:mb-4">
               Your neighbours already quit{" "}
               <em className="font-editorial font-normal italic text-[#10E5B2]">
                 Sunday
               </em>{" "}
               laundry.
             </h2>
-            <p className="text-[15.5px] sm:text-[17px] text-[#CBD5E1] leading-[1.6] max-w-xl mb-6">
+            <p className="text-[14.5px] sm:text-[17px] text-[#CBD5E1] leading-[1.58] max-w-xl mb-5 lg:mb-6">
               Drop one bag by the door today. Spend this weekend over coffee in Koramangala or HSR — not babysitting a balcony drying rack.
             </p>
 
@@ -62,7 +62,7 @@ export const FinalCTA = () => {
             <button
               type="button"
               onClick={handleCopy}
-              className="inline-flex items-center gap-2.5 px-4 py-2.5 rounded-full bg-white/10 hover:bg-white/16 border border-white/20 backdrop-blur-md transition-colors"
+              className="w-full sm:w-auto inline-flex items-center justify-center gap-2.5 px-4 py-2.5 rounded-full bg-white/10 hover:bg-white/16 border border-white/20 backdrop-blur-md transition-colors"
             >
               <SparkleIcon size={16} weight="duotone" className="text-[#FFB324]" />
               <span className="font-spec text-[11px] uppercase tracking-[0.06em] text-[#CBD5E1]">
@@ -86,14 +86,14 @@ export const FinalCTA = () => {
                 target="_blank"
                 rel="noopener noreferrer"
                 onClick={() => trackBookingConversion("Final CTA Web App")}
-                className="spinzo-btn-light w-full inline-flex items-center justify-center gap-2.5 px-6 py-4 rounded-full font-extrabold text-[15.5px]"
+                className="spinzo-btn-light w-full inline-flex items-center justify-center gap-2 px-5 py-3.5 sm:px-6 sm:py-4 rounded-full font-extrabold text-[14.5px] sm:text-[15.5px] whitespace-nowrap"
               >
                 <span>Schedule 30-Min Pickup on Web</span>
-                <ArrowRightIcon size={18} weight="bold" />
+                <ArrowRightIcon size={17} weight="bold" />
               </a>
             </Magnetic>
 
-            <div className="grid grid-cols-2 gap-3">
+            <div className="grid grid-cols-2 gap-2.5 sm:gap-3">
               <a
                 href={appDownloadUrl}
                 target="_blank"

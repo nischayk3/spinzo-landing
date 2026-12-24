@@ -63,28 +63,28 @@ export const TurnaroundModes = () => {
   return (
     <section
       id="speed"
-      className="py-16 lg:py-24 bg-[#EDF5FF] text-[#08142C] relative overflow-hidden"
+      className="py-12 lg:py-24 bg-[#EDF5FF] text-[#08142C] relative overflow-hidden"
     >
       <div className="max-w-7xl mx-auto px-5 md:px-8 relative z-10">
         {/* Centered Header + Spring-Gliding Pickup Window Selector */}
-        <div className="max-w-3xl mx-auto text-center mb-10 sm:mb-12">
-          <span className="inline-flex items-center gap-1.5 px-3.5 py-1 rounded-full bg-white text-[#0F52FF] font-spec text-[11px] font-bold uppercase tracking-[0.08em] shadow-[0_2px_10px_-2px_rgba(15,82,255,0.12)] mb-4">
+        <div className="max-w-3xl mx-auto text-center mb-7 sm:mb-12">
+          <span className="inline-flex items-center gap-1.5 px-3.5 py-1 rounded-full bg-white text-[#0F52FF] font-spec text-[10.5px] sm:text-[11px] font-bold uppercase tracking-[0.08em] shadow-[0_2px_10px_-2px_rgba(15,82,255,0.12)] mb-3.5">
             <ClockIcon size={14} weight="fill" />
             ON YOUR SCHEDULE
           </span>
-          <h2 className="text-3xl sm:text-4xl lg:text-[48px] font-extrabold tracking-[-0.035em] leading-[1.04] text-[#08142C] font-display mb-4">
+          <h2 className="text-[28px] sm:text-4xl lg:text-[48px] font-extrabold tracking-[-0.035em] leading-[1.04] text-[#08142C] font-display mb-3 lg:mb-4">
             Back in{" "}
             <em className="font-editorial font-normal italic text-[#0F52FF]">
               hours,
             </em>{" "}
             not four rainy days.
           </h2>
-          <p className="text-[15.5px] sm:text-[17px] text-[#3F4E6B] leading-[1.6] mb-8">
+          <p className="text-[14.5px] sm:text-[17px] text-[#3F4E6B] leading-[1.58] mb-5 lg:mb-8">
             Because we focus strictly on fast solo-drum washing, stain care, and commercial steam pressing — with zero 5-day chemical dry-cleaning queues — your bag goes straight into an open machine.
           </p>
 
-          {/* Spring-Gliding Pickup Slot Switcher */}
-          <div className="inline-flex flex-wrap justify-center gap-1 p-1.5 rounded-full bg-white shadow-[0_8px_24px_-6px_rgba(7,20,46,0.10),0_0_0_1px_rgba(15,82,255,0.08)]">
+          {/* Spring-Gliding Pickup Slot Switcher (Crisp 1-Row 3-Col Grid on Mobile, Pill on Desktop) */}
+          <div className="grid grid-cols-3 w-full max-w-md mx-auto sm:inline-flex sm:w-auto sm:max-w-none gap-1 p-1 sm:p-1.5 rounded-2xl sm:rounded-full bg-white shadow-[0_8px_24px_-6px_rgba(7,20,46,0.10),0_0_0_1px_rgba(15,82,255,0.08)]">
             {Object.entries(DISPATCH_WINDOWS).map(([key, item]) => {
               const isActive = slot === key;
               const Icon = item.icon;
@@ -93,7 +93,7 @@ export const TurnaroundModes = () => {
                   key={key}
                   type="button"
                   onClick={() => setSlot(key)}
-                  className={`relative px-4 sm:px-5 py-2.5 rounded-full text-xs sm:text-[13.5px] font-bold transition-colors flex items-center gap-1.5 ${
+                  className={`relative px-2 py-2 sm:px-5 sm:py-2.5 rounded-xl sm:rounded-full text-[11px] sm:text-[13.5px] font-bold transition-colors flex flex-col sm:flex-row items-center justify-center gap-0.5 sm:gap-1.5 ${
                     isActive ? "text-white" : "text-[#3F4E6B] hover:text-[#08142C]"
                   }`}
                 >
@@ -101,15 +101,15 @@ export const TurnaroundModes = () => {
                     <motion.span
                       layoutId="dispatch-slot-pill"
                       transition={SPRING_SNAPPY}
-                      className="absolute inset-0 rounded-full bg-[#08142C] shadow-sm"
+                      className="absolute inset-0 rounded-xl sm:rounded-full bg-[#08142C] shadow-sm"
                     />
                   )}
                   <Icon
-                    size={16}
+                    size={15}
                     weight="duotone"
                     className={`relative z-10 ${isActive ? "text-[#10E5B2]" : "text-[#0F52FF]"}`}
                   />
-                  <span className="relative z-10">{item.label}</span>
+                  <span className="relative z-10 leading-tight">{item.label}</span>
                 </button>
               );
             })}
@@ -129,7 +129,7 @@ export const TurnaroundModes = () => {
         {/* Two Contrasting High-Craft Speed Cards (Horizontal snap-scroll on Mobile/Tablet, 2-col Grid on Desktop) */}
         <div className="flex lg:grid lg:grid-cols-2 overflow-x-auto lg:overflow-visible snap-x snap-mandatory gap-4 sm:gap-6 lg:gap-8 -mx-5 px-5 lg:mx-0 lg:px-0 pb-4 lg:pb-0 no-scrollbar">
           {/* Card 1: Vibrant Electric Hydro Cobalt Express Card */}
-          <div className="relative rounded-[32px] bg-[#0B42DC] bg-gradient-to-br from-[#0F52FF] via-[#0B42DC] to-[#002FB0] text-white p-6 sm:p-8 lg:p-9 overflow-hidden shadow-[0_28px_60px_-14px_rgba(15,82,255,0.45)] flex flex-col justify-between w-[86vw] sm:w-[68vw] lg:w-auto shrink-0 snap-center">
+          <div className="relative rounded-[26px] lg:rounded-[32px] bg-[#0B42DC] bg-gradient-to-br from-[#0F52FF] via-[#0B42DC] to-[#002FB0] text-white p-5 sm:p-8 lg:p-9 overflow-hidden shadow-[0_28px_60px_-14px_rgba(15,82,255,0.45)] flex flex-col justify-between w-[84vw] sm:w-[68vw] lg:w-auto shrink-0 snap-start">
             <HydroWaveCanvas
               variant="cobalt"
               className="absolute inset-0 w-full h-full opacity-75"
@@ -201,7 +201,7 @@ export const TurnaroundModes = () => {
           </div>
 
           {/* Card 2: Crisp Starch White Standard Card */}
-          <div className="spinzo-card rounded-[32px] p-6 sm:p-8 lg:p-9 flex flex-col justify-between w-[86vw] sm:w-[68vw] lg:w-auto shrink-0 snap-center">
+          <div className="spinzo-card rounded-[26px] lg:rounded-[32px] p-5 sm:p-8 lg:p-9 flex flex-col justify-between w-[84vw] sm:w-[68vw] lg:w-auto shrink-0 snap-start">
             <div>
               <div className="flex flex-wrap items-center justify-between gap-2 mb-6">
                 <span className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-[#D1FAE5] text-[#064E3B] font-spec text-[11px] font-extrabold uppercase tracking-[0.05em]">
@@ -248,7 +248,7 @@ export const TurnaroundModes = () => {
               </ul>
             </div>
 
-            <div className="flex flex-wrap items-center gap-4">
+            <div className="flex flex-col sm:flex-row items-center gap-3 sm:gap-4">
               <a
                 href={modeHref("standard")}
                 target="_blank"

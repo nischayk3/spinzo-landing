@@ -67,25 +67,25 @@ export const WhySpinzo = () => {
     <section
       id="why-spinzo"
       ref={sectionRef}
-      className="py-12 sm:py-16 lg:py-20 px-3 sm:px-6 bg-[#FAF8F3]"
+      className="py-8 sm:py-16 lg:py-20 px-2.5 sm:px-6 bg-[#FAF8F3]"
     >
       {/* Full-Bleed Inset Deep Midnight Cobalt Showcase */}
-      <div className="relative max-w-7xl mx-auto rounded-[32px] sm:rounded-[40px] bg-[#07142E] text-white overflow-hidden shadow-[0_32px_72px_-16px_rgba(7,20,46,0.42)] surface-grain">
+      <div className="relative max-w-7xl mx-auto rounded-[24px] sm:rounded-[40px] bg-[#07142E] text-white overflow-hidden shadow-[0_32px_72px_-16px_rgba(7,20,46,0.42)] surface-grain">
         {/* Interactive Fluid Wave Canvas in Midnight Cobalt */}
         <HydroWaveCanvas
           variant="dark"
           className="absolute inset-0 w-full h-full opacity-90"
         />
 
-        <div className="relative z-10 px-6 py-12 sm:px-10 sm:py-16 lg:px-14 lg:py-20">
+        <div className="relative z-10 px-4 py-8 sm:px-10 sm:py-16 lg:px-14 lg:py-20">
           {/* Top Header + Animated NumberFlow Telemetry */}
-          <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-12 items-end pb-10 mb-10 border-b border-white/10">
+          <div className="grid grid-cols-1 lg:grid-cols-12 gap-5 lg:gap-12 items-end pb-6 mb-6 lg:pb-10 lg:mb-10 border-b border-white/10">
             <div className="lg:col-span-7">
-              <span className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-[#10E5B2]/15 border border-[#10E5B2]/30 font-spec text-[11px] font-bold uppercase tracking-[0.08em] text-[#10E5B2] mb-4">
+              <span className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-[#10E5B2]/15 border border-[#10E5B2]/30 font-spec text-[10.5px] sm:text-[11px] font-bold uppercase tracking-[0.08em] text-[#10E5B2] mb-3 lg:mb-4">
                 <DropIcon size={14} weight="fill" />
                 THE BANGALORE WARDROBE TAX
               </span>
-              <h2 className="text-3xl sm:text-4xl lg:text-[50px] font-extrabold tracking-[-0.035em] leading-[1.03] font-display text-white">
+              <h2 className="text-[28px] sm:text-4xl lg:text-[50px] font-extrabold tracking-[-0.035em] leading-[1.04] font-display text-white">
                 Hard water is quietly{" "}
                 <em className="font-editorial font-normal italic text-[#10E5B2]">
                   aging
@@ -95,39 +95,39 @@ export const WhySpinzo = () => {
             </div>
 
             {/* Live NumberFlow Proof Strip */}
-            <div className="lg:col-span-5 grid grid-cols-3 gap-3">
-              <div className="p-3.5 rounded-2xl bg-white/[0.06] border border-white/10">
-                <div className="font-spec text-2xl sm:text-[28px] font-extrabold text-[#10E5B2]">
+            <div className="lg:col-span-5 grid grid-cols-3 gap-2 sm:gap-3">
+              <div className="p-2.5 sm:p-3.5 rounded-2xl bg-white/[0.06] border border-white/10">
+                <div className="font-spec text-xl sm:text-[28px] font-extrabold text-[#10E5B2]">
                   &lt;<NumberFlow value={isInView ? 35 : 90} />
                 </div>
-                <div className="font-spec text-[10px] uppercase tracking-[0.06em] text-[#94A3B8] mt-1">
+                <div className="font-spec text-[9px] sm:text-[10px] uppercase tracking-[0.05em] text-[#94A3B8] mt-1 leading-tight">
                   PPM RO WATER
                 </div>
               </div>
-              <div className="p-3.5 rounded-2xl bg-white/[0.06] border border-white/10">
-                <div className="font-spec text-2xl sm:text-[28px] font-extrabold text-white">
+              <div className="p-2.5 sm:p-3.5 rounded-2xl bg-white/[0.06] border border-white/10">
+                <div className="font-spec text-xl sm:text-[28px] font-extrabold text-white">
                   <NumberFlow value={isInView ? 1 : 0} />:1
                 </div>
-                <div className="font-spec text-[10px] uppercase tracking-[0.06em] text-[#94A3B8] mt-1">
-                  SOLO DRUM LOT
+                <div className="font-spec text-[9px] sm:text-[10px] uppercase tracking-[0.05em] text-[#94A3B8] mt-1 leading-tight">
+                  SOLO DRUM
                 </div>
               </div>
-              <div className="p-3.5 rounded-2xl bg-white/[0.06] border border-white/10">
-                <div className="font-spec text-2xl sm:text-[28px] font-extrabold text-[#FFB324]">
+              <div className="p-2.5 sm:p-3.5 rounded-2xl bg-white/[0.06] border border-white/10">
+                <div className="font-spec text-xl sm:text-[28px] font-extrabold text-[#FFB324]">
                   <NumberFlow value={isInView ? 4 : 0} suffix="h+" />
                 </div>
-                <div className="font-spec text-[10px] uppercase tracking-[0.06em] text-[#94A3B8] mt-1">
+                <div className="font-spec text-[9px] sm:text-[10px] uppercase tracking-[0.05em] text-[#94A3B8] mt-1 leading-tight">
                   SAVED WEEKLY
                 </div>
               </div>
             </div>
           </div>
 
-          {/* Main Interactive Split: Left Animated Hairline Care Specs | Right Draggable Water-TDS Fabric Lens */}
-          <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-10 items-center">
+          {/* Main Interactive Split: Comparison Slider FIRST on Mobile, Side-by-Side on Desktop */}
+          <div className="grid grid-cols-1 lg:grid-cols-12 gap-6 lg:gap-10 items-center">
             {/* Left (5 cols): 4 Animated Hairline Garment Rules */}
-            <div className="lg:col-span-5 space-y-5">
-              <p className="text-[15.5px] text-[#CBD5E1] leading-[1.65]">
+            <div className="lg:col-span-5 space-y-4 lg:space-y-5">
+              <p className="text-[14.5px] sm:text-[15.5px] text-[#CBD5E1] leading-[1.6]">
                 South Bangalore tanker and borewell water routinely hits 500–750 PPM hardness — turning crisp whites chalky and stiffening cotton towels within weeks. We run every single customer bag through its own isolated drum with RO-softened water and vacuum steam finishing.
               </p>
 
@@ -228,14 +228,14 @@ export const WhySpinzo = () => {
               </div>
             </div>
 
-            {/* Right (7 cols): Interactive Draggable Hard-Water vs. SpinZo Pure RO Lens */}
-            <div className="lg:col-span-7">
-              <div className="flex items-center justify-between mb-3 px-1">
-                <span className="font-spec text-[11px] font-bold uppercase tracking-[0.08em] text-[#94A3B8]">
-                  INTERACTIVE COMPARISON · DRAG TO INSPECT
+            {/* Right (7 cols): Interactive Draggable Hard-Water vs. SpinZo Pure RO Lens (First on Mobile!) */}
+            <div className="lg:col-span-7 order-first lg:order-none">
+              <div className="flex items-center justify-between mb-2.5 px-1">
+                <span className="font-spec text-[10.5px] sm:text-[11px] font-bold uppercase tracking-[0.06em] text-[#94A3B8]">
+                  <span className="hidden sm:inline">INTERACTIVE COMPARISON · </span>DRAG TO COMPARE
                 </span>
-                <span className="font-spec text-[11px] text-[#10E5B2] font-semibold">
-                  ← SLIDE HANDLE →
+                <span className="font-spec text-[10.5px] sm:text-[11px] text-[#10E5B2] font-semibold">
+                  ← SLIDE →
                 </span>
               </div>
 
@@ -265,32 +265,32 @@ export const WhySpinzo = () => {
                   if (isDragging) updatePosFromClientX(e.clientX);
                 }}
                 onPointerUp={() => setIsDragging(false)}
-                className="relative h-[320px] sm:h-[390px] lg:h-[410px] rounded-[28px] overflow-hidden select-none touch-none cursor-ew-resize border border-white/15 shadow-[0_24px_56px_-12px_rgba(0,0,0,0.55)] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#10E5B2]"
+                className="relative h-[295px] sm:h-[390px] lg:h-[410px] rounded-[22px] sm:rounded-[28px] overflow-hidden select-none touch-none cursor-ew-resize border border-white/15 shadow-[0_24px_56px_-12px_rgba(0,0,0,0.55)] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#10E5B2]"
               >
                 {/* RIGHT LAYER (Underneath): SpinZo Pure RO Standard */}
-                <div className="absolute inset-0 bg-gradient-to-br from-[#0F52FF] via-[#0B3AC7] to-[#08227A] p-6 sm:p-8 flex flex-col justify-between">
+                <div className="absolute inset-0 bg-gradient-to-br from-[#0F52FF] via-[#0B3AC7] to-[#08227A] p-4 sm:p-8 flex flex-col justify-between">
                   <div className="flex justify-end">
-                    <span className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-[#10E5B2] text-[#064E3B] font-spec text-[11px] font-extrabold">
-                      <CheckCircleIcon size={15} weight="fill" />
-                      SPINZO PURE RO · &lt;35 PPM
+                    <span className="inline-flex items-center gap-1 px-2.5 py-0.5 sm:px-3 sm:py-1 rounded-full bg-[#10E5B2] text-[#064E3B] font-spec text-[9.5px] sm:text-[11px] font-extrabold">
+                      <CheckCircleIcon size={13} weight="fill" />
+                      SPINZO RO · &lt;35 PPM
                     </span>
                   </div>
 
-                  <div className="ml-auto max-w-[300px] text-right space-y-3">
-                    <div className="font-display text-2xl sm:text-3xl font-extrabold text-white leading-tight">
+                  <div className="ml-auto max-w-[240px] sm:max-w-[300px] text-right space-y-2 sm:space-y-3">
+                    <div className="font-display text-lg sm:text-3xl font-extrabold text-white leading-tight">
                       Lofted cotton. Zero mineral chalk.
                     </div>
-                    <ul className="space-y-2 text-xs sm:text-[13.5px] text-white/92 font-medium">
-                      <li>✓ Dedicated 1:1 solo stainless drum</li>
+                    <ul className="space-y-1.5 sm:space-y-2 text-[11.5px] sm:text-[13.5px] text-white/92 font-medium">
+                      <li>✓ Dedicated 1:1 solo drum</li>
                       <li>✓ Gentle plant-safe wash</li>
                       <li>✓ Matte, wrinkle-free steam press</li>
-                      <li>✓ Same-day 6–8 hr express return</li>
+                      <li>✓ Same-day 6–8 hr return</li>
                     </ul>
                   </div>
 
                   <div className="flex justify-end">
-                    <span className="font-spec text-[10.5px] uppercase tracking-[0.08em] text-[#10E5B2]">
-                      SOFTENED RO WATER · VERIFIED DAILY
+                    <span className="font-spec text-[9.5px] sm:text-[10.5px] uppercase tracking-[0.06em] text-[#10E5B2]">
+                      SOFTENED RO WATER · DAILY
                     </span>
                   </div>
                 </div>
@@ -298,32 +298,32 @@ export const WhySpinzo = () => {
                 {/* LEFT LAYER (Clipped by sliderPos): Ordinary Borewell & Bulk Dhobi */}
                 <div
                   style={{ clipPath: `inset(0 ${100 - sliderPos}% 0 0)` }}
-                  className={`absolute inset-0 bg-gradient-to-br from-[#2B2927] via-[#1F1D1B] to-[#171614] p-6 sm:p-8 flex flex-col justify-between ${
+                  className={`absolute inset-0 bg-gradient-to-br from-[#2B2927] via-[#1F1D1B] to-[#171614] p-4 sm:p-8 flex flex-col justify-between ${
                     isDragging ? "" : "transition-[clip-path] duration-150 ease-out"
                   }`}
                 >
                   <div>
-                    <span className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-[#FEF3C7]/15 border border-[#F59E0B]/40 text-[#FBBF24] font-spec text-[11px] font-bold">
-                      <WarningCircleIcon size={15} weight="fill" />
-                      BOREWELL &amp; BULK APPS · 620 PPM
+                    <span className="inline-flex items-center gap-1 px-2.5 py-0.5 sm:px-3 sm:py-1 rounded-full bg-[#FEF3C7]/15 border border-[#F59E0B]/40 text-[#FBBF24] font-spec text-[9.5px] sm:text-[11px] font-bold">
+                      <WarningCircleIcon size={13} weight="fill" />
+                      BOREWELL · 620 PPM
                     </span>
                   </div>
 
-                  <div className="max-w-[300px] text-left space-y-3">
-                    <div className="font-display text-2xl sm:text-3xl font-extrabold text-[#D6D3D1] leading-tight">
+                  <div className="max-w-[240px] sm:max-w-[300px] text-left space-y-2 sm:space-y-3">
+                    <div className="font-display text-lg sm:text-3xl font-extrabold text-[#D6D3D1] leading-tight">
                       Stiff fibers. Faded darks. Mixed loads.
                     </div>
-                    <ul className="space-y-2 text-xs sm:text-[13.5px] text-[#A8A29E] font-medium">
-                      <li>✕ Strangers&apos; clothes tumbled together</li>
-                      <li>✕ Hard-water mineral residue &amp; soda</li>
-                      <li>✕ Glossy charcoal-iron scorch marks</li>
-                      <li>✕ 3–5 day monsoon rack delays</li>
+                    <ul className="space-y-1.5 sm:space-y-2 text-[11.5px] sm:text-[13.5px] text-[#A8A29E] font-medium">
+                      <li>✕ Strangers&apos; clothes mixed</li>
+                      <li>✕ Hard-water mineral residue</li>
+                      <li>✕ Coal-iron scorch shine</li>
+                      <li>✕ 3–5 day monsoon delays</li>
                     </ul>
                   </div>
 
                   <div>
-                    <span className="font-spec text-[10.5px] uppercase tracking-[0.08em] text-[#A8A29E]">
-                      TYPICAL SOUTH BLR TANKER WATER
+                    <span className="font-spec text-[9.5px] sm:text-[10.5px] uppercase tracking-[0.06em] text-[#A8A29E]">
+                      SOUTH BLR TANKER WATER
                     </span>
                   </div>
                 </div>
@@ -335,11 +335,11 @@ export const WhySpinzo = () => {
                 >
                   <div className="w-[2px] h-full bg-white/90 shadow-[0_0_14px_rgba(16,229,178,0.85)]" />
                   <div
-                    className={`absolute w-12 h-12 rounded-full bg-white text-[#07142E] flex items-center justify-center shadow-[0_10px_28px_rgba(0,0,0,0.45),0_0_0_4px_rgba(16,229,178,0.35)] transition-transform ${
+                    className={`absolute w-10 h-10 sm:w-12 sm:h-12 rounded-full bg-white text-[#07142E] flex items-center justify-center shadow-[0_10px_28px_rgba(0,0,0,0.45),0_0_0_4px_rgba(16,229,178,0.35)] transition-transform ${
                       isDragging ? "scale-110" : "scale-100"
                     }`}
                   >
-                    <ArrowsLeftRightIcon size={20} weight="bold" />
+                    <ArrowsLeftRightIcon size={18} weight="bold" />
                   </div>
                 </div>
               </div>

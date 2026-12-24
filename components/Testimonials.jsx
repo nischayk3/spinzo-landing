@@ -69,16 +69,16 @@ export const Testimonials = () => {
   return (
     <section
       id="testimonials"
-      className="py-16 lg:py-24 bg-[#FAF8F3] text-[#08142C] overflow-hidden"
+      className="py-12 lg:py-24 bg-[#FAF8F3] text-[#08142C] overflow-hidden"
     >
-      <div className="max-w-7xl mx-auto px-5 md:px-8 mb-10 sm:mb-12">
-        <div className="flex flex-col md:flex-row md:items-end justify-between gap-4">
+      <div className="max-w-7xl mx-auto px-5 md:px-8 mb-6 sm:mb-12">
+        <div className="flex flex-col md:flex-row md:items-end justify-between gap-3 sm:gap-4">
           <div className="max-w-2xl">
-            <span className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-[#FEF3C7] text-[#92400E] font-spec text-[11px] font-bold uppercase tracking-[0.08em] mb-3.5">
+            <span className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-[#FEF3C7] text-[#92400E] font-spec text-[10.5px] sm:text-[11px] font-bold uppercase tracking-[0.08em] mb-3">
               <StarIcon size={13} weight="fill" className="text-[#F59E0B]" />
               NEIGHBORHOOD NOTES
             </span>
-            <h2 className="text-3xl sm:text-4xl lg:text-[46px] font-extrabold tracking-[-0.035em] leading-[1.04] text-[#08142C] font-display">
+            <h2 className="text-[28px] sm:text-4xl lg:text-[46px] font-extrabold tracking-[-0.035em] leading-[1.04] text-[#08142C] font-display">
               Loved by apartments &amp; homes on our{" "}
               <em className="font-editorial font-normal italic text-[#0F52FF]">
                 daily
@@ -86,7 +86,10 @@ export const Testimonials = () => {
               route.
             </h2>
           </div>
-          <p className="font-spec text-xs font-bold uppercase tracking-[0.08em] text-[#64748B]">
+          <p className="lg:hidden font-spec text-[10.5px] font-bold uppercase tracking-[0.08em] text-[#475569]">
+            SWIPE TO EXPLORE · SOUTH BENGALURU
+          </p>
+          <p className="hidden lg:block font-spec text-xs font-bold uppercase tracking-[0.08em] text-[#64748B]">
             HOVER OR DRAG TO PAUSE · SOUTH BENGALURU
           </p>
         </div>
@@ -99,9 +102,9 @@ export const Testimonials = () => {
             {[...DISPATCH_NOTES, ...DISPATCH_NOTES].map((item, idx) => (
               <article
                 key={`${item.zone}-${item.author}-${idx}`}
-                className="flex-[0_0_84%] sm:flex-[0_0_46%] lg:flex-[0_0_34%] min-w-0 pl-5 sm:pl-6 py-2"
+                className="flex-[0_0_82%] sm:flex-[0_0_46%] lg:flex-[0_0_34%] min-w-0 pl-4 sm:pl-6 py-2"
               >
-                <div className="spinzo-card spinzo-card-hover h-full rounded-[28px] p-6 sm:p-7 flex flex-col justify-between">
+                <div className="spinzo-card spinzo-card-hover h-full rounded-[24px] lg:rounded-[28px] p-5 sm:p-7 flex flex-col justify-between">
                   <div>
                     <div className="flex items-center justify-between gap-2 mb-5">
                       <span className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-[#EDF5FF] text-[#0F52FF] font-spec text-[10.5px] font-bold">
