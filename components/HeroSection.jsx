@@ -305,22 +305,22 @@ export const HeroSection = () => {
           className="absolute inset-0"
         >
           <Image
-            src="/images/spinzo-doorstep-laundry-pickup-bangalore.jpg"
-            alt="Sunlit pressed linen shirts hanging on wooden hangers in a South Bangalore apartment"
+            src="/images/spinzo-mobile-hero-editorial-bangalore.jpg"
+            alt="Sunlit pressed cream linen shirt with SpinZo violet tag beside a charcoal overshirt on matte walnut hangers in Bangalore morning light"
             fill
             preload={true}
             sizes="100vw"
-            className="object-cover object-[center_20%]"
+            className="object-cover object-top"
           />
         </motion.div>
 
-        {/* Multi-Stop Pure Obsidian Editorial Scrim (Zero Muddy Purple Wash) */}
+        {/* Subtle Top Vignette + Seamless Obsidian Floor Merge (lets the sunlit shirts shine untouched!) */}
         <div
           aria-hidden="true"
           className="absolute inset-0"
           style={{
             background:
-              "linear-gradient(180deg, rgba(18,8,34,0.48) 0%, rgba(18,8,34,0.06) 24%, rgba(18,8,34,0.14) 44%, rgba(18,8,34,0.86) 68%, #120822 86%, #120822 100%)",
+              "linear-gradient(180deg, rgba(18,8,34,0.40) 0%, rgba(18,8,34,0.0) 18%, rgba(18,8,34,0.0) 54%, rgba(18,8,34,0.78) 72%, #120822 84%, #120822 100%)",
           }}
         />
 
