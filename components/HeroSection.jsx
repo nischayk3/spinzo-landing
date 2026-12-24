@@ -297,12 +297,12 @@ export const HeroSection = () => {
           headline, hairline inline area selector & iOS Slide-to-Schedule CTA.
       ===================================================================== */}
       <div className="lg:hidden relative min-h-[94svh] w-full bg-[#120822] text-[#FAF8F3] flex flex-col justify-end overflow-hidden">
-        {/* Full-Bleed Edge-to-Edge Editorial Photograph */}
+        {/* Full-Bleed Edge-to-Edge Editorial Photograph (positioned cleanly below Ghost Nav) */}
         <motion.div
-          initial={{ scale: 1.05 }}
+          initial={{ scale: 1.04 }}
           animate={{ scale: 1 }}
           transition={{ duration: 1.4, ease: STUDIO_EASE }}
-          className="absolute inset-0"
+          className="absolute inset-0 pt-10"
         >
           <Image
             src="/images/spinzo-mobile-hero-editorial-bangalore.jpg"
@@ -320,58 +320,72 @@ export const HeroSection = () => {
           className="absolute inset-0"
           style={{
             background:
-              "linear-gradient(180deg, rgba(18,8,34,0.40) 0%, rgba(18,8,34,0.0) 18%, rgba(18,8,34,0.0) 54%, rgba(18,8,34,0.78) 72%, #120822 84%, #120822 100%)",
+              "linear-gradient(180deg, rgba(18,8,34,0.44) 0%, rgba(18,8,34,0.0) 16%, rgba(18,8,34,0.0) 48%, rgba(18,8,34,0.72) 62%, #120822 76%, #120822 100%)",
           }}
         />
 
         {/* Bottom-Weighted Editorial Typography & Tactile Action Floor */}
-        <div className="relative z-10 px-6 pt-64 sm:pt-72 pb-7">
-          {/* 1. Bare Live-Service Signal (Zero Pill Box!) */}
-          <div className="flex items-center gap-2 mb-3">
-            <span className="relative flex h-1.5 w-1.5 shrink-0">
-              <span className="animate-ping absolute inline-flex h-full w-full rounded-full bg-[#10E5B2] opacity-80" />
-              <span className="relative inline-flex rounded-full h-1.5 w-1.5 bg-[#10E5B2]" />
-            </span>
-            <span className="font-spec text-[10.5px] font-medium uppercase tracking-[0.15em] text-[#FAF8F3]/80">
-              30-MIN PICKUP · 6–8 HR SOLO DRUM
+        <div className="relative z-10 px-5 pt-72 sm:pt-80 pb-6">
+          {/* 1. Crisp Frosted Live-Service Eyebrow (High Contrast Over Sunlit Linen) */}
+          <div className="mb-3">
+            <span className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-[#120822]/72 backdrop-blur-md border border-white/15">
+              <span className="relative flex h-1.5 w-1.5 shrink-0">
+                <span className="animate-ping absolute inline-flex h-full w-full rounded-full bg-[#10E5B2] opacity-80" />
+                <span className="relative inline-flex rounded-full h-1.5 w-1.5 bg-[#10E5B2]" />
+              </span>
+              <span className="font-spec text-[10px] font-semibold uppercase tracking-[0.14em] text-[#FAF8F3]">
+                30-MIN PICKUP · 6–8 HR SOLO DRUM
+              </span>
             </span>
           </div>
 
           {/* 2. Giant Editorial Display Serif Headline */}
-          <h1 className="font-editorial text-[46px] sm:text-[54px] font-normal leading-[0.96] tracking-[-0.02em] text-[#FAF8F3] mb-3">
+          <h1 className="font-editorial text-[46px] sm:text-[54px] font-normal leading-[0.95] tracking-[-0.02em] text-[#FAF8F3] mb-2.5 drop-shadow-[0_4px_16px_rgba(18,8,34,0.55)]">
             Your wardrobe,
             <br />
             <em className="italic text-[#C4B5FD]">returned</em> by evening.
           </h1>
 
           {/* 3. One-Line Craft Manifesto */}
-          <p className="text-[14px] leading-[1.48] text-[#FAF8F3]/72 max-w-[32ch] mb-5">
+          <p className="text-[13.5px] leading-[1.48] text-[#FAF8F3]/78 max-w-[33ch] mb-4">
             One solo drum per home. Doorstep pickup &amp; steam press across South Bangalore.
           </p>
 
-          {/* 4. Hairline-Only Inline Area Selector (Zero White Box!) */}
-          <button
-            type="button"
-            onClick={() => setAreaSheetOpen(true)}
-            className="w-full flex items-center justify-between py-2.5 mb-5 border-b border-[#FAF8F3]/22 text-left group"
-          >
-            <div className="flex items-baseline gap-2.5 min-w-0">
-              <span className="font-spec text-[10px] uppercase tracking-[0.16em] text-[#FAF8F3]/50 shrink-0">
+          {/* 4. Hairline-Only Inline Area Selector + Tap-to-Copy Code */}
+          <div className="flex items-center justify-between gap-2 py-2.5 mb-4 border-b border-[#FAF8F3]/20">
+            <button
+              type="button"
+              onClick={() => setAreaSheetOpen(true)}
+              className="flex items-baseline gap-2 min-w-0 text-left"
+            >
+              <span className="font-spec text-[10px] uppercase tracking-[0.15em] text-[#FAF8F3]/55 shrink-0">
                 AREA
               </span>
-              <span className="text-[15.5px] font-semibold text-[#FAF8F3] truncate inline-flex items-center gap-1">
+              <span className="text-[15px] font-semibold text-[#FAF8F3] truncate inline-flex items-center gap-1">
                 <span>{selectedArea.name}</span>
-                <CaretDownIcon size={13} weight="bold" className="text-[#FAF8F3]/60" />
+                <CaretDownIcon size={13} weight="bold" className="text-[#FAF8F3]/65" />
               </span>
+            </button>
+
+            <div className="flex items-center gap-3 shrink-0">
+              <span className="inline-flex items-center gap-1.5 font-spec text-xs font-semibold text-[#10E5B2]">
+                <span className="w-1.5 h-1.5 rounded-full bg-[#10E5B2]" />
+                <NumberFlow value={etaMinutes} suffix=" min" />
+              </span>
+              <button
+                type="button"
+                onClick={handleCopyCode}
+                aria-label="Copy welcome code SPINZO300"
+                className="inline-flex items-center gap-1 px-2.5 py-1 rounded-full bg-white/[0.08] border border-white/15 font-spec text-[10px] font-bold text-[#C4B5FD] hover:text-white transition-colors"
+              >
+                <span>{copied ? "COPIED" : "SPINZO300"}</span>
+                {copied ? <CheckIcon size={10} weight="bold" /> : <CopyIcon size={10} />}
+              </button>
             </div>
-            <span className="inline-flex items-center gap-1.5 font-spec text-xs font-semibold text-[#10E5B2] shrink-0">
-              <span className="w-1.5 h-1.5 rounded-full bg-[#10E5B2]" />
-              <NumberFlow value={etaMinutes} suffix=" min" />
-            </span>
-          </button>
+          </div>
 
           {/* 5. Signature Tactile iOS Slide-to-Schedule SpinZo Violet Capsule */}
-          <div className="mb-4">
+          <div className="mb-3">
             <SlideToSchedule
               areaName={selectedArea.name}
               etaText={selectedArea.shortEta}
@@ -385,48 +399,44 @@ export const HeroSection = () => {
             />
           </div>
 
-          {/* 6. Whisper-Quiet Monochrome Store & Code Bar on Obsidian Floor */}
-          <div className="flex flex-wrap items-center justify-between gap-2 pt-1 text-[11.5px]">
-            <div className="flex items-center gap-2.5 text-[#FAF8F3]/78">
-              <span className="text-[#FAF8F3]/45 text-[11px]">App:</span>
-              <a
-                href={appDownloadUrl}
-                target="_blank"
-                rel="noopener noreferrer"
-                data-appsflyer-link="true"
-                onClick={() => trackBookingConversion("Hero Mobile App Store", { area: selectedArea.slug })}
-                className="store-download-btn inline-flex items-center gap-1 font-semibold hover:text-white transition-colors"
-              >
-                <svg viewBox="0 0 24 24" className="w-3.5 h-3.5 fill-current" xmlns="http://www.w3.org/2000/svg">
-                  <path d="M18.71 19.5c-.83 1.24-1.71 2.45-3.05 2.47-1.34.03-1.77-.79-3.29-.79-1.53 0-2 .77-3.27.82-1.31.05-2.3-1.32-3.14-2.53C4.25 17 2.94 12.45 4.7 9.39c.87-1.52 2.43-2.48 4.12-2.51 1.28-.02 2.5.87 3.29.87.78 0 2.26-1.07 3.8-.91.65.03 2.47.26 3.64 1.98-.09.06-2.17 1.28-2.15 3.81.03 3.02 2.65 4.03 2.68 4.04-.03.07-.42 1.44-1.38 2.83M13 3.5c.73-.83 1.94-1.46 2.94-1.5.13 1.17-.34 2.35-1.04 3.19-.69.85-1.83 1.51-2.95 1.42-.15-1.15.41-2.35 1.05-3.11z" />
-                </svg>
-                <span>App Store</span>
-              </a>
-              <span className="text-[#FAF8F3]/25">·</span>
-              <a
-                href={appDownloadUrl}
-                target="_blank"
-                rel="noopener noreferrer"
-                data-appsflyer-link="true"
-                onClick={() => trackBookingConversion("Hero Mobile Google Play", { area: selectedArea.slug })}
-                className="store-download-btn inline-flex items-center gap-1 font-semibold hover:text-white transition-colors"
-              >
-                <svg viewBox="0 0 24 24" className="w-3 h-3 fill-current" xmlns="http://www.w3.org/2000/svg">
-                  <path d="M3 2.5v19l16.5-9.5L3 2.5z" />
-                </svg>
-                <span>Play</span>
-              </a>
-            </div>
-
-            <button
-              type="button"
-              onClick={handleCopyCode}
-              aria-label="Copy welcome code SPINZO300"
-              className="inline-flex items-center gap-1 font-spec text-[10.5px] font-semibold text-[#C4B5FD] hover:text-white transition-colors"
+          {/* 6. Crisp, High-Visibility Frosted Obsidian App Store & Google Play CTAs */}
+          <div className="grid grid-cols-2 gap-2.5">
+            <a
+              href={appDownloadUrl}
+              target="_blank"
+              rel="noopener noreferrer"
+              data-appsflyer-link="true"
+              onClick={() => trackBookingConversion("Hero Mobile Google Play", { area: selectedArea.slug })}
+              className="store-download-btn inline-flex items-center justify-center gap-2.5 bg-white/[0.10] hover:bg-white/[0.16] border border-white/22 text-white rounded-2xl px-3.5 py-2.5 backdrop-blur-md transition-colors"
             >
-              <span>{copied ? "COPIED" : "SPINZO300"}</span>
-              {copied ? <CheckIcon size={11} weight="bold" /> : <CopyIcon size={11} />}
-            </button>
+              <svg viewBox="0 0 24 24" className="w-4.5 h-4.5 shrink-0" xmlns="http://www.w3.org/2000/svg">
+                <path d="M3.25 1.585a1.5 1.5 0 0 0-.25 1v18.83a1.5 1.5 0 0 0 .25 1l10.42-10.42z" fill="#EA4335" />
+                <path d="M17.15 12.443L13.67 8.96 3.25 19.38a1.5 1.5 0 0 0 .97.35 1.5 1.5 0 0 0 1-.38l11.93-6.91" fill="#FBBC05" />
+                <path d="M17.15 11.557L5.22 4.65a1.5 1.5 0 0 0-1-.38 1.5 1.5 0 0 0-.97.35l10.42 10.42z" fill="#4285F4" />
+                <path d="M17.15 12L13.67 8.52l-3.25 3.25L13.67 15.48z" fill="#34A853" />
+              </svg>
+              <div className="text-left leading-none">
+                <span className="block text-[8.5px] uppercase tracking-[0.06em] text-white/75">GET IT ON</span>
+                <span className="block text-[13px] font-bold tracking-tight text-white mt-0.5">Google Play</span>
+              </div>
+            </a>
+
+            <a
+              href={appDownloadUrl}
+              target="_blank"
+              rel="noopener noreferrer"
+              data-appsflyer-link="true"
+              onClick={() => trackBookingConversion("Hero Mobile App Store", { area: selectedArea.slug })}
+              className="store-download-btn inline-flex items-center justify-center gap-2.5 bg-white/[0.10] hover:bg-white/[0.16] border border-white/22 text-white rounded-2xl px-3.5 py-2.5 backdrop-blur-md transition-colors"
+            >
+              <svg viewBox="0 0 24 24" className="w-4.5 h-4.5 fill-current shrink-0 text-white" xmlns="http://www.w3.org/2000/svg">
+                <path d="M18.71 19.5c-.83 1.24-1.71 2.45-3.05 2.47-1.34.03-1.77-.79-3.29-.79-1.53 0-2 .77-3.27.82-1.31.05-2.3-1.32-3.14-2.53C4.25 17 2.94 12.45 4.7 9.39c.87-1.52 2.43-2.48 4.12-2.51 1.28-.02 2.5.87 3.29.87.78 0 2.26-1.07 3.8-.91.65.03 2.47.26 3.64 1.98-.09.06-2.17 1.28-2.15 3.81.03 3.02 2.65 4.03 2.68 4.04-.03.07-.42 1.44-1.38 2.83M13 3.5c.73-.83 1.94-1.46 2.94-1.5.13 1.17-.34 2.35-1.04 3.19-.69.85-1.83 1.51-2.95 1.42-.15-1.15.41-2.35 1.05-3.11z" />
+              </svg>
+              <div className="text-left leading-none">
+                <span className="block text-[8.5px] tracking-[0.02em] text-white/75">Download on the</span>
+                <span className="block text-[13px] font-bold tracking-tight text-white mt-0.5">App Store</span>
+              </div>
+            </a>
           </div>
         </div>
 
