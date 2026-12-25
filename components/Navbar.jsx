@@ -28,9 +28,9 @@ export const Navbar = () => {
   const [mobileOpen, setMobileOpen] = useState(false);
   const [scrolled, setScrolled] = useState(false);
   const [hoveredLink, setHoveredLink] = useState(null);
-  const webAppUrl = useTrackedUrl("https://spinzo.in/", { coupon: "SPINZO300" });
+  const webAppUrl = useTrackedUrl("https://spinzo.in/", { coupon: "SPINZO100" });
   const appDownloadUrl = useTrackedUrl("https://spinzonow.onelink.me/SVxb/89uz4xf3", {
-    deep_link_value: "SPINZO300",
+    deep_link_value: "SPINZO100",
   });
 
   useEffect(() => {
@@ -181,18 +181,10 @@ export const Navbar = () => {
                   target="_blank"
                   rel="noopener noreferrer"
                   onClick={() => trackBookingConversion("Schedule Pickup Navbar Mobile")}
-                  className="spinzo-btn-primary inline-flex items-center gap-1 px-3.5 py-2 text-xs font-bold rounded-full whitespace-nowrap"
+                  className="spinzo-btn-primary inline-flex items-center gap-1 px-4 py-2 text-xs font-bold rounded-full whitespace-nowrap"
                 >
-                  <span>Book</span>
+                  <span>Book Now</span>
                   <ArrowUpRightIcon size={13} weight="bold" />
-                </a>
-                <a
-                  href="tel:+917676878832"
-                  onClick={() => trackPhoneClick("navbar_mobile")}
-                  className="w-10 h-10 rounded-full bg-[#F3EEFF] text-[#7C3AED] flex items-center justify-center hover:bg-[#7C3AED] hover:text-white transition-colors"
-                  aria-label="Call SpinZo"
-                >
-                  <PhoneIcon size={17} weight="duotone" />
                 </a>
                 <button
                   type="button"

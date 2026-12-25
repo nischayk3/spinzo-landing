@@ -4,17 +4,17 @@ import { useTrackedUrl } from "@/lib/useTrackedUrl";
 import { trackBookingConversion } from "@/lib/deviceRouting";
 
 export function LocationHeroCTA({ slug, name }) {
-  const webAppUrl = useTrackedUrl(`https://spinzo.in/?ref=${slug}&coupon=SPINZO300`);
+  const webAppUrl = useTrackedUrl(`https://spinzo.in/?ref=${slug}&coupon=SPINZO100`);
   const appDownloadUrl = useTrackedUrl("https://spinzonow.onelink.me/SVxb/89uz4xf3", {
     af_adset: slug,
-    deep_link_value: "SPINZO300",
+    deep_link_value: "SPINZO100",
   });
 
   return (
     <div className="mt-7 space-y-3.5">
       <div className="inline-flex items-center gap-1.5 font-spec text-[11px] font-bold text-[#7C3AED] bg-[#F3EEFF] px-3.5 py-1.5 rounded-full">
         <Tag className="w-3.5 h-3.5" />
-        <span>FLAT ₹300 OFF FIRST ORDER · CODE SPINZO300</span>
+        <span>₹300 OFF FIRST 3 ORDERS · CODE SPINZO100</span>
       </div>
       <div className="flex flex-col sm:flex-row items-stretch sm:items-center gap-3">
         <a

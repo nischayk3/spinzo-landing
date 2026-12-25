@@ -16,31 +16,31 @@ const PROMISES = [
   {
     icon: ShieldCheckIcon,
     accent: "text-[#10E5B2] bg-[#10E5B2]/15",
-    title: "1 Order = 1 Drum",
-    desc: "Washed completely alone — never mixed with another household's load.",
+    title: "Never Mixed",
+    desc: "1 Order = 1 Machine. Your clothes are always washed completely alone.",
   },
   {
     icon: DropIcon,
     accent: "text-[#38B6FF] bg-[#7C3AED]/25",
     title: "Soft RO Water",
-    desc: "Gentle on whites and darks. Zero Bangalore borewell stiffness.",
+    desc: "No hard borewell water. Whites stay bright and clothes stay soft.",
   },
   {
     icon: SparkleIcon,
     accent: "text-[#FFB324] bg-[#FFB324]/15",
-    title: "Crisp Steam Press",
-    desc: "Matte, ready-to-wear finish — never coal-iron scorch shine.",
+    title: "Safe Steam Ironing",
+    desc: "Gentle steam press — no burn marks or shiny patches on dark clothes.",
   },
   {
     icon: TimerIcon,
     accent: "text-[#10E5B2] bg-[#10E5B2]/15",
     title: "Back in 6–8 Hours",
-    desc: "30-min pickup, weighed live at your door, hanging crisp tonight.",
+    desc: "30-min pickup, weighed live at your door. Pay per order — no wallet lock-in.",
   },
 ];
 
 export const WhySpinzo = () => {
-  const webAppUrl = useTrackedUrl("https://spinzo.in/", { coupon: "SPINZO300" });
+  const webAppUrl = useTrackedUrl("https://spinzo.in/", { coupon: "SPINZO100" });
 
   return (
     <section
@@ -57,15 +57,15 @@ export const WhySpinzo = () => {
           {/* Header Row */}
           <div className="flex flex-col lg:flex-row lg:items-end justify-between gap-5 mb-7 lg:mb-10">
             <div className="max-w-2xl">
-              <span className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-[#10E5B2]/15 border border-[#10E5B2]/25 font-spec text-[10.5px] font-bold uppercase tracking-[0.08em] text-[#10E5B2] mb-3">
-                THE SPINZO STANDARD
+              <span className="inline-flex items-center gap-2 px-4 py-1.5 rounded-full bg-[#10E5B2]/15 border border-[#10E5B2]/25 font-spec text-xs sm:text-[13px] font-extrabold uppercase tracking-[0.09em] text-[#10E5B2] mb-3.5">
+                WHY CHOOSE SPINZO
               </span>
               <h2 className="text-[28px] sm:text-4xl lg:text-[44px] font-extrabold tracking-[-0.035em] leading-[1.05] font-display text-white">
-                Built for people who never trusted{" "}
+                Why Bangalore trusts us with their{" "}
                 <em className="font-editorial font-normal italic text-[#10E5B2]">
-                  outside
+                  good
                 </em>{" "}
-                laundry.
+                clothes.
               </h2>
             </div>
 

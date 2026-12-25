@@ -245,11 +245,11 @@ export default async function ServicePage({ params }) {
 
                 <div className="space-y-3">
                   <span className="inline-flex items-center gap-1.5 font-spec text-[11px] font-bold text-[#7C3AED] bg-[#F3EEFF] px-3.5 py-1.5 rounded-full">
-                    FLAT ₹300 OFF FIRST ORDER · CODE SPINZO300
+                    ₹300 OFF FIRST 3 ORDERS · CODE SPINZO100
                   </span>
                   <div className="flex flex-wrap items-center gap-3">
                     <BookingCTA
-                      href={`https://spinzo.in/?service=${slug}&coupon=SPINZO300`}
+                      href={`https://spinzo.in/?service=${slug}&coupon=SPINZO100`}
                       planName={`Service Web - ${service.name}`}
                       extra={{ service: slug }}
                       className="spinzo-btn-primary inline-flex items-center gap-2 rounded-full px-7 py-3.5 text-sm font-bold"
@@ -260,7 +260,7 @@ export default async function ServicePage({ params }) {
                       href="https://spinzonow.onelink.me/SVxb/89uz4xf3"
                       isAppLink
                       planName={`Service App - ${service.name}`}
-                      overrideParams={{ af_adset: slug, deep_link_value: "SPINZO300" }}
+                      overrideParams={{ af_adset: slug, deep_link_value: "SPINZO100" }}
                       extra={{ service: slug }}
                       className="store-download-btn inline-flex items-center gap-2 bg-white text-[#160C28] border border-[#E4E8F0] hover:border-[#7C3AED] hover:text-[#7C3AED] rounded-full px-6 py-3.5 text-sm font-bold shadow-xs transition-all"
                     >

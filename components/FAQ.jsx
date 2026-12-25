@@ -74,7 +74,7 @@ export const FAQ = ({ customFaqs }) => {
         <div className="grid grid-cols-1 lg:grid-cols-12 gap-6 lg:gap-14 items-start">
           {/* Left Rail (4 cols) */}
           <div className="lg:col-span-4 lg:sticky lg:top-28">
-            <span className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-[#F3EEFF] text-[#7C3AED] font-spec text-[10.5px] sm:text-[11px] font-bold uppercase tracking-[0.08em] mb-3">
+            <span className="inline-flex items-center gap-2 px-4 py-1.5 rounded-full bg-[#F3EEFF] text-[#7C3AED] font-spec text-xs sm:text-[13px] font-extrabold uppercase tracking-[0.09em] mb-3.5">
               GOOD TO KNOW
             </span>
             <h2 className="text-[28px] sm:text-4xl font-extrabold tracking-[-0.035em] leading-[1.06] text-[#160C28] font-display mb-3 lg:mb-4">

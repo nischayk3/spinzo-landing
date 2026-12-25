@@ -106,7 +106,7 @@ const pricingPlans = [
 ];
 
 export const PricingSection = () => {
-  const webAppBase = useTrackedUrl("https://spinzo.in/?coupon=SPINZO300");
+  const webAppBase = useTrackedUrl("https://spinzo.in/?coupon=SPINZO100");
 
   return (
     <section id="pricing" className="py-16 lg:py-24 bg-[#FAF8F3] text-[#160C28] overflow-hidden">

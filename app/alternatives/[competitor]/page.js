@@ -204,21 +204,21 @@ export default async function AlternativePage({ params }) {
               </p>
               <div className="flex flex-col items-center justify-center gap-3">
                 <span className="inline-flex items-center gap-1.5 text-xs font-bold text-[#7C3AED] bg-[#F3EEFF] px-4 py-1.5 rounded-full border border-[#7C3AED]/20">
-                  🎉 Switch to Spinzo: ₹300 off your first order — code <strong className="text-[#160C28]">SPINZO300</strong>
+                  🎉 Switch to Spinzo: ₹300 off your first 3 orders — code <strong className="text-[#160C28]">SPINZO100</strong>
                 </span>
                 <div className="flex flex-wrap justify-center gap-3 mt-1">
                   <BookingCTA
                     href="https://spinzonow.onelink.me/SVxb/89uz4xf3"
                     isAppLink
                     planName={`Alternative App - ${comp.name}`}
-                    overrideParams={{ af_adset: competitor, deep_link_value: "SPINZO300" }}
+                    overrideParams={{ af_adset: competitor, deep_link_value: "SPINZO100" }}
                     extra={{ competitor }}
                     className="inline-flex items-center gap-2 bg-[#7C3AED] hover:bg-[#6D28D9] text-white rounded-lg px-6 py-3 text-sm font-bold transition-colors"
                   >
                     Download Spinzo App
                   </BookingCTA>
                   <BookingCTA
-                    href={`https://spinzo.in/?alt=${competitor}&coupon=SPINZO300`}
+                    href={`https://spinzo.in/?alt=${competitor}&coupon=SPINZO100`}
                     planName={`Alternative Web - ${comp.name}`}
                     extra={{ competitor }}
                     className="inline-flex items-center gap-2 bg-white text-zinc-900 border border-zinc-300 hover:bg-zinc-50 rounded-lg px-5 py-3 text-sm font-semibold transition-colors"

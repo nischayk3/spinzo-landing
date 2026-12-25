@@ -3,11 +3,13 @@ import { SERVICE_LOCATIONS } from "@/lib/locations";
 import { HOME_FAQS } from "@/lib/faqs";
 import { Navbar } from "@/components/Navbar";
 import { HeroSection } from "@/components/HeroSection";
+import { SocialProofStats } from "@/components/SocialProofStats";
 import { Services } from "@/components/Services";
 import { WhySpinzo } from "@/components/WhySpinzo";
 import { HowItWorks } from "@/components/HowItWorks";
 import { Testimonials } from "@/components/Testimonials";
 import { FAQ } from "@/components/FAQ";
+import { ServiceAreasSection } from "@/components/ServiceAreasSection";
 import { FinalCTA } from "@/components/FinalCTA";
 import { Footer } from "@/components/Footer";
 
@@ -177,11 +179,13 @@ export default function Home() {
       <Navbar />
       <main>
         <HeroSection />
+        <SocialProofStats />
         <Services />
         <WhySpinzo />
         <HowItWorks />
         <Testimonials />
         <FAQ />
+        <ServiceAreasSection />
         <FinalCTA />
       </main>
       <Footer />

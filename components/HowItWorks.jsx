@@ -12,11 +12,11 @@ import { STUDIO_EASE } from "./MotionPrimitives";
 const CUSTODY_STAGES = [
   {
     step: "01",
-    timestamp: "45 SECONDS",
-    title: "Tap a Slot on Web or App",
+    timestamp: "30 SECONDS",
+    title: "Book on App or Web",
     detail:
-      "Pick your neighborhood, choose Wash & Fold, Steam Iron, or Blanket Care, and lock a 30-minute or scheduled pickup slot — zero phone tag.",
-    checkpoint: "Instant rider assignment",
+      "Pick Wash & Fold, Steam Ironing, or Shoe Care and choose a 30-min or scheduled pickup slot — no phone calls needed.",
+    checkpoint: "Instant pickup confirmation",
     icon: DeviceMobileIcon,
     accentBg: "bg-[#7C3AED]",
     accentSoft: "bg-[#F3EEFF] text-[#7C3AED]",
@@ -26,10 +26,10 @@ const CUSTODY_STAGES = [
   {
     step: "02",
     timestamp: "WITHIN 30 MIN",
-    title: "Weighed Live at Your Flat Door",
+    title: "Doorstep Pickup & Live Weighing",
     detail:
-      "Our rider weighs your bag right in front of you on a digital scale and seals it in your own private bag — zero guesswork, zero weight surprises.",
-    checkpoint: "Weight locked before pickup",
+      "Our uniformed SpinZo rider arrives at your door, weighs your clothes on a digital scale right in front of you, and seals your bag.",
+    checkpoint: "Weight locked at your door",
     icon: ScalesIcon,
     accentBg: "bg-[#059669]",
     accentSoft: "bg-[#D1FAE5] text-[#064E3B]",
@@ -38,11 +38,11 @@ const CUSTODY_STAGES = [
   },
   {
     step: "03",
-    timestamp: "IN OUR HUB",
-    title: "Solo-Drum Wash & Steam Finish",
+    timestamp: "AT OUR HUB",
+    title: "Washed Alone in Soft Water",
     detail:
-      "Your sealed bag runs alone inside its own dedicated drum with soft water and gentle plant-safe detergent, followed by humidity-controlled drying and crisp steam pressing.",
-    checkpoint: "1 Order = 1 Drum · Zero mix-ups",
+      "Your clothes go into their own separate machine with soft RO water and gentle detergent, then neatly folded or steam-ironed.",
+    checkpoint: "1 Order = 1 Machine · Never mixed",
     icon: DropIcon,
     accentBg: "bg-[#D97706]",
     accentSoft: "bg-[#FEF3C7] text-[#92400E]",
@@ -52,10 +52,10 @@ const CUSTODY_STAGES = [
   {
     step: "04",
     timestamp: "6–8 HRS EXPRESS",
-    title: "Hand-Checked & Back on Hangers",
+    title: "Delivered Fresh to Your Door",
     detail:
-      "Every garment count and finish is checked before packing — returned crisp on hangers or squared flat at your flat door or society lobby. Pay via UPI or card.",
-    checkpoint: "2x Garment Protection included",
+      "Every order is checked before packing and delivered clean, folded, or on hangers. Pay easily via UPI or card — no prepaid wallet needed.",
+    checkpoint: "Pay per order · 2× damage cover",
     icon: PackageIcon,
     accentBg: "bg-[#140A26]",
     accentSoft: "bg-[#E2E8F0] text-[#160C28]",
@@ -71,17 +71,18 @@ export const HowItWorks = () => {
         <div className="grid grid-cols-1 lg:grid-cols-12 gap-6 lg:gap-14 items-start">
           {/* Left Sticky Editorial Rail (5 cols) */}
           <div className="lg:col-span-5 lg:sticky lg:top-28">
-            <span className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-[#F3EEFF] text-[#7C3AED] font-spec text-[10.5px] sm:text-[11px] font-bold uppercase tracking-[0.08em] mb-3 lg:mb-4">
+            <span className="inline-flex items-center gap-2 px-4 py-1.5 rounded-full bg-[#F3EEFF] text-[#7C3AED] font-spec text-xs sm:text-[13px] font-extrabold uppercase tracking-[0.09em] mb-3.5 lg:mb-4">
               HOW IT WORKS
             </span>
             <h2 className="text-[28px] sm:text-4xl lg:text-[46px] font-extrabold tracking-[-0.035em] leading-[1.04] text-[#160C28] font-display mb-3 lg:mb-5">
-              Track every spin like a{" "}
+              Simple laundry in{" "}
               <em className="font-editorial font-normal italic text-[#7C3AED]">
-                flight.
-              </em>
+                4 easy
+              </em>{" "}
+              steps.
             </h2>
             <p className="text-[14.5px] lg:text-[15.5px] text-[#3F4E6B] leading-[1.6]">
-              Four simple handoffs — every bag weighed at your door, washed alone, and delivered crisp so you never wonder where your favorite white shirt went.
+              No phone calls, no hidden charges, and zero confusion. Here is exactly what happens from doorstep pickup to fresh delivery.
             </p>
           </div>
 
@@ -116,7 +117,7 @@ export const HowItWorks = () => {
                       </span>
                       <div>
                         <span className="font-spec text-[11px] font-bold uppercase tracking-[0.08em] text-[#64748B] block">
-                          STAGE {stage.step}
+                          STEP {stage.step}
                         </span>
                         <span
                           className={`inline-block font-spec text-xs font-extrabold px-2.5 py-0.5 rounded-full mt-0.5 ${stage.accentSoft}`}

@@ -83,7 +83,7 @@ export default function PgHostelLaundryPage() {
             </p>
             <div className="flex flex-col sm:flex-row justify-center gap-3">
               <BookingCTA
-                href="https://spinzo.in/?intent=pg&coupon=SPINZO300"
+                href="https://spinzo.in/?intent=pg&coupon=SPINZO100"
                 planName="PG Hostel Hero Gate Pickup"
                 className="inline-flex items-center justify-center gap-2 px-7 py-4 rounded-xl bg-[#7C3AED] hover:bg-[#6D28D9] text-white font-bold text-base transition-colors"
               >

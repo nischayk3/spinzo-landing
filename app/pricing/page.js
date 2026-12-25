@@ -139,11 +139,11 @@ export default function PricingPage() {
 
             <div className="flex flex-wrap justify-center items-center gap-3 mb-7">
               <BookingCTA
-                href="https://spinzo.in/?coupon=SPINZO300"
+                href="https://spinzo.in/?coupon=SPINZO100"
                 planName="Pricing Hero Schedule Pickup"
                 className="spinzo-btn-primary inline-flex items-center gap-2 px-7 py-3.5 rounded-full font-bold text-sm"
               >
-                Schedule 30-Min Pickup (Code: SPINZO300) →
+                Schedule 30-Min Pickup (Code: SPINZO100) →
               </BookingCTA>
             </div>
 

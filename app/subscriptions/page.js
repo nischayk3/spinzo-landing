@@ -132,7 +132,7 @@ export default function SubscriptionsPage() {
                   </li>
                 </ul>
                 <BookingCTA
-                  href="https://spinzo.in/?plan=bachelor&coupon=SPINZO300"
+                  href="https://spinzo.in/?plan=bachelor&coupon=SPINZO100"
                   planName="Spinzo Pass - Bachelor Plan"
                   extra={{ price: 1499 }}
                   className="w-full block text-center py-3.5 px-5 bg-[#F3EEFF] text-[#7C3AED] font-bold rounded-full hover:bg-[#7C3AED] hover:text-white transition-colors text-sm"
@@ -173,7 +173,7 @@ export default function SubscriptionsPage() {
                   </li>
                 </ul>
                 <BookingCTA
-                  href="https://spinzo.in/?plan=couples&coupon=SPINZO300"
+                  href="https://spinzo.in/?plan=couples&coupon=SPINZO100"
                   planName="Spinzo Pass - Couples Plan"
                   extra={{ price: 2499 }}
                   className="spinzo-btn-light w-full block text-center py-3.5 px-5 font-extrabold rounded-full text-sm"
@@ -211,7 +211,7 @@ export default function SubscriptionsPage() {
                   </li>
                 </ul>
                 <BookingCTA
-                  href="https://spinzo.in/?plan=family&coupon=SPINZO300"
+                  href="https://spinzo.in/?plan=family&coupon=SPINZO100"
                   planName="Spinzo Pass - Family Plan"
                   extra={{ price: 3999 }}
                   className="w-full block text-center py-3.5 px-5 bg-[#F3EEFF] text-[#7C3AED] font-bold rounded-full hover:bg-[#7C3AED] hover:text-white transition-colors text-sm"

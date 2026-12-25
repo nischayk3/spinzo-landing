@@ -74,8 +74,8 @@ export const Testimonials = () => {
       <div className="max-w-7xl mx-auto px-4 sm:px-6 md:px-8 mb-6 sm:mb-12">
         <div className="flex flex-col md:flex-row md:items-end justify-between gap-3 sm:gap-4">
           <div className="max-w-2xl">
-            <span className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-[#FEF3C7] text-[#92400E] font-spec text-[10.5px] sm:text-[11px] font-bold uppercase tracking-[0.08em] mb-3">
-              <StarIcon size={13} weight="fill" className="text-[#F59E0B]" />
+            <span className="inline-flex items-center gap-2 px-4 py-1.5 rounded-full bg-[#FEF3C7] text-[#92400E] font-spec text-xs sm:text-[13px] font-extrabold uppercase tracking-[0.09em] mb-3.5">
+              <StarIcon size={15} weight="fill" className="text-[#F59E0B]" />
               NEIGHBORHOOD NOTES
             </span>
             <h2 className="text-[28px] sm:text-4xl lg:text-[46px] font-extrabold tracking-[-0.035em] leading-[1.04] text-[#160C28] font-display">

@@ -9,9 +9,9 @@ export function BlogCtaButton({ url, external, children }) {
   const trackedUrl = useTrackedUrl(
     url,
     isAppLink
-      ? { deep_link_value: "SPINZO300" }
+      ? { deep_link_value: "SPINZO100" }
       : isSpinzoBooking
-      ? { coupon: "SPINZO300" }
+      ? { coupon: "SPINZO100" }
       : {}
   );
 

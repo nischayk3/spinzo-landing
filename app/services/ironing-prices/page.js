@@ -133,7 +133,7 @@ export default function IroningPricesPage() {
             </div>
 
             <BookingCTA
-              href="https://spinzo.in/?service=steam-ironing&coupon=SPINZO300"
+              href="https://spinzo.in/?service=steam-ironing&coupon=SPINZO100"
               planName="Ironing Prices Hero Web"
               extra={{ service: "steam-ironing" }}
               className="inline-flex items-center gap-2 px-6 py-3.5 rounded-lg bg-[#7C3AED] hover:bg-[#6D28D9] text-white font-semibold text-sm transition-colors"

@@ -262,7 +262,7 @@ export default async function LocationServicePage({ params }) {
                   </div>
 
                   <BookingCTA
-                    href={`https://spinzo.in/?ref=${location}&service=${service}&coupon=SPINZO300`}
+                    href={`https://spinzo.in/?ref=${location}&service=${service}&coupon=SPINZO100`}
                     planName={`Intersection Card - ${srv.shortName} ${name}`}
                     extra={{ area: location, service }}
                     className="w-full inline-flex items-center justify-center py-3 px-4 bg-[#7C3AED] hover:bg-[#6D28D9] text-white font-semibold rounded-lg transition-colors text-sm text-center"

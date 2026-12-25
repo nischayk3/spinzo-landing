@@ -85,7 +85,7 @@ export const LaundryCalculator = ({ defaultArea = "koramangala" }) => {
   const [selectedServiceId, setSelectedServiceId] = useState("wash-fold");
   const [qty, setQty] = useState(5);
   const webAppUrl = useTrackedUrl(
-    `https://spinzo.in/?area=${selectedAreaSlug}&service=${selectedServiceId}&qty=${qty}&coupon=SPINZO300`
+    `https://spinzo.in/?area=${selectedAreaSlug}&service=${selectedServiceId}&qty=${qty}&coupon=SPINZO100`
   );
 
   const selectedArea = useMemo(
@@ -254,7 +254,7 @@ export const LaundryCalculator = ({ defaultArea = "koramangala" }) => {
                     <div className="flex items-center gap-1.5 text-xs font-bold text-[#7C3AED] mt-2">
                       <Sparkles className="w-3.5 h-3.5 shrink-0 text-[#FFB324]" />
                       <span>
-                        First order? Save up to ₹300 with <strong>SPINZO300</strong> (est. ₹{firstOrderTotal})
+                        First 3 orders? Get ₹300 off (₹100 × 3) with <strong>SPINZO100</strong> (est. ₹{firstOrderTotal})
                       </span>
                     </div>
                   )}

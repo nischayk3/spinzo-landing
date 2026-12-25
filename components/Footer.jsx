@@ -9,11 +9,11 @@ const CONTACT_PHONE = "+91 76768 78832";
 const CONTACT_PHONE_TEL = "+917676878832";
 
 export const Footer = () => {
-  const webAppUrl = useTrackedUrl("https://spinzo.in/", { coupon: "SPINZO300" });
+  const webAppUrl = useTrackedUrl("https://spinzo.in/", { coupon: "SPINZO100" });
   const appDownloadUrl = useTrackedUrl(
     "https://spinzonow.onelink.me/SVxb/89uz4xf3",
     {
-      deep_link_value: "SPINZO300",
+      deep_link_value: "SPINZO100",
     }
   );
 

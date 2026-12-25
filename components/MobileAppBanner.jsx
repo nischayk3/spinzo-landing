@@ -14,7 +14,7 @@ export const MobileAppBanner = () => {
   const appDownloadUrl = useTrackedUrl(
     "https://spinzonow.onelink.me/SVxb/89uz4xf3",
     {
-      deep_link_value: "SPINZO300",
+      deep_link_value: "SPINZO100",
     }
   );
 
@@ -88,7 +88,7 @@ export const MobileAppBanner = () => {
                   SpinZo App
                 </p>
                 <p className="font-spec text-[10px] text-[#10E5B2] truncate mt-0.5">
-                  CODE <strong className="text-white">SPINZO300</strong>
+                  <strong className="text-white">SPINZO100</strong> · ₹300 OFF
                 </p>
               </div>
             </div>

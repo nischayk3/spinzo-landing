@@ -54,7 +54,7 @@ const DISPATCH_WINDOWS = {
 
 export const TurnaroundModes = () => {
   const [slot, setSlot] = useState("immediate");
-  const webAppBase = useTrackedUrl("https://spinzo.in/", { coupon: "SPINZO300" });
+  const webAppBase = useTrackedUrl("https://spinzo.in/", { coupon: "SPINZO100" });
   const active = DISPATCH_WINDOWS[slot];
 
   const modeHref = (mode) =>

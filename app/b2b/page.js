@@ -80,7 +80,7 @@ export default function B2BPage() {
               </p>
               <div className="flex flex-wrap gap-3">
                 <BookingCTA
-                  href="https://spinzo.in/?intent=b2b&coupon=SPINZO300"
+                  href="https://spinzo.in/?intent=b2b&coupon=SPINZO100"
                   planName="B2B Commercial Quote Hero"
                   className="px-6 py-3 text-sm font-semibold text-white bg-[#141316] hover:bg-[#6D28D9] rounded-lg transition-colors inline-flex items-center gap-2"
                 >
@@ -230,7 +230,7 @@ export default function B2BPage() {
             </p>
             <div className="flex flex-wrap justify-center gap-3">
               <BookingCTA
-                href="https://spinzo.in/?intent=b2b&coupon=SPINZO300"
+                href="https://spinzo.in/?intent=b2b&coupon=SPINZO100"
                 planName="B2B Commercial Quote Bottom"
                 className="inline-flex items-center gap-2 px-7 py-3.5 bg-[#6D28D9] text-white font-semibold rounded-lg hover:bg-[#5B21B6] transition-colors"
               >

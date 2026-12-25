@@ -79,11 +79,11 @@ export default function PriceComparisonPage() {
               We compared Spinzo against Tumbledry, LaundroKart, Washho, and LaundryMate on per-kg rates, steam ironing, and actual pickup-to-delivery speed.
             </p>
             <BookingCTA
-              href="https://spinzo.in/?coupon=SPINZO300"
+              href="https://spinzo.in/?coupon=SPINZO100"
               planName="Charges Comparison Hero Book"
               className="spinzo-btn-primary inline-flex items-center gap-2 px-7 py-3.5 rounded-full font-bold text-sm"
             >
-              Try SpinZo with Code SPINZO300 →
+              Try SpinZo with Code SPINZO100 →
             </BookingCTA>
           </div>
         </section>

@@ -274,21 +274,21 @@ export default async function ComparePage({ params }) {
 
           <div className="mt-8 flex flex-col items-center justify-center gap-3">
             <span className="inline-flex items-center gap-1.5 text-xs font-bold text-[#7C3AED] bg-[#F3EEFF] px-4 py-1.5 rounded-full border border-[#7C3AED]/20 shadow-sm">
-              🎉 Switch from {comp.name} & get ₹300 off your first order — code <strong className="text-[#160C28]">SPINZO300</strong>
+              🎉 Switch from {comp.name} & get ₹300 off your first 3 orders — code <strong className="text-[#160C28]">SPINZO100</strong>
             </span>
             <div className="flex flex-wrap items-center justify-center gap-3 mt-1">
               <BookingCTA
                 href="https://spinzonow.onelink.me/SVxb/89uz4xf3"
                 isAppLink
                 planName={`Compare App - ${comp.name}`}
-                overrideParams={{ af_adset: compKey, deep_link_value: "SPINZO300" }}
+                overrideParams={{ af_adset: compKey, deep_link_value: "SPINZO100" }}
                 extra={{ competitor: compKey }}
                 className="inline-flex items-center gap-2 px-6 py-3 bg-[#7C3AED] hover:bg-[#6D28D9] text-white rounded-lg font-bold text-sm transition-colors"
               >
                 Download Spinzo App
               </BookingCTA>
               <BookingCTA
-                href={`https://spinzo.in/?compare=${compKey}&coupon=SPINZO300`}
+                href={`https://spinzo.in/?compare=${compKey}&coupon=SPINZO100`}
                 planName={`Compare Web - ${comp.name}`}
                 extra={{ competitor: compKey }}
                 className="inline-flex items-center gap-2 px-5 py-3 bg-white text-zinc-900 rounded-lg font-semibold text-sm border border-zinc-300 hover:bg-zinc-50 transition-colors"

@@ -20,11 +20,12 @@ const ALL_SIX_DISCIPLINES = [
     window: "12–24 hrs",
     badge: "Most Popular",
     badgeStyle: "bg-[#7C3AED] text-white",
-    spec: "Solo Wash · Commercial Steam Press",
+    objectPos: "object-top",
+    spec: "Washed Alone · Steam Pressed",
     description:
-      "Office shirts, chinos, kurtas, and structured cottons washed in your own dedicated drum and steam-pressed crisp, ready to hang straight in your closet.",
+      "Office shirts, trousers, and kurtas washed separately in soft water and steam-ironed crisp — ready to wear straight from the hanger.",
     image: "/images/services/spinzo-wash-and-steam-iron-bangalore.jpg",
-    alt: "Freshly laundered and steam-pressed cotton shirts on wooden hangers in natural morning daylight",
+    alt: "Uniformed SpinZo specialist hanging freshly washed and steam-ironed formal shirts on wooden hangers",
   },
   {
     code: "02",
@@ -33,12 +34,12 @@ const ALL_SIX_DISCIPLINES = [
     window: "12–24 hrs",
     badge: null,
     badgeStyle: "",
-    objectPos: "object-[center_55%]",
-    spec: "Pressing Only · Hanger or Fold",
+    objectPos: "object-top",
+    spec: "Ironing Only · Hanger or Fold",
     description:
-      "Already washed at home? Send clean shirts, trousers, and cotton sarees for pressurized steam finishing that keeps dark fabrics matte and wrinkle-free.",
+      "Already washed at home? Send clean shirts, pants, and sarees for gentle steam ironing — no burn marks or shiny patches on dark clothes.",
     image: "/images/services/spinzo-steam-ironing-istri-bangalore.jpg",
-    alt: "Stainless-steel commercial steam iron releasing fine steam beside a pressed white Oxford shirt",
+    alt: "Uniformed SpinZo garment specialist steam-ironing a crisp white shirt on a professional ironing table",
   },
   {
     code: "03",
@@ -48,9 +49,9 @@ const ALL_SIX_DISCIPLINES = [
     badge: null,
     badgeStyle: "",
     objectPos: "object-[center_65%]",
-    spec: "High-Capacity Drum · Fluff Dry",
+    spec: "Big Machine Wash · Soft Dry",
     description:
-      "Heavy double comforters, winter rajais, and duvets deep-washed in high-extraction drums, allergen-rinsed, and returned fresh in breathable covers.",
+      "Heavy blankets, winter rajais, and duvets deep-washed in large machines, rinsed clean of dust, and returned soft and fresh in a clean cover.",
     image: "/images/services/spinzo-blanket-quilt-wash-bangalore.jpg",
     alt: "Folded down comforter, quilted cotton blanket, and knit throw on a warm oak bench",
   },
@@ -61,35 +62,36 @@ const ALL_SIX_DISCIPLINES = [
     window: "6–8 hr Express",
     badge: "Same-Day Express",
     badgeStyle: "bg-white/94 backdrop-blur-md text-[#160C28]",
-    spec: "Daily Wear · Sorted & Squared",
+    spec: "Daily Wear · Neatly Folded",
     description:
-      "T-shirts, denim, gym wear, bedsheets, and bath towels washed alone in soft water, humidity-dried, and neatly stacked so unpacking takes ten seconds.",
+      "T-shirts, jeans, gym wear, bedsheets, and towels washed alone in soft water, dried soft, and neatly folded so you can put them straight away.",
     image: "/images/services/spinzo-wash-and-fold-laundry-bangalore.jpg",
     alt: "Neatly folded cotton t-shirts, denim jeans, and plush white bath towels on a sunlit marble table",
   },
   {
     code: "05",
     slug: "dry-cleaning",
-    title: "Gentle Wet-Wash",
+    title: "Delicates & Formals Care",
     window: "24–48 hrs",
     badge: null,
     badgeStyle: "",
-    spec: "Dry-Clean Alternative · Stain Care",
+    objectPos: "object-top",
+    spec: "Gentle Wet-Wash · Stain Care",
     description:
-      "Breathable, odor-free care for everyday formals, linens, hoodies, and washable jackets — pre-treated for oil, filter coffee, and cuff stains.",
+      "Safe, gentle cleaning for blazers, silks, festive kurtas, and washable jackets — treats coffee and oil stains without harsh dry-clean chemical smell.",
     image: "/images/services/spinzo-gentle-wet-wash-dry-clean-alternative-bangalore.jpg",
-    alt: "Tailored blazer in breathable garment cover beside a neatly folded emerald silk saree in a sunlit wardrobe",
+    alt: "Uniformed SpinZo garment care specialist vertical-steaming a tailored blazer and silk kurta on hangers",
   },
   {
     code: "06",
     slug: "shoe-cleaning",
-    title: "Sneaker & Shoe Care",
+    title: "Sneaker & Shoe Cleaning",
     window: "24–48 hrs",
     badge: null,
     badgeStyle: "",
-    spec: "Leather · Suede · Mesh Runners",
+    spec: "White Sneakers · Sports · Suede",
     description:
-      "Material-safe deep cleaning for white leather sneakers, running shoes, canvas kicks, and suede — with midsole brightening and shape-safe air drying.",
+      "Hand-cleaned inside and out for white sneakers, running shoes, canvas, and suede — removes dirt and odor while keeping the shoe shape safe.",
     image: "/images/services/spinzo-sneaker-shoe-cleaning-bangalore.jpg",
     alt: "Spotless white leather sneakers and beige suede runners resting on a sunlit travertine bench beside a wooden shoe brush",
   },
@@ -105,7 +107,7 @@ const SPECIALTY_INDEX = [
 ];
 
 export const Services = () => {
-  const webAppBase = useTrackedUrl("https://spinzo.in/", { coupon: "SPINZO300" });
+  const webAppBase = useTrackedUrl("https://spinzo.in/", { coupon: "SPINZO100" });
 
   const serviceBookingHref = (slug) =>
     `${webAppBase}${webAppBase.includes("?") ? "&" : "?"}service=${slug}`;
@@ -114,45 +116,20 @@ export const Services = () => {
     <section id="services" className="py-12 lg:py-24 bg-[#FAF8F3] text-[#160C28]">
       <div className="max-w-7xl mx-auto px-4 sm:px-6 md:px-8">
         {/* Expressive Studio Header */}
-        <div className="flex flex-col md:flex-row md:items-end justify-between gap-4 lg:gap-5 mb-7 lg:mb-12">
+        <div className="mb-7 lg:mb-12">
           <div className="max-w-2xl">
-            <span className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-[#F3EEFF] text-[#7C3AED] font-spec text-[10.5px] sm:text-[11px] font-bold uppercase tracking-[0.08em] mb-3">
-              <LightningIcon size={13} weight="fill" />
-              WHAT WE CARE FOR
+            <span className="inline-flex items-center gap-2 px-4 py-1.5 rounded-full bg-[#F3EEFF] text-[#7C3AED] font-spec text-xs sm:text-[13px] font-extrabold uppercase tracking-[0.09em] mb-3.5">
+              <LightningIcon size={15} weight="fill" />
+              OUR SERVICES
             </span>
             <h2 className="text-[28px] sm:text-4xl lg:text-[48px] font-extrabold tracking-[-0.035em] leading-[1.04] text-[#160C28] font-display">
-              Six ways we keep your{" "}
+              What we{" "}
               <em className="font-editorial font-normal italic text-[#7C3AED]">
-                wardrobe
+                clean
               </em>{" "}
-              crisp.
+              for you.
             </h2>
           </div>
-          <div className="flex flex-wrap items-center gap-3">
-            <Link
-              href="/pricing"
-              className="px-4 py-2 rounded-full bg-white text-xs font-bold text-[#3F4E6B] hover:text-[#7C3AED] shadow-[0_2px_10px_-2px_rgba(20,10,38,0.08),0_0_0_1px_rgba(22,12,40,0.06)] transition-colors"
-            >
-              View Rate Card →
-            </Link>
-            <Link
-              href="/services"
-              className="inline-flex items-center gap-1.5 px-4 py-2 rounded-full bg-[#160C28] hover:bg-[#7C3AED] text-white text-xs font-bold transition-colors"
-            >
-              <span>All 12 Services</span>
-              <ArrowRightIcon size={14} weight="bold" />
-            </Link>
-          </div>
-        </div>
-
-        {/* Mobile/Tablet Swipe Hint */}
-        <div className="flex lg:hidden items-center justify-between mb-2.5 px-1">
-          <span className="font-spec text-[10.5px] font-bold uppercase tracking-[0.08em] text-[#475569]">
-            SWIPE TO EXPLORE ALL 6 SERVICES
-          </span>
-          <span className="font-spec text-[10.5px] font-bold text-[#7C3AED]">
-            6 SERVICES →
-          </span>
         </div>
 
         {/* All 6 Services: Horizontal Snap-Scroll Rail on Mobile/Tablet, 3x2 Grid on Desktop */}

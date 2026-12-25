@@ -33,7 +33,7 @@ export default function TermsPage() {
           <ul className="list-disc pl-5 space-y-1.5 text-sm">
             <li>Per-kg orders are weighed on a certified digital scale at pickup and confirmed before processing.</li>
             <li>Standard minimums apply (5 kg for per-kg Wash &amp; Fold / Wash &amp; Iron / Premium Care; 10 pieces for Steam Ironing), unless covered under an active Spinzo Pass plan.</li>
-            <li>Promotional codes (such as SPINZO300) apply per stated eligibility criteria at checkout.</li>
+            <li>Promotional codes (such as SPINZO100) apply per stated eligibility criteria at checkout.</li>
           </ul>
 
           <h2 className="text-xl font-bold text-zinc-900 pt-2">3. Customer Garment Check</h2>

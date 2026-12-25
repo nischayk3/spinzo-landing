@@ -40,7 +40,7 @@ export const TrackingScripts = () => {
             { paramKey: 'af_sub4', keys: ['wbraid'] },
             { paramKey: 'af_sub5', keys: ['ttclid', 'msclkid'] },
             { paramKey: 'af_ad', keys: ['utm_content', 'af_ad'] },
-            { paramKey: 'deep_link_value', keys: ['coupon', 'promo'], defaultValue: 'SPINZO300' },
+            { paramKey: 'deep_link_value', keys: ['coupon', 'promo'], defaultValue: 'SPINZO100' },
           ],
         },
       });

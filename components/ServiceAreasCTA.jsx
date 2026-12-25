@@ -4,9 +4,9 @@ import { trackBookingConversion } from "@/lib/deviceRouting";
 
 export function ServiceAreasCTA() {
   const appDownloadUrl = useTrackedUrl("https://spinzonow.onelink.me/SVxb/89uz4xf3", {
-    deep_link_value: "SPINZO300",
+    deep_link_value: "SPINZO100",
   });
-  const webAppUrl = useTrackedUrl("https://spinzo.in/", { coupon: "SPINZO300" });
+  const webAppUrl = useTrackedUrl("https://spinzo.in/", { coupon: "SPINZO100" });
 
   return (
     <div className="flex flex-wrap gap-3">

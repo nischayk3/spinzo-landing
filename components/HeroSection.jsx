@@ -24,14 +24,15 @@ import { trackBookingConversion, trackCouponCopy } from "../lib/deviceRouting";
 import { HERO_AREAS, DEFAULT_INTENT, resolveHeroContext } from "../lib/intentMatch";
 import { HydroWaveCanvas } from "./HydroWaveCanvas";
 import { Magnetic, SPRING_SNAPPY, STUDIO_EASE } from "./MotionPrimitives";
+import { AppPlatformLinks } from "./AppPlatformLinks";
 
 const TRUST_MARQUEE = [
-  { label: "1 Order = 1 Dedicated Solo Drum", accent: "text-[#7C3AED]" },
-  { label: "Reclaim 4+ Hours Every Weekend", accent: "text-[#059669]" },
-  { label: "Live Digital Weighing at Your Door", accent: "text-[#7C3AED]" },
-  { label: "6–8 Hour Same-Day Express Return", accent: "text-[#D97706]" },
-  { label: "Crisp Hangers or Ready-to-Wear Fold", accent: "text-[#059669]" },
-  { label: "Pay Per Order · Zero Wallet Lock-In", accent: "text-[#7C3AED]" },
+  { label: "1 Order = 1 Machine · Never Mixed", accent: "text-[#7C3AED]" },
+  { label: "Save 4+ Hours Every Weekend", accent: "text-[#059669]" },
+  { label: "Weighed Live at Your Door", accent: "text-[#7C3AED]" },
+  { label: "6–8 Hour Same-Day Express", accent: "text-[#D97706]" },
+  { label: "Crisp Hangers or Neat Fold", accent: "text-[#059669]" },
+  { label: "Pay Per Order · No Wallet Lock-In", accent: "text-[#7C3AED]" },
   { label: "BTM · HSR · Koramangala · Kudlu · Jayanagar · JP Nagar", accent: "text-[#160C28]" },
 ];
 
@@ -57,116 +58,6 @@ function getIstReturnPreview() {
   } catch {
     return "30-min doorstep pickup · 6–8 hr express return";
   }
-}
-
-/* Tactile iOS Slide-to-Schedule Capsule (Drag OR Tap to Lock Pickup) */
-function SlideToSchedule({ areaName, etaText, href, onCommit }) {
-  const trackRef = useRef(null);
-  const [maxDrag, setMaxDrag] = useState(220);
-  const [locked, setLocked] = useState(false);
-  const dragX = useMotionValue(0);
-  const labelOpacity = useTransform(dragX, [0, 120], [1, 0]);
-  const fillScaleX = useTransform(dragX, [0, Math.max(1, maxDrag)], [0, 1]);
-
-  useEffect(() => {
-    const measure = () => {
-      if (!trackRef.current) return;
-      // Track width minus 48px thumb minus 8px total padding
-      setMaxDrag(Math.max(120, trackRef.current.offsetWidth - 56));
-    };
-    measure();
-    window.addEventListener("resize", measure, { passive: true });
-    return () => window.removeEventListener("resize", measure);
-  }, []);
-
-  const triggerBooking = () => {
-    if (locked) return;
-    setLocked(true);
-    try {
-      navigator.vibrate?.([12, 20, 14]);
-    } catch {
-      // Ignore haptics unsupported
-    }
-    onCommit();
-    setTimeout(() => {
-      window.open(href, "_blank", "noopener,noreferrer");
-      setTimeout(() => {
-        setLocked(false);
-        dragX.set(0);
-      }, 1400);
-    }, 360);
-  };
-
-  return (
-    <div
-      ref={trackRef}
-      onClick={() => {
-        if (!locked && dragX.get() < 12) triggerBooking();
-      }}
-      role="button"
-      tabIndex={0}
-      onKeyDown={(e) => {
-        if (e.key === "Enter" || e.key === " ") {
-          e.preventDefault();
-          triggerBooking();
-        }
-      }}
-      aria-label={`Slide or tap to schedule ${etaText} pickup in ${areaName}`}
-      className="relative h-14 w-full rounded-full bg-[#7C3AED] p-1 select-none touch-pan-y cursor-pointer overflow-hidden shadow-[inset_0_1px_0_rgba(255,255,255,0.22),0_14px_34px_-6px_rgba(124,58,237,0.52)]"
-    >
-      {/* Dynamic Mint-Violet Progress Fill */}
-      <motion.div
-        style={{ scaleX: locked ? 1 : fillScaleX }}
-        className="origin-left absolute inset-0 bg-gradient-to-r from-[#6D28D9] to-[#10E5B2]/90 pointer-events-none"
-      />
-
-      {/* Centered Label */}
-      <motion.div
-        style={{ opacity: locked ? 0 : labelOpacity }}
-        className="pointer-events-none absolute inset-0 flex items-center justify-center pl-11 pr-4"
-      >
-        <span className="text-[14.5px] font-semibold tracking-[-0.01em] text-[#FAF8F3] truncate">
-          Slide to schedule · {areaName}
-        </span>
-      </motion.div>
-
-      {/* Locked State Confirmation */}
-      <AnimatePresence>
-        {locked && (
-          <motion.div
-            initial={{ opacity: 0, scale: 0.94 }}
-            animate={{ opacity: 1, scale: 1 }}
-            exit={{ opacity: 0 }}
-            className="pointer-events-none absolute inset-0 flex items-center justify-center gap-2 text-[#120822] font-bold text-sm"
-          >
-            <CheckIcon size={17} weight="bold" />
-            <span>Opening SpinZo ({etaText})…</span>
-          </motion.div>
-        )}
-      </AnimatePresence>
-
-      {/* Weighted Warm Cream Thumb */}
-      {!locked && (
-        <motion.div
-          drag="x"
-          dragConstraints={{ left: 0, right: maxDrag }}
-          dragElastic={0.05}
-          dragSnapToOrigin
-          style={{ x: dragX }}
-          onClick={(e) => e.stopPropagation()}
-          onDragEnd={(_, info) => {
-            if (dragX.get() > maxDrag * 0.62 || info.velocity.x > 420) {
-              triggerBooking();
-            }
-          }}
-          whileTap={{ scale: 0.95 }}
-          className="relative z-10 w-12 h-12 rounded-full bg-[#FAF8F3] text-[#120822] flex items-center justify-center shadow-[0_4px_14px_rgba(18,8,34,0.35)] cursor-grab active:cursor-grabbing"
-        >
-          <ArrowRightIcon size={19} weight="bold" />
-        </motion.div>
-      )}
-    </div>
-  );
 }
 
 export const HeroSection = () => {
@@ -236,12 +127,12 @@ export const HeroSection = () => {
   const webAppUrl = useTrackedUrl("https://spinzo.in/", {
     area: selectedArea.slug,
     intent: heroIntent.id,
-    coupon: "SPINZO300",
+    coupon: "SPINZO100",
   });
   const appDownloadUrl = useTrackedUrl(
     "https://spinzonow.onelink.me/SVxb/89uz4xf3",
     {
-      deep_link_value: "SPINZO300",
+      deep_link_value: "SPINZO100",
       af_adset: selectedArea.slug,
     }
   );
@@ -265,11 +156,11 @@ export const HeroSection = () => {
 
   const handleCopyCode = () => {
     if (typeof navigator !== "undefined" && navigator.clipboard) {
-      navigator.clipboard.writeText("SPINZO300").catch(() => {});
+      navigator.clipboard.writeText("SPINZO100").catch(() => {});
     }
-    trackCouponCopy("SPINZO300", "hero_docket");
+    trackCouponCopy("SPINZO100", "hero_docket");
     setCopied(true);
-    toast.success("Code SPINZO300 copied — welcome perk auto-applied at checkout.");
+    toast.success("Code SPINZO100 copied — get ₹300 off on your first 3 orders (₹100 off each)!");
     setTimeout(() => setCopied(false), 2400);
   };
 
@@ -291,12 +182,11 @@ export const HeroSection = () => {
       className="relative overflow-hidden bg-[#FAF8F3] text-[#160C28]"
     >
       {/* =====================================================================
-          MOBILE & TABLET (<lg): "THE LIVING MAGAZINE COVER" (ZERO WHITE BOXES)
-          100% edge-to-edge editorial poster bleeding behind the Ghost Navbar,
-          dissolving into Deep Obsidian (#120822) with giant Instrument Serif
-          headline, hairline inline area selector & iOS Slide-to-Schedule CTA.
+          MOBILE & TABLET (<lg): FULL-BLEED EDITORIAL COVER + CLEAN PLATFORM FLOOR
+          Sunlit garments above, seamless Deep Obsidian (#120822) below,
+          crisp area selector pill, and unified Play Store / App Store / Web App CTAs.
       ===================================================================== */}
-      <div className="lg:hidden relative min-h-[94svh] w-full bg-[#120822] text-[#FAF8F3] flex flex-col justify-end overflow-hidden">
+      <div className="lg:hidden relative min-h-[90svh] w-full bg-[#120822] text-[#FAF8F3] flex flex-col justify-end overflow-hidden">
         {/* Full-Bleed Edge-to-Edge Editorial Photograph */}
         <motion.div
           initial={{ scale: 1.04 }}
@@ -314,130 +204,83 @@ export const HeroSection = () => {
           />
         </motion.div>
 
-        {/* Subtle Top Vignette + Seamless Obsidian Floor Merge (lets the sunlit shirts shine untouched!) */}
+        {/* Smooth Top Vignette + Seamless Obsidian Floor Merge */}
         <div
           aria-hidden="true"
           className="absolute inset-0"
           style={{
             background:
-              "linear-gradient(180deg, rgba(18,8,34,0.44) 0%, rgba(18,8,34,0.0) 16%, rgba(18,8,34,0.0) 48%, rgba(18,8,34,0.72) 62%, #120822 76%, #120822 100%)",
+              "linear-gradient(180deg, rgba(18,8,34,0.46) 0%, rgba(18,8,34,0.0) 16%, rgba(18,8,34,0.0) 46%, rgba(18,8,34,0.68) 60%, #120822 74%, #120822 100%)",
           }}
         />
 
-        {/* Bottom-Weighted Editorial Typography & Tactile Action Floor */}
-        <div className="relative z-10 px-5 pt-72 sm:pt-80 pb-6">
-          {/* 1. Crisp Frosted Live-Service Eyebrow (High Contrast Over Sunlit Linen) */}
+        {/* Bottom-Weighted Editorial Typography & Clean Action Floor */}
+        <div className="relative z-10 px-5 pt-72 sm:pt-80 pb-7">
+          {/* 1. Crisp Frosted Live-Service Eyebrow */}
           <div className="mb-3">
-            <span className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-[#120822]/72 backdrop-blur-md border border-white/15">
+            <span className="inline-flex items-center gap-2 px-3 py-1.5 rounded-full bg-[#120822]/78 backdrop-blur-md border border-white/18 shadow-sm">
               <span className="relative flex h-1.5 w-1.5 shrink-0">
                 <span className="animate-ping absolute inline-flex h-full w-full rounded-full bg-[#10E5B2] opacity-80" />
                 <span className="relative inline-flex rounded-full h-1.5 w-1.5 bg-[#10E5B2]" />
               </span>
               <span className="font-spec text-[10px] font-semibold uppercase tracking-[0.14em] text-[#FAF8F3]">
-                30-MIN PICKUP · 6–8 HR SOLO DRUM
+                30-MIN PICKUP · BACK IN 6 HOURS
               </span>
             </span>
           </div>
 
           {/* 2. Giant Editorial Display Serif Headline */}
-          <h1 className="font-editorial text-[46px] sm:text-[54px] font-normal leading-[0.95] tracking-[-0.02em] text-[#FAF8F3] mb-2.5 drop-shadow-[0_4px_16px_rgba(18,8,34,0.55)]">
-            Your wardrobe,
+          <h1 className="font-editorial text-[46px] sm:text-[54px] font-normal leading-[0.96] tracking-[-0.02em] text-[#FAF8F3] mb-2.5 drop-shadow-[0_4px_16px_rgba(18,8,34,0.55)]">
+            Fresh laundry,
             <br />
-            <em className="italic text-[#C4B5FD]">returned</em> by evening.
+            <em className="italic text-[#C4B5FD]">back in</em> 6 hours.
           </h1>
 
-          {/* 3. One-Line Craft Manifesto */}
-          <p className="text-[13.5px] leading-[1.48] text-[#FAF8F3]/78 max-w-[33ch] mb-4">
-            One solo drum per home. Doorstep pickup &amp; steam press across South Bangalore.
+          {/* 3. Clear One-Line Promise */}
+          <p className="text-[14px] leading-[1.5] text-[#FAF8F3]/82 max-w-[34ch] mb-4.5">
+            Washed alone in soft water &amp; steam-ironed. Doorstep pickup across South Bangalore.
           </p>
 
-          {/* 4. Hairline-Only Inline Area Selector + Tap-to-Copy Code */}
-          <div className="flex items-center justify-between gap-2 py-2.5 mb-4 border-b border-[#FAF8F3]/20">
+          {/* 4. Tactile Frosted Area & Live ETA Bar */}
+          <div className="flex items-center justify-between gap-2 px-3.5 py-2.5 mb-4 rounded-2xl bg-white/[0.07] border border-white/14 backdrop-blur-md">
             <button
               type="button"
               onClick={() => setAreaSheetOpen(true)}
-              className="flex items-baseline gap-2 min-w-0 text-left"
+              className="flex items-center gap-2 min-w-0 text-left"
             >
-              <span className="font-spec text-[10px] uppercase tracking-[0.15em] text-[#FAF8F3]/55 shrink-0">
-                AREA
-              </span>
-              <span className="text-[15px] font-semibold text-[#FAF8F3] truncate inline-flex items-center gap-1">
+              <MapPinIcon size={15} weight="fill" className="text-[#C4B5FD] shrink-0" />
+              <span className="text-[14.5px] font-bold text-[#FAF8F3] truncate inline-flex items-center gap-1">
                 <span>{selectedArea.name}</span>
-                <CaretDownIcon size={13} weight="bold" className="text-[#FAF8F3]/65" />
+                <CaretDownIcon size={13} weight="bold" className="text-[#FAF8F3]/70" />
               </span>
             </button>
 
-            <div className="flex items-center gap-3 shrink-0">
-              <span className="inline-flex items-center gap-1.5 font-spec text-xs font-semibold text-[#10E5B2]">
+            <div className="flex items-center gap-2.5 shrink-0">
+              <span className="inline-flex items-center gap-1.5 font-spec text-[11.5px] font-bold text-[#10E5B2]">
                 <span className="w-1.5 h-1.5 rounded-full bg-[#10E5B2]" />
                 <NumberFlow value={etaMinutes} suffix=" min" />
               </span>
               <button
                 type="button"
                 onClick={handleCopyCode}
-                aria-label="Copy welcome code SPINZO300"
-                className="inline-flex items-center gap-1 px-2.5 py-1 rounded-full bg-white/[0.08] border border-white/15 font-spec text-[10px] font-bold text-[#C4B5FD] hover:text-white transition-colors"
+                aria-label="Copy code SPINZO100 for ₹300 off first 3 orders"
+                className="inline-flex items-center gap-1 px-2.5 py-1 rounded-full bg-white/[0.10] border border-white/16 font-spec text-[10px] font-bold text-[#C4B5FD] hover:text-white transition-colors"
               >
-                <span>{copied ? "COPIED" : "SPINZO300"}</span>
+                <span>{copied ? "COPIED" : "SPINZO100"}</span>
                 {copied ? <CheckIcon size={10} weight="bold" /> : <CopyIcon size={10} />}
               </button>
             </div>
           </div>
 
-          {/* 5. Signature Tactile iOS Slide-to-Schedule SpinZo Violet Capsule */}
-          <div className="mb-3">
-            <SlideToSchedule
-              areaName={selectedArea.name}
-              etaText={selectedArea.shortEta}
-              href={webAppUrl}
-              onCommit={() =>
-                trackBookingConversion("Hero Mobile Slide To Schedule", {
-                  area: selectedArea.slug,
-                  intent: heroIntent.id,
-                })
-              }
-            />
-          </div>
-
-          {/* 6. Crisp, High-Visibility Frosted Obsidian App Store & Google Play CTAs */}
-          <div className="grid grid-cols-2 gap-2.5">
-            <a
-              href={appDownloadUrl}
-              target="_blank"
-              rel="noopener noreferrer"
-              data-appsflyer-link="true"
-              onClick={() => trackBookingConversion("Hero Mobile Google Play", { area: selectedArea.slug })}
-              className="store-download-btn inline-flex items-center justify-center gap-2.5 bg-white/[0.10] hover:bg-white/[0.16] border border-white/22 text-white rounded-2xl px-3.5 py-2.5 backdrop-blur-md transition-colors"
-            >
-              <svg viewBox="0 0 24 24" className="w-4.5 h-4.5 shrink-0" xmlns="http://www.w3.org/2000/svg">
-                <path d="M3.25 1.585a1.5 1.5 0 0 0-.25 1v18.83a1.5 1.5 0 0 0 .25 1l10.42-10.42z" fill="#EA4335" />
-                <path d="M17.15 12.443L13.67 8.96 3.25 19.38a1.5 1.5 0 0 0 .97.35 1.5 1.5 0 0 0 1-.38l11.93-6.91" fill="#FBBC05" />
-                <path d="M17.15 11.557L5.22 4.65a1.5 1.5 0 0 0-1-.38 1.5 1.5 0 0 0-.97.35l10.42 10.42z" fill="#4285F4" />
-                <path d="M17.15 12L13.67 8.52l-3.25 3.25L13.67 15.48z" fill="#34A853" />
-              </svg>
-              <div className="text-left leading-none">
-                <span className="block text-[8.5px] uppercase tracking-[0.06em] text-white/75">GET IT ON</span>
-                <span className="block text-[13px] font-bold tracking-tight text-white mt-0.5">Google Play</span>
-              </div>
-            </a>
-
-            <a
-              href={appDownloadUrl}
-              target="_blank"
-              rel="noopener noreferrer"
-              data-appsflyer-link="true"
-              onClick={() => trackBookingConversion("Hero Mobile App Store", { area: selectedArea.slug })}
-              className="store-download-btn inline-flex items-center justify-center gap-2.5 bg-white/[0.10] hover:bg-white/[0.16] border border-white/22 text-white rounded-2xl px-3.5 py-2.5 backdrop-blur-md transition-colors"
-            >
-              <svg viewBox="0 0 24 24" className="w-4.5 h-4.5 fill-current shrink-0 text-white" xmlns="http://www.w3.org/2000/svg">
-                <path d="M18.71 19.5c-.83 1.24-1.71 2.45-3.05 2.47-1.34.03-1.77-.79-3.29-.79-1.53 0-2 .77-3.27.82-1.31.05-2.3-1.32-3.14-2.53C4.25 17 2.94 12.45 4.7 9.39c.87-1.52 2.43-2.48 4.12-2.51 1.28-.02 2.5.87 3.29.87.78 0 2.26-1.07 3.8-.91.65.03 2.47.26 3.64 1.98-.09.06-2.17 1.28-2.15 3.81.03 3.02 2.65 4.03 2.68 4.04-.03.07-.42 1.44-1.38 2.83M13 3.5c.73-.83 1.94-1.46 2.94-1.5.13 1.17-.34 2.35-1.04 3.19-.69.85-1.83 1.51-2.95 1.42-.15-1.15.41-2.35 1.05-3.11z" />
-              </svg>
-              <div className="text-left leading-none">
-                <span className="block text-[8.5px] tracking-[0.02em] text-white/75">Download on the</span>
-                <span className="block text-[13px] font-bold tracking-tight text-white mt-0.5">App Store</span>
-              </div>
-            </a>
-          </div>
+          {/* 5. Unified Multi-Platform Cluster: Google Play + App Store + Highlighted Centered Web App */}
+          <AppPlatformLinks
+            appDownloadUrl={appDownloadUrl}
+            webAppUrl={webAppUrl}
+            variant="dark"
+            highlightWeb={true}
+            contextLabel="Hero Mobile"
+            areaSlug={selectedArea.slug}
+          />
         </div>
 
         {/* Native Obsidian Neighborhood Bottom Sheet */}
@@ -552,7 +395,7 @@ export const HeroSection = () => {
                     animate={{ y: "0%" }}
                     transition={{ duration: 0.72, ease: STUDIO_EASE }}
                   >
-                    Fresh clothes in hours,
+                    Fresh clothes in 6 hours,
                   </motion.span>
                 </span>
                 <span className="block overflow-hidden pb-1">
@@ -565,7 +408,7 @@ export const HeroSection = () => {
                     <em className="font-editorial font-normal italic text-[#7C3AED] tracking-[-0.01em] pr-1">
                       never
                     </em>{" "}
-                    mixed with a stranger&apos;s.
+                    mixed with anyone else&apos;s.
                   </motion.span>
                 </span>
               </h1>
@@ -664,65 +507,39 @@ export const HeroSection = () => {
                   </Magnetic>
                 </div>
 
-                <div className="flex flex-wrap items-center justify-between gap-3 pt-1">
-                  <div className="flex items-center gap-2.5">
-                    <a
-                      href={appDownloadUrl}
-                      target="_blank"
-                      rel="noopener noreferrer"
-                      data-appsflyer-link="true"
-                      onClick={() => trackBookingConversion("Hero Desktop Google Play", { area: selectedArea.slug })}
-                      className="store-download-btn inline-flex items-center gap-2 bg-[#120822] hover:bg-[#7C3AED] text-white rounded-xl px-3.5 py-2 shadow-sm transition-colors"
+                <div className="space-y-3 pt-1">
+                  <div className="flex items-center justify-between gap-3">
+                    <span className="font-spec text-[10.5px] font-bold uppercase tracking-[0.08em] text-[#64748B]">
+                      ₹300 OFF FIRST 3 ORDERS
+                    </span>
+                    <button
+                      type="button"
+                      onClick={handleCopyCode}
+                      aria-label="Copy promo code SPINZO100 for ₹300 off first 3 orders"
+                      className="group inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-white shadow-[0_2px_10px_-2px_rgba(20,10,38,0.08),0_0_0_1px_rgba(124,58,237,0.16)] hover:shadow-[0_4px_14px_-2px_rgba(124,58,237,0.22),0_0_0_1px_rgba(124,58,237,0.32)] transition-all"
                     >
-                      <svg viewBox="0 0 24 24" className="w-4 h-4 shrink-0" xmlns="http://www.w3.org/2000/svg">
-                        <path d="M3.25 1.585a1.5 1.5 0 0 0-.25 1v18.83a1.5 1.5 0 0 0 .25 1l10.42-10.42z" fill="#EA4335" />
-                        <path d="M17.15 12.443L13.67 8.96 3.25 19.38a1.5 1.5 0 0 0 .97.35 1.5 1.5 0 0 0 1-.38l11.93-6.91" fill="#FBBC05" />
-                        <path d="M17.15 11.557L5.22 4.65a1.5 1.5 0 0 0-1-.38 1.5 1.5 0 0 0-.97.35l10.42 10.42z" fill="#4285F4" />
-                        <path d="M17.15 12L13.67 8.52l-3.25 3.25L13.67 15.48z" fill="#34A853" />
-                      </svg>
-                      <div className="text-left leading-none">
-                        <span className="block text-[8px] uppercase tracking-[0.06em] text-white/75">GET IT ON</span>
-                        <span className="block text-xs font-bold tracking-tight">Google Play</span>
-                      </div>
-                    </a>
-
-                    <a
-                      href={appDownloadUrl}
-                      target="_blank"
-                      rel="noopener noreferrer"
-                      data-appsflyer-link="true"
-                      onClick={() => trackBookingConversion("Hero Desktop App Store", { area: selectedArea.slug })}
-                      className="store-download-btn inline-flex items-center gap-2 bg-[#120822] hover:bg-[#7C3AED] text-white rounded-xl px-3.5 py-2 shadow-sm transition-colors"
-                    >
-                      <svg viewBox="0 0 24 24" className="w-4 h-4 fill-current shrink-0 text-white" xmlns="http://www.w3.org/2000/svg">
-                        <path d="M18.71 19.5c-.83 1.24-1.71 2.45-3.05 2.47-1.34.03-1.77-.79-3.29-.79-1.53 0-2 .77-3.27.82-1.31.05-2.3-1.32-3.14-2.53C4.25 17 2.94 12.45 4.7 9.39c.87-1.52 2.43-2.48 4.12-2.51 1.28-.02 2.5.87 3.29.87.78 0 2.26-1.07 3.8-.91.65.03 2.47.26 3.64 1.98-.09.06-2.17 1.28-2.15 3.81.03 3.02 2.65 4.03 2.68 4.04-.03.07-.42 1.44-1.38 2.83M13 3.5c.73-.83 1.94-1.46 2.94-1.5.13 1.17-.34 2.35-1.04 3.19-.69.85-1.83 1.51-2.95 1.42-.15-1.15.41-2.35 1.05-3.11z" />
-                      </svg>
-                      <div className="text-left leading-none">
-                        <span className="block text-[8px] tracking-[0.02em] text-white/75">Download on the</span>
-                        <span className="block text-xs font-bold tracking-tight">App Store</span>
-                      </div>
-                    </a>
+                      <SparkleIcon size={14} weight="duotone" className="text-[#FFB324]" />
+                      <span className="font-spec text-[10.5px] font-semibold uppercase tracking-[0.05em] text-[#4A4252]">
+                        CODE:
+                      </span>
+                      <span className="font-spec text-xs font-bold text-[#7C3AED]">
+                        {copied ? "COPIED!" : "SPINZO100"}
+                      </span>
+                      {copied ? (
+                        <CheckIcon size={13} weight="bold" className="text-[#059669]" />
+                      ) : (
+                        <CopyIcon size={13} className="text-[#78717E] group-hover:text-[#7C3AED]" />
+                      )}
+                    </button>
                   </div>
 
-                  <button
-                    type="button"
-                    onClick={handleCopyCode}
-                    aria-label="Copy first-order promo code SPINZO300"
-                    className="group inline-flex items-center gap-2 px-3.5 py-2 rounded-full bg-white shadow-[0_2px_10px_-2px_rgba(20,10,38,0.08),0_0_0_1px_rgba(124,58,237,0.16)] hover:shadow-[0_4px_14px_-2px_rgba(124,58,237,0.22),0_0_0_1px_rgba(124,58,237,0.32)] transition-all"
-                  >
-                    <SparkleIcon size={15} weight="duotone" className="text-[#FFB324]" />
-                    <span className="font-spec text-[11px] font-semibold uppercase tracking-[0.05em] text-[#4A4252]">
-                      CODE:
-                    </span>
-                    <span className="font-spec text-xs font-bold text-[#7C3AED]">
-                      {copied ? "COPIED!" : "SPINZO300"}
-                    </span>
-                    {copied ? (
-                      <CheckIcon size={14} weight="bold" className="text-[#059669]" />
-                    ) : (
-                      <CopyIcon size={14} className="text-[#78717E] group-hover:text-[#7C3AED]" />
-                    )}
-                  </button>
+                  <AppPlatformLinks
+                    appDownloadUrl={appDownloadUrl}
+                    webAppUrl={webAppUrl}
+                    variant="light"
+                    contextLabel="Hero Desktop"
+                    areaSlug={selectedArea.slug}
+                  />
                 </div>
               </motion.div>
             </div>
@@ -763,13 +580,13 @@ export const HeroSection = () => {
                           Weighed Live at Your Door
                         </p>
                         <p className="font-spec text-[10.5px] text-[#4A4252] mt-0.5">
-                          1 ORDER = 1 SOLO DRUM · ZERO MIX-UPS
+                          1 ORDER = 1 MACHINE · NEVER MIXED
                         </p>
                       </div>
                     </div>
                     <span className="shrink-0 inline-flex items-center gap-1 px-2.5 py-1 rounded-full bg-[#D1FAE5] text-[#064E3B] font-spec text-[10px] font-bold">
                       <ShieldCheckIcon size={13} weight="fill" />
-                      2X COVER
+                      DAMAGE COVER
                     </span>
                   </div>
                 </div>

@@ -34,7 +34,7 @@ export const ServiceAreasRadar = () => {
 
   const webAppUrl = useTrackedUrl("https://spinzo.in/", {
     area: activeZone.slug,
-    coupon: "SPINZO300",
+    coupon: "SPINZO100",
   });
 
   return (
