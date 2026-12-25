@@ -1,7 +1,12 @@
 "use client";
 import Link from "next/link";
 import Image from "next/image";
-import { PhoneIcon } from "@phosphor-icons/react";
+import {
+  PhoneIcon,
+  InstagramLogoIcon,
+  LinkedinLogoIcon,
+  FacebookLogoIcon,
+} from "@phosphor-icons/react";
 import { useTrackedUrl } from "../lib/useTrackedUrl";
 import { trackBookingConversion, trackPhoneClick } from "../lib/deviceRouting";
 
@@ -137,17 +142,39 @@ export const Footer = () => {
 
         <div className="pt-6 flex flex-col sm:flex-row justify-between items-center gap-4 text-xs text-[#94A3B8]">
           <div className="flex flex-wrap items-center justify-center sm:justify-start gap-x-5 gap-y-2">
-            <span>
-              &copy; {new Date().getFullYear()} SpinZo Laundry Bengaluru. Independent brand (unaffiliated with Spynzo or Spinzo Jaipur).
-            </span>
+            <span>&copy; 2027 SpinZo. All rights reserved.</span>
             <Link href="/privacy" className="hover:text-white transition-colors">Privacy</Link>
             <Link href="/terms" className="hover:text-white transition-colors">Terms</Link>
             <Link href="/refund" className="hover:text-white transition-colors">Garment &amp; Refund Policy</Link>
           </div>
-          <div className="flex items-center gap-4 font-spec text-[11px] uppercase tracking-[0.06em]">
-            <a href="https://www.instagram.com/spinzolaundry/" target="_blank" rel="noopener noreferrer" className="hover:text-[#10E5B2]">Instagram</a>
-            <a href="https://www.linkedin.com/company/spinzoofficial/" target="_blank" rel="noopener noreferrer" className="hover:text-[#10E5B2]">LinkedIn</a>
-            <a href="https://www.facebook.com/spinzolaundry/" target="_blank" rel="noopener noreferrer" className="hover:text-[#10E5B2]">Facebook</a>
+          <div className="flex items-center gap-2.5">
+            <a
+              href="https://www.instagram.com/spinzolaundry/"
+              target="_blank"
+              rel="noopener noreferrer"
+              aria-label="SpinZo on Instagram"
+              className="w-9 h-9 rounded-full bg-white/8 hover:bg-[#7C3AED] text-white/80 hover:text-white flex items-center justify-center transition-colors"
+            >
+              <InstagramLogoIcon size={18} weight="duotone" />
+            </a>
+            <a
+              href="https://www.facebook.com/spinzolaundry/"
+              target="_blank"
+              rel="noopener noreferrer"
+              aria-label="SpinZo on Facebook"
+              className="w-9 h-9 rounded-full bg-white/8 hover:bg-[#7C3AED] text-white/80 hover:text-white flex items-center justify-center transition-colors"
+            >
+              <FacebookLogoIcon size={18} weight="duotone" />
+            </a>
+            <a
+              href="https://www.linkedin.com/company/spinzoofficial/"
+              target="_blank"
+              rel="noopener noreferrer"
+              aria-label="SpinZo on LinkedIn"
+              className="w-9 h-9 rounded-full bg-white/8 hover:bg-[#7C3AED] text-white/80 hover:text-white flex items-center justify-center transition-colors"
+            >
+              <LinkedinLogoIcon size={18} weight="duotone" />
+            </a>
           </div>
         </div>
       </div>

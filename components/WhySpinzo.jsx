@@ -40,7 +40,12 @@ const PROMISES = [
 ];
 
 export const WhySpinzo = () => {
-  const webAppUrl = useTrackedUrl("https://spinzo.in/", { coupon: "SPINZO100" });
+  const appDownloadUrl = useTrackedUrl(
+    "https://spinzonow.onelink.me/SVxb/89uz4xf3",
+    {
+      deep_link_value: "SPINZO100",
+    }
+  );
 
   return (
     <section
@@ -72,11 +77,12 @@ export const WhySpinzo = () => {
             <div className="hidden lg:block shrink-0">
               <Magnetic>
                 <a
-                  href={webAppUrl}
+                  href={appDownloadUrl}
                   target="_blank"
                   rel="noopener noreferrer"
-                  onClick={() => trackBookingConversion("Why SpinZo Desktop CTA")}
-                  className="spinzo-btn-light inline-flex items-center gap-2 px-6 py-3.5 rounded-full text-sm font-extrabold whitespace-nowrap"
+                  data-appsflyer-link="true"
+                  onClick={() => trackBookingConversion("Why SpinZo Desktop OneLink CTA")}
+                  className="store-download-btn spinzo-btn-light inline-flex items-center gap-2 px-6 py-3.5 rounded-full text-sm font-extrabold whitespace-nowrap"
                 >
                   <span>Schedule First Pickup</span>
                   <ArrowRightIcon size={16} weight="bold" />
@@ -119,11 +125,12 @@ export const WhySpinzo = () => {
           {/* Mobile Single Clean CTA */}
           <div className="lg:hidden mt-6">
             <a
-              href={webAppUrl}
+              href={appDownloadUrl}
               target="_blank"
               rel="noopener noreferrer"
-              onClick={() => trackBookingConversion("Why SpinZo Mobile CTA")}
-              className="spinzo-btn-light w-full inline-flex items-center justify-center gap-2 px-5 py-3.5 rounded-full text-sm font-extrabold"
+              data-appsflyer-link="true"
+              onClick={() => trackBookingConversion("Why SpinZo Mobile OneLink CTA")}
+              className="store-download-btn spinzo-btn-light w-full inline-flex items-center justify-center gap-2 px-5 py-3.5 rounded-full text-sm font-extrabold"
             >
               <span>Schedule First Pickup</span>
               <ArrowRightIcon size={16} weight="bold" />

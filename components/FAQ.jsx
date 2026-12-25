@@ -1,10 +1,8 @@
 "use client";
 import { useState } from "react";
-import Link from "next/link";
 import { motion, AnimatePresence } from "framer-motion";
-import { PlusIcon, MinusIcon, PhoneIcon, ArrowRightIcon } from "@phosphor-icons/react";
+import { PlusIcon, MinusIcon } from "@phosphor-icons/react";
 import { HOME_FAQS } from "@/lib/faqs";
-import { trackPhoneClick } from "@/lib/deviceRouting";
 import { STUDIO_EASE } from "./MotionPrimitives";
 
 const AccordionItem = ({ faq, index, isOpen, onClick }) => {
@@ -64,9 +62,10 @@ const AccordionItem = ({ faq, index, isOpen, onClick }) => {
   );
 };
 
-export const FAQ = ({ customFaqs }) => {
+export const FAQ = ({ customFaqs, limit }) => {
   const [openIndex, setOpenIndex] = useState(0);
-  const faqs = customFaqs || HOME_FAQS;
+  const allFaqs = customFaqs || HOME_FAQS;
+  const faqs = limit ? allFaqs.slice(0, limit) : allFaqs;
 
   return (
     <section id="faq" className="py-12 lg:py-24 bg-white text-[#160C28]">
@@ -84,38 +83,9 @@ export const FAQ = ({ customFaqs }) => {
               </em>{" "}
               shirt.
             </h2>
-            <p className="text-[14.5px] lg:text-[15px] text-[#3F4E6B] leading-[1.6] mb-0 lg:mb-6">
-              Questions about delicate fabrics, gated-society handoffs, or monthly SpinZo Pass plans? Speak directly with our support desk from 8 AM to 10 PM.
+            <p className="text-[14.5px] lg:text-[15px] text-[#3F4E6B] leading-[1.6]">
+              Quick answers on pickup, solo-drum washing, delicate care, and turnaround times.
             </p>
-
-            {/* Desktop Support Desk Card */}
-            <div className="hidden lg:block p-5 rounded-[24px] bg-[#FAF8F3] border border-[#E4E8F0] space-y-3">
-              <a
-                href="tel:+917676878832"
-                onClick={() => trackPhoneClick("faq_support_desk")}
-                className="inline-flex items-center gap-2.5 text-sm font-extrabold text-[#160C28] hover:text-[#7C3AED] transition-colors"
-              >
-                <span className="w-9 h-9 rounded-xl bg-[#7C3AED] text-white flex items-center justify-center shrink-0">
-                  <PhoneIcon size={17} weight="duotone" />
-                </span>
-                <div>
-                  <span className="block font-spec text-[10px] uppercase tracking-[0.08em] text-[#475569]">
-                    CALL SUPPORT · 8 AM–10 PM
-                  </span>
-                  <span className="font-spec text-xs font-bold">+91 76768 78832</span>
-                </div>
-              </a>
-
-              <div className="pt-2 border-t border-[#E4E8F0]">
-                <Link
-                  href="/pricing"
-                  className="inline-flex items-center gap-1.5 text-xs font-bold text-[#7C3AED] hover:underline"
-                >
-                  <span>Review complete service rate card</span>
-                  <ArrowRightIcon size={13} weight="bold" />
-                </Link>
-              </div>
-            </div>
           </div>
 
           {/* Right Column (8 cols): Smooth Animated Diamorphic Accordion */}
@@ -130,32 +100,6 @@ export const FAQ = ({ customFaqs }) => {
                   onClick={() => setOpenIndex(openIndex === i ? null : i)}
                 />
               ))}
-            </div>
-
-            {/* Mobile Support Desk Card (placed cleanly below FAQs) */}
-            <div className="lg:hidden mt-5 p-4 rounded-[20px] bg-[#FAF8F3] border border-[#E4E8F0] flex items-center justify-between gap-3">
-              <a
-                href="tel:+917676878832"
-                onClick={() => trackPhoneClick("faq_support_desk_mobile")}
-                className="inline-flex items-center gap-2.5 text-xs font-extrabold text-[#160C28]"
-              >
-                <span className="w-9 h-9 rounded-xl bg-[#7C3AED] text-white flex items-center justify-center shrink-0">
-                  <PhoneIcon size={16} weight="duotone" />
-                </span>
-                <div>
-                  <span className="block font-spec text-[9.5px] uppercase tracking-[0.06em] text-[#475569]">
-                    CALL SUPPORT · 8–10 PM
-                  </span>
-                  <span className="font-spec text-xs font-bold">+91 76768 78832</span>
-                </div>
-              </a>
-              <Link
-                href="/pricing"
-                className="inline-flex items-center gap-1 px-3 py-2 rounded-full bg-white border border-[#E4E8F0] text-xs font-bold text-[#7C3AED] shrink-0"
-              >
-                <span>Rate card</span>
-                <ArrowRightIcon size={12} weight="bold" />
-              </Link>
             </div>
           </div>
         </div>

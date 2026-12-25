@@ -5,8 +5,8 @@ import { Navbar } from "@/components/Navbar";
 import { HeroSection } from "@/components/HeroSection";
 import { SocialProofStats } from "@/components/SocialProofStats";
 import { Services } from "@/components/Services";
-import { WhySpinzo } from "@/components/WhySpinzo";
 import { HowItWorks } from "@/components/HowItWorks";
+import { WhySpinzo } from "@/components/WhySpinzo";
 import { Testimonials } from "@/components/Testimonials";
 import { FAQ } from "@/components/FAQ";
 import { ServiceAreasSection } from "@/components/ServiceAreasSection";
@@ -181,10 +181,10 @@ export default function Home() {
         <HeroSection />
         <SocialProofStats />
         <Services />
-        <WhySpinzo />
         <HowItWorks />
+        <WhySpinzo />
         <Testimonials />
-        <FAQ />
+        <FAQ limit={5} />
         <ServiceAreasSection />
         <FinalCTA />
       </main>

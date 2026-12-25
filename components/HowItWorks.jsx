@@ -1,153 +1,128 @@
 "use client";
+import Image from "next/image";
 import { motion } from "framer-motion";
-import {
-  DeviceMobileIcon,
-  ScalesIcon,
-  DropIcon,
-  PackageIcon,
-  CheckCircleIcon,
-} from "@phosphor-icons/react";
+import { DeviceMobileIcon } from "@phosphor-icons/react";
+import { useTrackedUrl } from "@/lib/useTrackedUrl";
 import { STUDIO_EASE } from "./MotionPrimitives";
+import { AppPlatformLinks } from "./AppPlatformLinks";
 
-const CUSTODY_STAGES = [
+const APP_STEPS = [
   {
-    step: "01",
-    timestamp: "30 SECONDS",
-    title: "Book on App or Web",
+    step: "STEP 01",
+    badge: "30 SECONDS",
+    title: "Pick Your Service",
     detail:
-      "Pick Wash & Fold, Steam Ironing, or Shoe Care and choose a 30-min or scheduled pickup slot — no phone calls needed.",
-    checkpoint: "Instant pickup confirmation",
-    icon: DeviceMobileIcon,
-    accentBg: "bg-[#7C3AED]",
-    accentSoft: "bg-[#F3EEFF] text-[#7C3AED]",
-    cardBg: "bg-white",
-    stickyTop: "lg:top-24",
+      "Choose Wash & Fold, Wash & Iron, Steam Iron, or Blanket Wash right on the SpinZo app.",
+    image: "/images/app/step-1.webp",
+    alt: "SpinZo app home screen showing Same Day Delivery and Wash & Fold, Wash & Iron, Steam Iron, and Blanket Wash options",
+    accentBg: "bg-[#7C3AED] text-white",
   },
   {
-    step: "02",
-    timestamp: "WITHIN 30 MIN",
-    title: "Doorstep Pickup & Live Weighing",
+    step: "STEP 02",
+    badge: "20–30 MIN PICKUP",
+    title: "Choose Instant or Scheduled",
     detail:
-      "Our uniformed SpinZo rider arrives at your door, weighs your clothes on a digital scale right in front of you, and seals your bag.",
-    checkpoint: "Weight locked at your door",
-    icon: ScalesIcon,
-    accentBg: "bg-[#059669]",
-    accentSoft: "bg-[#D1FAE5] text-[#064E3B]",
-    cardBg: "bg-[#FAFDFB]",
-    stickyTop: "lg:top-28",
+      "Book an instant 30-min pickup or pick a time slot. Our rider weighs your clothes live at your door.",
+    image: "/images/app/step-2.webp",
+    alt: "SpinZo app pickup slot screen with Instant 20-30 min and Schedule Later date and time slots",
+    accentBg: "bg-[#10E5B2] text-[#064E3B]",
   },
   {
-    step: "03",
-    timestamp: "AT OUR HUB",
-    title: "Washed Alone in Soft Water",
+    step: "STEP 03",
+    badge: "6–8 HR EXPRESS",
+    title: "Track Live Until Delivery",
     detail:
-      "Your clothes go into their own separate machine with soft RO water and gentle detergent, then neatly folded or steam-ironed.",
-    checkpoint: "1 Order = 1 Machine · Never mixed",
-    icon: DropIcon,
-    accentBg: "bg-[#D97706]",
-    accentSoft: "bg-[#FEF3C7] text-[#92400E]",
-    cardBg: "bg-[#FFFDF8]",
-    stickyTop: "lg:top-32",
-  },
-  {
-    step: "04",
-    timestamp: "6–8 HRS EXPRESS",
-    title: "Delivered Fresh to Your Door",
-    detail:
-      "Every order is checked before packing and delivered clean, folded, or on hangers. Pay easily via UPI or card — no prepaid wallet needed.",
-    checkpoint: "Pay per order · 2× damage cover",
-    icon: PackageIcon,
-    accentBg: "bg-[#140A26]",
-    accentSoft: "bg-[#E2E8F0] text-[#160C28]",
-    cardBg: "bg-[#F8FAFC]",
-    stickyTop: "lg:top-36",
+      "Follow every step in real time — washed alone in soft water and delivered crisp to your door.",
+    image: "/images/app/step-3.webp",
+    alt: "SpinZo app live order status timeline showing Pickup Completed, Processing, Ready for Delivery, and Delivered",
+    accentBg: "bg-[#FFB324] text-[#160C28]",
   },
 ];
 
 export const HowItWorks = () => {
+  const appDownloadUrl = useTrackedUrl(
+    "https://spinzonow.onelink.me/SVxb/89uz4xf3",
+    {
+      deep_link_value: "SPINZO100",
+    }
+  );
+
   return (
-    <section id="how-it-works" className="py-12 lg:py-28 bg-white text-[#160C28]">
+    <section
+      id="how-it-works"
+      className="py-12 lg:py-24 bg-[#140A26] text-white overflow-hidden"
+    >
       <div className="max-w-7xl mx-auto px-4 sm:px-6 md:px-8">
-        <div className="grid grid-cols-1 lg:grid-cols-12 gap-6 lg:gap-14 items-start">
-          {/* Left Sticky Editorial Rail (5 cols) */}
-          <div className="lg:col-span-5 lg:sticky lg:top-28">
-            <span className="inline-flex items-center gap-2 px-4 py-1.5 rounded-full bg-[#F3EEFF] text-[#7C3AED] font-spec text-xs sm:text-[13px] font-extrabold uppercase tracking-[0.09em] mb-3.5 lg:mb-4">
-              HOW IT WORKS
-            </span>
-            <h2 className="text-[28px] sm:text-4xl lg:text-[46px] font-extrabold tracking-[-0.035em] leading-[1.04] text-[#160C28] font-display mb-3 lg:mb-5">
-              Simple laundry in{" "}
-              <em className="font-editorial font-normal italic text-[#7C3AED]">
-                4 easy
-              </em>{" "}
-              steps.
-            </h2>
-            <p className="text-[14.5px] lg:text-[15.5px] text-[#3F4E6B] leading-[1.6]">
-              No phone calls, no hidden charges, and zero confusion. Here is exactly what happens from doorstep pickup to fresh delivery.
-            </p>
-          </div>
+        {/* Centered High-Contrast Header (Pronto / Snabbit Style) */}
+        <div className="text-left sm:text-center max-w-2xl sm:mx-auto mb-8 lg:mb-14">
+          <span className="inline-flex items-center gap-2 px-4 py-1.5 rounded-full bg-[#7C3AED]/25 border border-[#C4B5FD]/25 font-spec text-xs sm:text-[13px] font-extrabold uppercase tracking-[0.09em] text-[#C4B5FD] mb-3.5">
+            <DeviceMobileIcon size={15} weight="duotone" />
+            HOW IT WORKS
+          </span>
+          <h2 className="text-[28px] sm:text-4xl lg:text-[46px] font-extrabold tracking-[-0.035em] leading-[1.04] text-white font-display mb-3">
+            Fresh clothes in{" "}
+            <em className="font-editorial font-normal italic text-[#10E5B2]">
+              3 simple
+            </em>{" "}
+            taps.
+          </h2>
+          <p className="text-[14.5px] lg:text-[16px] text-[#CBD5E1] leading-[1.58]">
+            No phone calls, no hidden charges, and zero guesswork. See exactly how easy it is on the SpinZo app.
+          </p>
+        </div>
 
-          {/* Right Column (7 cols): Horizontal Snap Rail on Mobile/Tablet, Sticky Card Stack on Desktop */}
-          <div className="lg:col-span-7">
-            <div className="flex lg:hidden items-center justify-between mb-3 px-1">
-              <span className="font-spec text-[10.5px] font-bold uppercase tracking-[0.08em] text-[#475569]">
-                SWIPE THROUGH ALL 4 STEPS
-              </span>
-              <span className="font-spec text-[10.5px] font-bold text-[#7C3AED]">
-                01 → 04
-              </span>
-            </div>
-            <div className="flex lg:block overflow-x-auto lg:overflow-visible snap-x snap-mandatory scroll-px-4 gap-4 lg:space-y-5 -mx-4 px-4 sm:-mx-6 sm:px-6 lg:mx-0 lg:px-0 pb-4 lg:pb-0 no-scrollbar">
-              {CUSTODY_STAGES.map((stage, idx) => {
-                const Icon = stage.icon;
-                return (
-                  <motion.article
-                    key={stage.step}
-                    initial={{ opacity: 0, y: 16 }}
-                    whileInView={{ opacity: 1, y: 0 }}
-                    viewport={{ once: true, amount: "some" }}
-                    transition={{ duration: 0.45, delay: idx * 0.04, ease: STUDIO_EASE }}
-                    className={`lg:sticky ${stage.stickyTop} ${stage.cardBg} rounded-[24px] lg:rounded-[28px] p-5 sm:p-8 shadow-[0_18px_44px_-12px_rgba(20,10,38,0.12),0_0_0_1px_rgba(22,12,40,0.07)] w-[80vw] sm:w-[62vw] lg:w-auto shrink-0 snap-start flex flex-col justify-between`}
+        {/* 3 Real SpinZo Mobile App Screen Cards (Snap Carousel on Mobile, 3-Col Grid on Desktop) */}
+        <div className="flex lg:grid lg:grid-cols-3 overflow-x-auto lg:overflow-visible snap-x snap-mandatory scroll-px-4 gap-4 lg:gap-7 -mx-4 px-4 sm:-mx-6 sm:px-6 lg:mx-0 lg:px-0 pb-4 lg:pb-0 no-scrollbar mb-8 lg:mb-12">
+          {APP_STEPS.map((item, idx) => (
+            <motion.article
+              key={item.step}
+              initial={{ opacity: 0, y: 18 }}
+              whileInView={{ opacity: 1, y: 0 }}
+              viewport={{ once: true, amount: "some" }}
+              transition={{ duration: 0.48, delay: idx * 0.06, ease: STUDIO_EASE }}
+              className="w-[82vw] sm:w-[58vw] lg:w-auto shrink-0 snap-start rounded-[28px] bg-white/[0.06] border border-white/12 p-5 sm:p-6 flex flex-col justify-between overflow-hidden"
+            >
+              {/* Top Step Copy */}
+              <div className="mb-5">
+                <div className="flex items-center justify-between gap-2 mb-3">
+                  <span className="font-spec text-xs font-extrabold uppercase tracking-[0.1em] text-[#C4B5FD]">
+                    {item.step}
+                  </span>
+                  <span
+                    className={`font-spec text-[10.5px] font-extrabold uppercase tracking-[0.06em] px-2.5 py-0.5 rounded-full ${item.accentBg}`}
                   >
-                  <div className="flex flex-wrap items-center justify-between gap-3 mb-5">
-                    <div className="flex items-center gap-3">
-                      <span
-                        className={`w-12 h-12 rounded-2xl ${stage.accentBg} text-white flex items-center justify-center shadow-md`}
-                      >
-                        <Icon size={24} weight="duotone" />
-                      </span>
-                      <div>
-                        <span className="font-spec text-[11px] font-bold uppercase tracking-[0.08em] text-[#64748B] block">
-                          STEP {stage.step}
-                        </span>
-                        <span
-                          className={`inline-block font-spec text-xs font-extrabold px-2.5 py-0.5 rounded-full mt-0.5 ${stage.accentSoft}`}
-                        >
-                          {stage.timestamp}
-                        </span>
-                      </div>
-                    </div>
+                    {item.badge}
+                  </span>
+                </div>
+                <h3 className="text-xl sm:text-[22px] font-extrabold text-white font-display tracking-[-0.025em] mb-1.5">
+                  {item.title}
+                </h3>
+                <p className="text-[13.5px] sm:text-[14px] text-[#CBD5E1] leading-[1.55]">
+                  {item.detail}
+                </p>
+              </div>
 
-                    <span className="font-display text-4xl font-extrabold text-[#160C28]/8 select-none">
-                      {stage.step}
-                    </span>
-                  </div>
+              {/* Real SpinZo App Phone Frame */}
+              <div className="relative aspect-[3/4.2] w-full rounded-[22px] overflow-hidden bg-[#F5F2FB] border border-white/15 shadow-[0_18px_40px_-10px_rgba(0,0,0,0.45)]">
+                <Image
+                  src={item.image}
+                  alt={item.alt}
+                  fill
+                  sizes="(max-width: 768px) 80vw, 33vw"
+                  className="object-cover object-top"
+                />
+              </div>
+            </motion.article>
+          ))}
+        </div>
 
-                  <h3 className="text-xl sm:text-2xl font-extrabold text-[#160C28] font-display tracking-[-0.025em] mb-2.5">
-                    {stage.title}
-                  </h3>
-                  <p className="text-[15px] text-[#3F4E6B] leading-[1.62] mb-5">
-                    {stage.detail}
-                  </p>
-
-                    <div className="pt-4 border-t border-[#E4E8F0] flex items-center gap-2 text-xs font-bold text-[#059669]">
-                      <CheckCircleIcon size={17} weight="fill" />
-                      <span>{stage.checkpoint}</span>
-                    </div>
-                  </motion.article>
-                );
-              })}
-            </div>
-          </div>
+        {/* Quick In-Section Store Download CTA */}
+        <div className="max-w-md mx-auto">
+          <AppPlatformLinks
+            appDownloadUrl={appDownloadUrl}
+            variant="dark"
+            contextLabel="How It Works"
+          />
         </div>
       </div>
     </section>

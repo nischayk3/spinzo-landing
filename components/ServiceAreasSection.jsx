@@ -8,7 +8,6 @@ import {
   LightningIcon,
   TruckIcon,
   CheckCircleIcon,
-  ArrowRightIcon,
 } from "@phosphor-icons/react";
 import { SERVICE_LOCATIONS } from "@/lib/locations";
 import { STUDIO_EASE } from "./MotionPrimitives";
@@ -67,8 +66,8 @@ export const ServiceAreasSection = () => {
           ))}
         </div>
 
-        {/* Bottom Micro-Trust Strip + Full Map Link */}
-        <div className="flex flex-col items-center gap-5 pt-6 border-t border-[#E2D9F3]">
+        {/* Bottom Micro-Trust Strip */}
+        <div className="flex flex-col items-center pt-6 border-t border-[#E2D9F3]">
           <div className="flex flex-wrap items-center justify-center gap-x-6 gap-y-2.5">
             {TRUST_HIGHLIGHTS.map((item) => {
               const Icon = item.icon;
@@ -83,14 +82,6 @@ export const ServiceAreasSection = () => {
               );
             })}
           </div>
-
-          <Link
-            href="/service-areas"
-            className="inline-flex items-center gap-1.5 text-xs font-extrabold text-[#7C3AED] hover:underline"
-          >
-            <span>Explore all {SERVICE_LOCATIONS.length} service areas &amp; pincodes</span>
-            <ArrowRightIcon size={13} weight="bold" />
-          </Link>
         </div>
       </div>
     </section>

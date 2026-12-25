@@ -13,7 +13,6 @@ import { AppPlatformLinks } from "./AppPlatformLinks";
 
 export const FinalCTA = () => {
   const [copied, setCopied] = useState(false);
-  const webAppUrl = useTrackedUrl("https://spinzo.in/", { coupon: "SPINZO100" });
   const appDownloadUrl = useTrackedUrl(
     "https://spinzonow.onelink.me/SVxb/89uz4xf3",
     {
@@ -81,9 +80,7 @@ export const FinalCTA = () => {
           <div className="lg:col-span-5 flex flex-col gap-3.5">
             <AppPlatformLinks
               appDownloadUrl={appDownloadUrl}
-              webAppUrl={webAppUrl}
               variant="dark"
-              highlightWeb={true}
               contextLabel="Final CTA"
             />
 

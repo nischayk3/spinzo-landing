@@ -5,22 +5,21 @@ import Link from "next/link";
 import Image from "next/image";
 import { motion, AnimatePresence } from "framer-motion";
 import {
-  PhoneIcon,
   ArrowUpRightIcon,
   DeviceMobileIcon,
   ListIcon,
   XIcon,
 } from "@phosphor-icons/react";
 import { useTrackedUrl } from "../lib/useTrackedUrl";
-import { trackBookingConversion, trackPhoneClick } from "../lib/deviceRouting";
+import { trackBookingConversion } from "../lib/deviceRouting";
 import { SPRING_SNAPPY, STUDIO_EASE } from "./MotionPrimitives";
 
 const navLinks = [
-  { label: "Services", href: "/services" },
-  { label: "Rate Card", href: "/pricing" },
-  { label: "Spinzo Pass", href: "/subscriptions" },
-  { label: "Areas", href: "/service-areas" },
-  { label: "Guides", href: "/blog" },
+  { label: "Services", id: "services", href: "/#services" },
+  { label: "How it Works", id: "how-it-works", href: "/#how-it-works" },
+  { label: "Why SpinZo", id: "why-spinzo", href: "/#why-spinzo" },
+  { label: "Areas", id: "service-areas", href: "/#service-areas" },
+  { label: "FAQs", id: "faq", href: "/#faq" },
 ];
 
 export const Navbar = () => {
@@ -40,6 +39,9 @@ export const Navbar = () => {
     return () => window.removeEventListener("scroll", onScroll);
   }, [pathname]);
 
+  const isHome = pathname === "/";
+  const isMobileGhost = isHome && !scrolled && !mobileOpen;
+
   const handleBrandClick = (e) => {
     if (typeof window !== "undefined" && window.location.pathname === "/") {
       e.preventDefault();
@@ -52,8 +54,21 @@ export const Navbar = () => {
     setMobileOpen(false);
   };
 
-  const isHome = pathname === "/";
-  const isMobileGhost = isHome && !scrolled && !mobileOpen;
+  const handleSectionClick = (e, link) => {
+    setMobileOpen(false);
+    if (typeof window !== "undefined" && window.location.pathname === "/") {
+      const target = document.getElementById(link.id);
+      if (target) {
+        e.preventDefault();
+        if (window.lenisInstance) {
+          window.lenisInstance.scrollTo(target, { offset: -76 });
+        } else {
+          const top = target.getBoundingClientRect().top + window.scrollY - 76;
+          window.scrollTo({ top, behavior: "smooth" });
+        }
+      }
+    }
+  };
 
   return (
     <>
@@ -61,10 +76,10 @@ export const Navbar = () => {
         <div
           className={`pointer-events-auto max-w-7xl mx-auto transition-all duration-300 ease-out rounded-full ${
             scrolled || mobileOpen
-              ? "bg-white/92 backdrop-blur-xl shadow-[0_8px_32px_-8px_rgba(20,10,38,0.14),0_0_0_1px_rgba(124,58,237,0.10)] px-3 sm:px-5 h-14 lg:h-15"
+              ? "bg-white/94 backdrop-blur-xl shadow-[0_8px_32px_-8px_rgba(20,10,38,0.14),0_0_0_1px_rgba(124,58,237,0.10)] px-3 sm:px-5 h-14 lg:h-15"
               : isMobileGhost
-              ? "bg-transparent lg:bg-white/75 lg:backdrop-blur-md lg:shadow-[0_2px_12px_-4px_rgba(20,10,38,0.06),0_0_0_1px_rgba(22,12,40,0.06)] px-1 sm:px-6 h-14 lg:h-16"
-              : "bg-white/75 backdrop-blur-md shadow-[0_2px_12px_-4px_rgba(20,10,38,0.06),0_0_0_1px_rgba(22,12,40,0.06)] px-3.5 sm:px-6 h-14 lg:h-16"
+              ? "bg-transparent md:bg-white/85 md:backdrop-blur-md md:shadow-[0_2px_12px_-4px_rgba(20,10,38,0.06),0_0_0_1px_rgba(22,12,40,0.06)] px-1 md:px-5 lg:px-6 h-14 lg:h-16"
+              : "bg-white/80 backdrop-blur-md shadow-[0_2px_12px_-4px_rgba(20,10,38,0.06),0_0_0_1px_rgba(22,12,40,0.06)] px-3.5 sm:px-6 h-14 lg:h-16"
           } flex items-center justify-between`}
         >
           {/* Left: Authentic SpinZo Brand Icon + Wordmark */}
@@ -85,7 +100,7 @@ export const Navbar = () => {
             <div className="flex items-baseline gap-2">
               <span
                 className={`font-extrabold text-[20px] lg:text-[21px] tracking-[-0.04em] font-display transition-colors ${
-                  isMobileGhost ? "text-[#FAF8F3] lg:text-[#160C28]" : "text-[#160C28]"
+                  isMobileGhost ? "text-[#FAF8F3] md:text-[#160C28]" : "text-[#160C28]"
                 }`}
               >
                 SpinZo
@@ -97,23 +112,20 @@ export const Navbar = () => {
             </div>
           </Link>
 
-          {/* Center: Spring-Gliding Pill Navigation */}
+          {/* Center: Same-Page Smooth-Scroll Navigation (Zero Leakage) */}
           <nav
             aria-label="Primary"
             className="hidden lg:flex items-center gap-0.5 bg-[#FAF8F3]/90 p-1 rounded-full border border-[#160C28]/6"
             onMouseLeave={() => setHoveredLink(null)}
           >
             {navLinks.map((link) => {
-              const isActive =
-                pathname === link.href ||
-                (link.href !== "/" && pathname?.startsWith(link.href));
-              const showPill = hoveredLink === link.href || (!hoveredLink && isActive);
+              const showPill = hoveredLink === link.id;
               return (
                 <Link
-                  key={link.label}
+                  key={link.id}
                   href={link.href}
-                  aria-current={isActive ? "page" : undefined}
-                  onMouseEnter={() => setHoveredLink(link.href)}
+                  onClick={(e) => handleSectionClick(e, link)}
+                  onMouseEnter={() => setHoveredLink(link.id)}
                   className={`relative px-4 py-1.5 text-[13.5px] font-semibold rounded-full transition-colors ${
                     showPill ? "text-[#160C28]" : "text-[#3F4E6B] hover:text-[#160C28]"
                   }`}
@@ -131,42 +143,37 @@ export const Navbar = () => {
             })}
           </nav>
 
-          {/* Right: Direct Phone Desk + Tactile Diamorphic Cobalt CTA */}
-          <div className="hidden lg:flex items-center gap-2.5">
-            <a
-              href="tel:+917676878832"
-              onClick={() => trackPhoneClick("navbar_desktop")}
-              className="inline-flex items-center gap-1.5 px-3 py-2 rounded-full text-xs font-semibold text-[#3F4E6B] hover:text-[#7C3AED] hover:bg-[#F3EEFF] transition-colors font-spec"
-              aria-label="Call Spinzo Support Desk"
-            >
-              <PhoneIcon size={15} weight="duotone" className="text-[#7C3AED]" />
-              <span className="hidden xl:inline">+91 76768 78832</span>
-            </a>
+          {/* Right Desktop: Single Clean Book Now CTA -> Web App */}
+          <div className="hidden lg:flex items-center">
             <a
               href={webAppUrl}
               target="_blank"
               rel="noopener noreferrer"
-              onClick={() => trackBookingConversion("Schedule Pickup Navbar")}
+              onClick={() => trackBookingConversion("Book Now Navbar Desktop")}
               className="spinzo-btn-primary inline-flex items-center gap-1.5 px-5 py-2.5 text-[13.5px] font-bold rounded-full whitespace-nowrap"
             >
-              <span>Schedule Pickup</span>
+              <span>Book Now</span>
               <ArrowUpRightIcon size={15} weight="bold" />
             </a>
           </div>
 
-          {/* Mobile Controls: Ghost Architectural on Home Top, Crisp Pill on Scroll */}
+          {/* Mobile Controls: Clean Book Now + Hamburger (No Pricing, No Call Icon) */}
           <div className="lg:hidden flex items-center gap-2">
             {isMobileGhost ? (
               <>
-                <Link
-                  href="/pricing"
-                  className="px-2.5 py-1.5 text-[13px] font-semibold text-[#FAF8F3]/90 hover:text-white transition-colors"
+                <a
+                  href={webAppUrl}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  onClick={() => trackBookingConversion("Book Now Navbar Mobile Top")}
+                  className="inline-flex items-center gap-1 px-3.5 py-2 text-xs font-bold rounded-full bg-white/15 md:bg-[#7C3AED] hover:bg-white/25 md:hover:bg-[#6D28D9] text-white border border-white/25 md:border-transparent backdrop-blur-md transition-colors whitespace-nowrap"
                 >
-                  Pricing
-                </Link>
+                  <span>Book Now</span>
+                  <ArrowUpRightIcon size={13} weight="bold" />
+                </a>
                 <button
                   type="button"
-                  className="w-10 h-10 rounded-full text-[#FAF8F3] hover:bg-white/10 flex items-center justify-center transition-colors"
+                  className="w-10 h-10 rounded-full text-[#FAF8F3] md:text-[#160C28] hover:bg-white/10 md:hover:bg-[#F3EEFF] flex items-center justify-center transition-colors"
                   onClick={() => setMobileOpen(!mobileOpen)}
                   aria-label="Toggle navigation menu"
                   aria-expanded={mobileOpen}
@@ -180,7 +187,7 @@ export const Navbar = () => {
                   href={webAppUrl}
                   target="_blank"
                   rel="noopener noreferrer"
-                  onClick={() => trackBookingConversion("Schedule Pickup Navbar Mobile")}
+                  onClick={() => trackBookingConversion("Book Now Navbar Mobile")}
                   className="spinzo-btn-primary inline-flex items-center gap-1 px-4 py-2 text-xs font-bold rounded-full whitespace-nowrap"
                 >
                   <span>Book Now</span>
@@ -214,10 +221,10 @@ export const Navbar = () => {
                 <div className="flex flex-col pb-3">
                   {navLinks.map((link) => (
                     <Link
-                      key={link.label}
+                      key={link.id}
                       href={link.href}
                       className="py-3 text-[16px] font-bold text-[#160C28] hover:text-[#7C3AED] transition-colors flex items-center justify-between font-display"
-                      onClick={() => setMobileOpen(false)}
+                      onClick={(e) => handleSectionClick(e, link)}
                     >
                       <span>{link.label}</span>
                       <ArrowUpRightIcon size={16} className="text-[#7C3AED]" />
@@ -231,11 +238,11 @@ export const Navbar = () => {
                     rel="noopener noreferrer"
                     className="spinzo-btn-primary px-4 py-3.5 text-sm font-bold rounded-full flex items-center justify-center gap-1.5 whitespace-nowrap"
                     onClick={() => {
-                      trackBookingConversion("Mobile Menu Schedule Pickup Web");
+                      trackBookingConversion("Mobile Menu Book Now Web");
                       setMobileOpen(false);
                     }}
                   >
-                    <span>Schedule Pickup</span>
+                    <span>Book Now on Web</span>
                     <ArrowUpRightIcon size={15} weight="bold" />
                   </a>
                   <a
@@ -259,8 +266,8 @@ export const Navbar = () => {
         </AnimatePresence>
       </header>
 
-      {/* Fixed header spacer (hidden on mobile homepage so full-bleed Hero starts at y=0) */}
-      <div className={isHome ? "hidden lg:block lg:h-22" : "h-[68px] sm:h-20 lg:h-22"} />
+      {/* Fixed header spacer (hidden on mobile <md homepage so full-bleed Hero starts at y=0) */}
+      <div className={isHome ? "hidden md:block md:h-20 lg:h-22" : "h-[68px] sm:h-20 lg:h-22"} />
     </>
   );
 };
