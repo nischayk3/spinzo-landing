@@ -1,9 +1,7 @@
 "use client";
-import Link from "next/link";
 import { motion } from "framer-motion";
 import {
   MapPinIcon,
-  CaretRightIcon,
   TimerIcon,
   LightningIcon,
   TruckIcon,
@@ -44,25 +42,20 @@ export const ServiceAreasSection = () => {
             </em>
           </h2>
           <p className="text-[14.5px] sm:text-[15.5px] text-[#4A4252] leading-[1.6]">
-            Tap your neighborhood to see pickup times and local details. Our riders cover all major apartments, homes, and PGs across South Bangalore.
+            30-minute doorstep pickup and 6–8 hour express delivery across all major apartments, homes, and PGs in South Bangalore.
           </p>
         </motion.div>
 
-        {/* Clean 20-Neighborhood Pill Cloud */}
+        {/* Clean Non-Redirecting 20-Neighborhood Pill Cloud */}
         <div className="flex flex-wrap justify-center gap-2 sm:gap-2.5 max-w-5xl mx-auto mb-7 lg:mb-9">
           {SERVICE_LOCATIONS.map((loc) => (
-            <Link
+            <span
               key={loc.slug}
-              href={`/locations/${loc.slug}`}
-              className="group inline-flex items-center gap-1.5 px-3.5 py-2 sm:px-4 sm:py-2.5 rounded-full bg-white hover:bg-[#7C3AED] border border-[#E2D9F3] hover:border-[#7C3AED] text-xs sm:text-[13.5px] font-bold text-[#160C28] hover:text-white shadow-[0_2px_8px_-2px_rgba(20,10,38,0.06)] transition-all"
+              className="inline-flex items-center gap-1.5 px-3.5 py-2 sm:px-4 sm:py-2.5 rounded-full bg-white border border-[#E2D9F3] text-xs sm:text-[13.5px] font-bold text-[#160C28] shadow-[0_2px_8px_-2px_rgba(20,10,38,0.06)]"
             >
+              <MapPinIcon size={13} weight="fill" className="text-[#7C3AED]" />
               <span>{loc.name}</span>
-              <CaretRightIcon
-                size={13}
-                weight="bold"
-                className="text-[#7C3AED] group-hover:text-white transition-transform group-hover:translate-x-0.5"
-              />
-            </Link>
+            </span>
           ))}
         </div>
 
@@ -87,4 +80,3 @@ export const ServiceAreasSection = () => {
     </section>
   );
 };
-

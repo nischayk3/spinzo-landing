@@ -8,15 +8,11 @@ import AutoScroll from "embla-carousel-auto-scroll";
 import {
   CheckIcon,
   CopyIcon,
-  StarIcon,
   SparkleIcon,
-  ScalesIcon,
-  ShieldCheckIcon,
 } from "@phosphor-icons/react";
 import { useTrackedUrl } from "../lib/useTrackedUrl";
 import { trackCouponCopy } from "../lib/deviceRouting";
 import { DEFAULT_INTENT, resolveHeroContext } from "../lib/intentMatch";
-import { HydroWaveCanvas } from "./HydroWaveCanvas";
 import { STUDIO_EASE } from "./MotionPrimitives";
 import { AppPlatformLinks } from "./AppPlatformLinks";
 
@@ -99,17 +95,16 @@ export const HeroSection = () => {
   return (
     <section
       id="hero"
-      className="relative overflow-hidden bg-[#FAF8F3] text-[#160C28]"
+      className="relative overflow-hidden bg-[#120822] text-[#FAF8F3]"
     >
       {/* =====================================================================
-          MOBILE (<md): CLEAN SPLIT-STACK NAMASTE HERO (ZERO TEXT OVER HANDS!)
-          Upper 52svh shows the smiling uniformed partner doing Namaste + full
-          SpinZo polo branding completely uncovered; lower Deep Obsidian floor
-          holds the headline, Google Play & App Store badges, and 4.8★ proof.
+          MOBILE (<md): FULL-BLEED DOCUMENTARY NAMASTE HERO (FADED OBSIDIAN)
+          Upper 52svh shows the candid Bengaluru SpinZo partner doing Namaste
+          with zero text overlapping his hands; bottom edge feathers seamlessly
+          into #120822 obsidian behind the headline & Play Store / App Store CTAs.
       ===================================================================== */}
       <div className="md:hidden relative w-full bg-[#120822] text-[#FAF8F3] flex flex-col overflow-hidden">
-        {/* Top Uncovered Namaste Partner Portrait */}
-        <div className="relative w-full h-[50svh] min-h-[370px] max-h-[470px] overflow-hidden">
+        <div className="relative w-full h-[52svh] min-h-[380px] max-h-[490px] overflow-hidden">
           <motion.div
             initial={{ scale: 1.03 }}
             animate={{ scale: 1 }}
@@ -117,31 +112,30 @@ export const HeroSection = () => {
             className="absolute inset-0"
           >
             <Image
-              src="/images/spinzo-mobile-hero-namaste-bangalore.jpg"
-              alt="Smiling uniformed SpinZo garment care partner in royal-purple SpinZo polo welcoming customers with Namaste"
+              src="/images/spinzo-hero-flagship-namaste-bangalore.jpg"
+              alt="Confident SpinZo garment-care specialist in a royal-purple SpinZo polo welcoming customers with Namaste inside SpinZo's modern Bengaluru laundry studio"
               fill
               preload={true}
               sizes="100vw"
-              className="object-cover object-[center_14%]"
+              className="object-cover object-[88%_14%]"
             />
           </motion.div>
 
-          {/* Subtle Top Navbar Vignette + Short Bottom Blend into Obsidian */}
+          {/* Tight Top Navbar Vignette + Multi-Stop Eased Bottom Feather into #120822 */}
           <div
             aria-hidden="true"
-            className="absolute inset-0"
+            className="pointer-events-none absolute inset-0"
             style={{
               background:
-                "linear-gradient(180deg, rgba(18,8,34,0.42) 0%, rgba(18,8,34,0.0) 20%, rgba(18,8,34,0.0) 72%, rgba(18,8,34,0.85) 92%, #120822 100%)",
+                "linear-gradient(180deg, rgba(18,8,34,0.48) 0%, rgba(18,8,34,0.14) 14%, rgba(18,8,34,0.0) 24%, rgba(18,8,34,0.0) 70%, rgba(18,8,34,0.42) 82%, rgba(18,8,34,0.88) 93%, #120822 100%)",
             }}
           />
         </div>
 
         {/* Lower Clean Obsidian Floor — Zero Overlap with Namaste Hands */}
-        <div className="relative z-10 px-5 -mt-5 pb-7">
-          {/* 1. Live Service Eyebrow */}
+        <div className="relative z-10 px-5 -mt-4 pb-7">
           <div className="mb-3">
-            <span className="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-[#1E1233] border border-white/18 shadow-sm">
+            <span className="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-white/[0.08] border border-white/16 backdrop-blur-md shadow-sm">
               <span className="relative flex h-1.5 w-1.5 shrink-0">
                 <span className="animate-ping absolute inline-flex h-full w-full rounded-full bg-[#10E5B2] opacity-80" />
                 <span className="relative inline-flex rounded-full h-1.5 w-1.5 bg-[#10E5B2]" />
@@ -152,19 +146,16 @@ export const HeroSection = () => {
             </span>
           </div>
 
-          {/* 2. Clear Display Headline */}
           <h1 className="font-editorial text-[44px] sm:text-[50px] font-normal leading-[0.96] tracking-[-0.02em] text-[#FAF8F3] mb-2">
             Fresh laundry,
             <br />
             <em className="italic text-[#C4B5FD]">back in</em> 6 hours.
           </h1>
 
-          {/* 3. Concise Promise */}
-          <p className="text-[13.5px] leading-[1.48] text-[#FAF8F3]/80 max-w-[34ch] mb-4.5">
+          <p className="text-[13.5px] leading-[1.5] text-[#FAF8F3]/78 max-w-[34ch] mb-4.5">
             Washed alone in soft water &amp; steam-ironed. Doorstep pickup across South Bangalore.
           </p>
 
-          {/* 4. Industry-Standard Google Play + App Store Badges ONLY */}
           <AppPlatformLinks
             appDownloadUrl={appDownloadUrl}
             variant="dark"
@@ -172,7 +163,6 @@ export const HeroSection = () => {
             className="mb-4"
           />
 
-          {/* 5. Offer Code Pill */}
           <div className="flex justify-center pt-1">
             <button
               type="button"
@@ -189,162 +179,150 @@ export const HeroSection = () => {
       </div>
 
       {/* =====================================================================
-          TABLET & DESKTOP (md+): PRONTO-INSPIRED 2-COLUMN NAMASTE HERO
-          Left: Headline, 1-line subhead, Play Store & App Store ONLY, 4.8★ stats
-          Right: Uncropped Uniformed SpinZo Partner Doing Namaste (face + hands visible!)
+          IPAD & DESKTOP (md+): CINEMATIC FULL-BLEED FADED OBSIDIAN HERO (ZERO BOX!)
+          16:9 candid documentary Namaste photo spans edge-to-edge with the
+          partner naturally framed on the right third, dissolving leftward into
+          #120822 obsidian via a multi-stop eased horizontal + bottom scrim.
       ===================================================================== */}
-      <div className="hidden md:block relative">
-        <HydroWaveCanvas
-          variant="light"
-          className="absolute inset-0 w-full h-full opacity-90"
-        />
+      <div className="hidden md:flex relative min-h-[620px] lg:min-h-[700px] xl:min-h-[740px] w-full bg-[#120822] items-center overflow-hidden">
+        {/* Full-Bleed Edge-to-Edge 16:9 Candid Documentary Photograph */}
+        <motion.div
+          initial={{ scale: 1.03 }}
+          animate={{ scale: 1 }}
+          transition={{ duration: 1.25, ease: STUDIO_EASE }}
+          className="pointer-events-none absolute inset-0"
+        >
+          <Image
+            src="/images/spinzo-hero-flagship-namaste-bangalore.jpg"
+            alt="Confident SpinZo garment-care specialist in a royal-purple SpinZo polo welcoming customers with Namaste inside SpinZo's modern Bengaluru laundry studio"
+            fill
+            preload={true}
+            sizes="100vw"
+            className="object-cover object-[76%_20%] lg:object-[68%_20%]"
+          />
+        </motion.div>
+
+        {/* Eased Multi-Stop Horizontal Scrim (Dense Behind Left Copy -> Invisible Over Right Partner) */}
         <div
           aria-hidden="true"
-          className="pointer-events-none absolute -top-28 -left-24 w-[520px] h-[520px] rounded-full bg-[radial-gradient(circle,rgba(255,179,36,0.14)_0%,rgba(250,248,243,0)_68%)]"
+          className="pointer-events-none absolute inset-0"
+          style={{
+            background:
+              "linear-gradient(90deg, #120822 0%, rgba(18,8,34,0.96) 24%, rgba(18,8,34,0.82) 38%, rgba(18,8,34,0.46) 50%, rgba(18,8,34,0.12) 62%, rgba(18,8,34,0.0) 74%)",
+          }}
         />
+
+        {/* Tight Top Navbar Scrim + Subtle Bottom Edge Feather */}
         <div
           aria-hidden="true"
-          className="pointer-events-none absolute top-16 -right-24 w-[560px] h-[560px] rounded-full bg-[radial-gradient(circle,rgba(124,58,237,0.12)_0%,rgba(250,248,243,0)_68%)]"
+          className="pointer-events-none absolute inset-0"
+          style={{
+            background:
+              "linear-gradient(180deg, rgba(18,8,34,0.58) 0%, rgba(18,8,34,0.18) 12%, rgba(18,8,34,0.0) 24%, rgba(18,8,34,0.0) 82%, rgba(18,8,34,0.65) 95%, #120822 100%)",
+          }}
         />
 
-        <div className="relative z-10 max-w-7xl mx-auto px-6 lg:px-8 pt-6 pb-12 lg:pb-14">
-          <div className="grid grid-cols-12 gap-7 lg:gap-12 items-center">
-            {/* Left Column (7 cols) */}
-            <div className="col-span-7 text-left">
-              {/* Live IST Ribbon */}
-              <motion.div
-                initial={{ opacity: 0, y: 12 }}
-                animate={{ opacity: 1, y: 0 }}
-                transition={{ duration: 0.55, ease: STUDIO_EASE }}
-                className="inline-flex items-center gap-2.5 px-3.5 lg:px-4 py-1.5 rounded-full bg-white/90 backdrop-blur-md shadow-[0_4px_16px_-4px_rgba(20,10,38,0.08),0_0_0_1px_rgba(124,58,237,0.12)] mb-4 lg:mb-5"
-              >
-                <span className="relative flex h-2.5 w-2.5">
-                  <span className="animate-ping absolute inline-flex h-full w-full rounded-full bg-[#10E5B2] opacity-80" />
-                  <span className="relative inline-flex rounded-full h-2.5 w-2.5 bg-[#059669]" />
-                </span>
-                <span className="text-xs lg:text-[13px] font-bold text-[#160C28]">
-                  {returnPreview}
-                </span>
-              </motion.div>
+        {/* Subtle Atmospheric Purple Ambient Glow on Far Left */}
+        <div
+          aria-hidden="true"
+          className="pointer-events-none absolute -top-24 -left-24 w-[520px] h-[520px] rounded-full bg-[radial-gradient(circle,rgba(124,58,237,0.22)_0%,rgba(18,8,34,0)_70%)]"
+        />
 
-              <h1 className="text-[40px] lg:text-[58px] xl:text-[64px] font-extrabold tracking-[-0.04em] leading-[1.0] lg:leading-[0.98] text-[#160C28] font-display mb-3.5 lg:mb-4">
-                <span className="block overflow-hidden pb-1">
-                  <motion.span
-                    className="block"
-                    initial={{ y: "105%" }}
-                    animate={{ y: "0%" }}
-                    transition={{ duration: 0.72, ease: STUDIO_EASE }}
-                  >
-                    Fresh clothes in 6 hours,
-                  </motion.span>
-                </span>
-                <span className="block overflow-hidden pb-1">
-                  <motion.span
-                    className="block"
-                    initial={{ y: "105%" }}
-                    animate={{ y: "0%" }}
-                    transition={{ duration: 0.72, delay: 0.08, ease: STUDIO_EASE }}
-                  >
-                    <em className="font-editorial font-normal italic text-[#7C3AED] tracking-[-0.01em] pr-1">
-                      never
-                    </em>{" "}
-                    mixed with anyone else&apos;s.
-                  </motion.span>
-                </span>
-              </h1>
-
-              <motion.p
-                initial={{ opacity: 0, y: 14 }}
-                animate={{ opacity: 1, y: 0 }}
-                transition={{ duration: 0.65, delay: 0.16, ease: STUDIO_EASE }}
-                className="text-[18px] text-[#4A4252] leading-[1.58] max-w-[50ch] mb-7"
-              >
-                {heroIntent.subhead}
-              </motion.p>
-
-              {/* Store Badges ONLY (Pronto / TossIt Discipline) */}
-              <motion.div
-                initial={{ opacity: 0, y: 16 }}
-                animate={{ opacity: 1, y: 0 }}
-                transition={{ duration: 0.65, delay: 0.22, ease: STUDIO_EASE }}
-                className="max-w-md mb-6"
-              >
-                <AppPlatformLinks
-                  appDownloadUrl={appDownloadUrl}
-                  variant="light"
-                  contextLabel="Hero Desktop"
-                />
-              </motion.div>
-
-              {/* Offer Code Pill */}
-              <motion.div
-                initial={{ opacity: 0, y: 16 }}
-                animate={{ opacity: 1, y: 0 }}
-                transition={{ duration: 0.65, delay: 0.28, ease: STUDIO_EASE }}
-                className="flex flex-wrap items-center gap-3"
-              >
-                <button
-                  type="button"
-                  onClick={handleCopyCode}
-                  aria-label="Copy promo code SPINZO100 for ₹300 off first 3 orders"
-                  className="group inline-flex items-center gap-2 px-4 py-2 rounded-full bg-white shadow-[0_2px_10px_-2px_rgba(20,10,38,0.08),0_0_0_1px_rgba(124,58,237,0.18)] hover:shadow-[0_4px_14px_-2px_rgba(124,58,237,0.22),0_0_0_1px_rgba(124,58,237,0.34)] transition-all"
-                >
-                  <SparkleIcon size={15} weight="duotone" className="text-[#FFB324]" />
-                  <span className="font-spec text-[11px] font-bold text-[#4A4252]">
-                    ₹300 OFF FIRST 3 ORDERS:
-                  </span>
-                  <span className="font-spec text-xs font-extrabold text-[#7C3AED]">
-                    {copied ? "COPIED!" : "SPINZO100"}
-                  </span>
-                  {copied ? (
-                    <CheckIcon size={13} weight="bold" className="text-[#059669]" />
-                  ) : (
-                    <CopyIcon size={13} className="text-[#78717E] group-hover:text-[#7C3AED]" />
-                  )}
-                </button>
-              </motion.div>
-            </div>
-
-            {/* Right Column (5 cols): Uncropped Uniformed SpinZo Partner Doing Namaste */}
+        {/* Foreground Content Container (Left 52% Safe Zone) */}
+        <div className="relative z-10 w-full max-w-7xl mx-auto px-6 lg:px-8 pt-24 pb-16 lg:pt-28 lg:pb-20">
+          <div className="max-w-[370px] lg:max-w-[580px] text-left">
+            {/* Live IST Express Ribbon */}
             <motion.div
-              initial={{ opacity: 0, scale: 0.96, y: 18 }}
-              animate={{ opacity: 1, scale: 1, y: 0 }}
-              transition={{ duration: 0.75, delay: 0.14, ease: STUDIO_EASE }}
-              className="col-span-5 relative"
+              initial={{ opacity: 0, y: 12 }}
+              animate={{ opacity: 1, y: 0 }}
+              transition={{ duration: 0.55, ease: STUDIO_EASE }}
+              className="inline-flex items-center gap-2.5 px-4 py-1.5 rounded-full bg-white/[0.09] backdrop-blur-md border border-white/18 mb-5"
             >
-              <div className="relative rounded-[34px] p-3 bg-white shadow-[0_28px_64px_-16px_rgba(20,10,38,0.22),0_0_0_1px_rgba(124,58,237,0.08)]">
-                <div className="relative aspect-[4/4.6] w-full rounded-[24px] overflow-hidden bg-[#F3EEFF]">
-                  <Image
-                    src="/images/spinzo-mobile-hero-namaste-bangalore.jpg"
-                    alt="Smiling uniformed SpinZo garment care partner in royal-purple SpinZo polo shirt welcoming customers with Namaste"
-                    fill
-                    preload={true}
-                    sizes="42vw"
-                    className="object-cover object-[center_16%]"
-                  />
-                  <div className="hidden lg:block pointer-events-none absolute inset-x-0 bottom-0 h-28 bg-gradient-to-t from-[#120822]/65 via-[#120822]/15 to-transparent" />
+              <span className="relative flex h-2 w-2">
+                <span className="animate-ping absolute inline-flex h-full w-full rounded-full bg-[#10E5B2] opacity-80" />
+                <span className="relative inline-flex rounded-full h-2 w-2 bg-[#10E5B2]" />
+              </span>
+              <span className="text-xs lg:text-[13px] font-bold text-[#FAF8F3]">
+                {returnPreview}
+              </span>
+            </motion.div>
 
-                  <div className="hidden lg:flex absolute inset-x-3.5 bottom-3.5 rounded-[18px] bg-white/94 backdrop-blur-md p-3.5 shadow-[0_12px_28px_-6px_rgba(20,10,38,0.24)] items-center justify-between gap-3">
-                    <div className="flex items-center gap-2.5">
-                      <span className="w-9 h-9 rounded-[12px] bg-[#7C3AED] text-white flex items-center justify-center shrink-0">
-                        <ScalesIcon size={19} weight="duotone" />
-                      </span>
-                      <div>
-                        <p className="text-xs font-extrabold text-[#160C28] leading-tight">
-                          Weighed Live at Your Door
-                        </p>
-                        <p className="font-spec text-[10.5px] text-[#4A4252] mt-0.5">
-                          1 ORDER = 1 MACHINE · NEVER MIXED
-                        </p>
-                      </div>
-                    </div>
-                    <span className="shrink-0 inline-flex items-center gap-1 px-2.5 py-1 rounded-full bg-[#D1FAE5] text-[#064E3B] font-spec text-[10px] font-bold">
-                      <ShieldCheckIcon size={13} weight="fill" />
-                      DAMAGE COVER
-                    </span>
-                  </div>
-                </div>
-              </div>
+            {/* Editorial Display Headline */}
+            <h1 className="text-[44px] lg:text-[58px] xl:text-[64px] font-extrabold tracking-[-0.04em] leading-[1.0] lg:leading-[0.98] text-[#FAF8F3] font-display mb-4 drop-shadow-[0_2px_16px_rgba(18,8,34,0.55)]">
+              <span className="block overflow-hidden pb-1">
+                <motion.span
+                  className="block"
+                  initial={{ y: "105%" }}
+                  animate={{ y: "0%" }}
+                  transition={{ duration: 0.72, ease: STUDIO_EASE }}
+                >
+                  Fresh clothes in 6 hours,
+                </motion.span>
+              </span>
+              <span className="block overflow-hidden pb-1">
+                <motion.span
+                  className="block"
+                  initial={{ y: "105%" }}
+                  animate={{ y: "0%" }}
+                  transition={{ duration: 0.72, delay: 0.08, ease: STUDIO_EASE }}
+                >
+                  <em className="font-editorial font-normal italic text-[#C4B5FD] tracking-[-0.01em] pr-1">
+                    never
+                  </em>{" "}
+                  mixed with anyone else&apos;s.
+                </motion.span>
+              </span>
+            </h1>
+
+            <motion.p
+              initial={{ opacity: 0, y: 14 }}
+              animate={{ opacity: 1, y: 0 }}
+              transition={{ duration: 0.65, delay: 0.16, ease: STUDIO_EASE }}
+              className="text-[15.5px] lg:text-[17.5px] text-[#FAF8F3]/80 leading-[1.58] max-w-[46ch] mb-7"
+            >
+              {heroIntent.subhead}
+            </motion.p>
+
+            {/* Store Badges ONLY — Frosted Glass on Obsidian */}
+            <motion.div
+              initial={{ opacity: 0, y: 16 }}
+              animate={{ opacity: 1, y: 0 }}
+              transition={{ duration: 0.65, delay: 0.22, ease: STUDIO_EASE }}
+              className="max-w-md mb-5"
+            >
+              <AppPlatformLinks
+                appDownloadUrl={appDownloadUrl}
+                variant="dark"
+                contextLabel="Hero Desktop"
+              />
+            </motion.div>
+
+            {/* Offer Code Pill */}
+            <motion.div
+              initial={{ opacity: 0, y: 16 }}
+              animate={{ opacity: 1, y: 0 }}
+              transition={{ duration: 0.65, delay: 0.28, ease: STUDIO_EASE }}
+              className="flex flex-wrap items-center gap-3"
+            >
+              <button
+                type="button"
+                onClick={handleCopyCode}
+                aria-label="Copy promo code SPINZO100 for ₹300 off first 3 orders"
+                className="group inline-flex items-center gap-2 px-4 py-2 rounded-full bg-white/[0.09] hover:bg-white/[0.16] border border-white/18 backdrop-blur-md transition-all"
+              >
+                <SparkleIcon size={15} weight="duotone" className="text-[#FFB324]" />
+                <span className="font-spec text-[11px] font-bold text-[#FAF8F3]/80">
+                  ₹300 OFF FIRST 3 ORDERS:
+                </span>
+                <span className="font-spec text-xs font-extrabold text-[#C4B5FD] group-hover:text-white">
+                  {copied ? "COPIED!" : "SPINZO100"}
+                </span>
+                {copied ? (
+                  <CheckIcon size={13} weight="bold" className="text-[#10E5B2]" />
+                ) : (
+                  <CopyIcon size={13} className="text-white/60 group-hover:text-white" />
+                )}
+              </button>
             </motion.div>
           </div>
         </div>

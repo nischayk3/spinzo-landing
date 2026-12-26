@@ -40,7 +40,7 @@ export const Navbar = () => {
   }, [pathname]);
 
   const isHome = pathname === "/";
-  const isMobileGhost = isHome && !scrolled && !mobileOpen;
+  const isGhost = isHome && !scrolled && !mobileOpen;
 
   const handleBrandClick = (e) => {
     if (typeof window !== "undefined" && window.location.pathname === "/") {
@@ -72,14 +72,14 @@ export const Navbar = () => {
 
   return (
     <>
-      <header className="fixed top-0 left-0 right-0 z-50 px-4 sm:px-6 pt-2 lg:pt-3 pointer-events-none">
+      <header className="fixed top-0 left-0 right-0 z-50 px-4 sm:px-6 pt-2.5 lg:pt-3.5 pointer-events-none">
         <div
           className={`pointer-events-auto max-w-7xl mx-auto transition-all duration-300 ease-out rounded-full ${
             scrolled || mobileOpen
               ? "bg-white/94 backdrop-blur-xl shadow-[0_8px_32px_-8px_rgba(20,10,38,0.14),0_0_0_1px_rgba(124,58,237,0.10)] px-3 sm:px-5 h-14 lg:h-15"
-              : isMobileGhost
-              ? "bg-transparent md:bg-white/85 md:backdrop-blur-md md:shadow-[0_2px_12px_-4px_rgba(20,10,38,0.06),0_0_0_1px_rgba(22,12,40,0.06)] px-1 md:px-5 lg:px-6 h-14 lg:h-16"
-              : "bg-white/80 backdrop-blur-md shadow-[0_2px_12px_-4px_rgba(20,10,38,0.06),0_0_0_1px_rgba(22,12,40,0.06)] px-3.5 sm:px-6 h-14 lg:h-16"
+              : isGhost
+              ? "bg-transparent px-1 sm:px-2 h-14 lg:h-16"
+              : "bg-white/85 backdrop-blur-md shadow-[0_2px_12px_-4px_rgba(20,10,38,0.06),0_0_0_1px_rgba(22,12,40,0.06)] px-3.5 sm:px-6 h-14 lg:h-16"
           } flex items-center justify-between`}
         >
           {/* Left: Authentic SpinZo Brand Icon + Wordmark */}
@@ -88,7 +88,7 @@ export const Navbar = () => {
             onClick={handleBrandClick}
             className="inline-flex items-center gap-2.5 select-none group focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#7C3AED] rounded-full pr-2"
           >
-            <span className="relative w-8 h-8 lg:w-9 lg:h-9 rounded-xl overflow-hidden shadow-[0_4px_12px_-2px_rgba(18,8,34,0.22)] transition-transform duration-300 group-hover:scale-105 shrink-0">
+            <span className="relative w-8 h-8 lg:w-9 lg:h-9 rounded-xl overflow-hidden shadow-[0_4px_12px_-2px_rgba(18,8,34,0.32)] transition-transform duration-300 group-hover:scale-105 shrink-0">
               <Image
                 src="/SpinZo.png"
                 alt="SpinZo logo"
@@ -100,22 +100,32 @@ export const Navbar = () => {
             <div className="flex items-baseline gap-2">
               <span
                 className={`font-extrabold text-[20px] lg:text-[21px] tracking-[-0.04em] font-display transition-colors ${
-                  isMobileGhost ? "text-[#FAF8F3] md:text-[#160C28]" : "text-[#160C28]"
+                  isGhost ? "text-[#FAF8F3]" : "text-[#160C28]"
                 }`}
               >
                 SpinZo
               </span>
-              <span className="hidden sm:inline-flex items-center gap-1 font-spec text-[10px] font-semibold uppercase tracking-[0.1em] text-[#7C3AED] bg-[#F3EEFF] px-2 py-0.5 rounded-full">
+              <span
+                className={`hidden sm:inline-flex items-center gap-1 font-spec text-[10px] font-semibold uppercase tracking-[0.1em] px-2 py-0.5 rounded-full transition-colors ${
+                  isGhost
+                    ? "text-[#FAF8F3] bg-white/12 border border-white/15 backdrop-blur-md"
+                    : "text-[#7C3AED] bg-[#F3EEFF]"
+                }`}
+              >
                 <span className="w-1.5 h-1.5 rounded-full bg-[#10E5B2]" />
                 BLR
               </span>
             </div>
           </Link>
 
-          {/* Center: Same-Page Smooth-Scroll Navigation (Zero Leakage) */}
+          {/* Center: Same-Page Smooth-Scroll Navigation (Frosted Dark Over Hero, Light on Scroll) */}
           <nav
             aria-label="Primary"
-            className="hidden lg:flex items-center gap-0.5 bg-[#FAF8F3]/90 p-1 rounded-full border border-[#160C28]/6"
+            className={`hidden lg:flex items-center gap-0.5 p-1 rounded-full transition-colors ${
+              isGhost
+                ? "bg-[#120822]/55 backdrop-blur-md border border-white/14"
+                : "bg-[#FAF8F3]/90 border border-[#160C28]/6"
+            }`}
             onMouseLeave={() => setHoveredLink(null)}
           >
             {navLinks.map((link) => {
@@ -127,14 +137,24 @@ export const Navbar = () => {
                   onClick={(e) => handleSectionClick(e, link)}
                   onMouseEnter={() => setHoveredLink(link.id)}
                   className={`relative px-4 py-1.5 text-[13.5px] font-semibold rounded-full transition-colors ${
-                    showPill ? "text-[#160C28]" : "text-[#3F4E6B] hover:text-[#160C28]"
+                    isGhost
+                      ? showPill
+                        ? "text-white"
+                        : "text-white/80 hover:text-white"
+                      : showPill
+                      ? "text-[#160C28]"
+                      : "text-[#3F4E6B] hover:text-[#160C28]"
                   }`}
                 >
                   {showPill && (
                     <motion.span
                       layoutId="nav-pill"
                       transition={SPRING_SNAPPY}
-                      className="absolute inset-0 bg-white rounded-full shadow-[0_2px_8px_rgba(20,10,38,0.08),0_0_0_1px_rgba(124,58,237,0.08)]"
+                      className={`absolute inset-0 rounded-full ${
+                        isGhost
+                          ? "bg-white/16 border border-white/15"
+                          : "bg-white shadow-[0_2px_8px_rgba(20,10,38,0.08),0_0_0_1px_rgba(124,58,237,0.08)]"
+                      }`}
                     />
                   )}
                   <span className="relative z-10">{link.label}</span>
@@ -143,37 +163,39 @@ export const Navbar = () => {
             })}
           </nav>
 
-          {/* Right Desktop: Single Clean Book Now CTA -> Web App */}
+          {/* Right Desktop: Single Clean Book Now CTA -> OneLink (App Store / Play Store) */}
           <div className="hidden lg:flex items-center">
             <a
-              href={webAppUrl}
+              href={appDownloadUrl}
               target="_blank"
               rel="noopener noreferrer"
-              onClick={() => trackBookingConversion("Book Now Navbar Desktop")}
-              className="spinzo-btn-primary inline-flex items-center gap-1.5 px-5 py-2.5 text-[13.5px] font-bold rounded-full whitespace-nowrap"
+              data-appsflyer-link="true"
+              onClick={() => trackBookingConversion("Book Now Navbar Desktop OneLink")}
+              className="store-download-btn spinzo-btn-primary inline-flex items-center gap-1.5 px-5 py-2.5 text-[13.5px] font-bold rounded-full whitespace-nowrap"
             >
               <span>Book Now</span>
               <ArrowUpRightIcon size={15} weight="bold" />
             </a>
           </div>
 
-          {/* Mobile Controls: Clean Book Now + Hamburger (No Pricing, No Call Icon) */}
+          {/* Mobile & iPad Controls: Clean Book Now (OneLink) + Hamburger */}
           <div className="lg:hidden flex items-center gap-2">
-            {isMobileGhost ? (
+            {isGhost ? (
               <>
                 <a
-                  href={webAppUrl}
+                  href={appDownloadUrl}
                   target="_blank"
                   rel="noopener noreferrer"
-                  onClick={() => trackBookingConversion("Book Now Navbar Mobile Top")}
-                  className="inline-flex items-center gap-1 px-3.5 py-2 text-xs font-bold rounded-full bg-white/15 md:bg-[#7C3AED] hover:bg-white/25 md:hover:bg-[#6D28D9] text-white border border-white/25 md:border-transparent backdrop-blur-md transition-colors whitespace-nowrap"
+                  data-appsflyer-link="true"
+                  onClick={() => trackBookingConversion("Book Now Navbar Mobile Top OneLink")}
+                  className="store-download-btn inline-flex items-center gap-1 px-3.5 py-2 text-xs font-bold rounded-full bg-white/15 hover:bg-white/25 text-white border border-white/25 backdrop-blur-md transition-colors whitespace-nowrap"
                 >
                   <span>Book Now</span>
                   <ArrowUpRightIcon size={13} weight="bold" />
                 </a>
                 <button
                   type="button"
-                  className="w-10 h-10 rounded-full text-[#FAF8F3] md:text-[#160C28] hover:bg-white/10 md:hover:bg-[#F3EEFF] flex items-center justify-center transition-colors"
+                  className="w-10 h-10 rounded-full text-[#FAF8F3] hover:bg-white/12 flex items-center justify-center transition-colors"
                   onClick={() => setMobileOpen(!mobileOpen)}
                   aria-label="Toggle navigation menu"
                   aria-expanded={mobileOpen}
@@ -184,11 +206,12 @@ export const Navbar = () => {
             ) : (
               <>
                 <a
-                  href={webAppUrl}
+                  href={appDownloadUrl}
                   target="_blank"
                   rel="noopener noreferrer"
-                  onClick={() => trackBookingConversion("Book Now Navbar Mobile")}
-                  className="spinzo-btn-primary inline-flex items-center gap-1 px-4 py-2 text-xs font-bold rounded-full whitespace-nowrap"
+                  data-appsflyer-link="true"
+                  onClick={() => trackBookingConversion("Book Now Navbar Mobile Scrolled OneLink")}
+                  className="store-download-btn spinzo-btn-primary inline-flex items-center gap-1 px-4 py-2 text-xs font-bold rounded-full whitespace-nowrap"
                 >
                   <span>Book Now</span>
                   <ArrowUpRightIcon size={13} weight="bold" />
@@ -207,7 +230,7 @@ export const Navbar = () => {
           </div>
         </div>
 
-        {/* Animated Mobile Drawer */}
+        {/* Animated Mobile / iPad Drawer */}
         <AnimatePresence>
           {mobileOpen && (
             <motion.div
@@ -238,11 +261,11 @@ export const Navbar = () => {
                     rel="noopener noreferrer"
                     className="spinzo-btn-primary px-4 py-3.5 text-sm font-bold rounded-full flex items-center justify-center gap-1.5 whitespace-nowrap"
                     onClick={() => {
-                      trackBookingConversion("Mobile Menu Book Now Web");
+                      trackBookingConversion("Mobile Menu Schedule on Web");
                       setMobileOpen(false);
                     }}
                   >
-                    <span>Book Now on Web</span>
+                    <span>Schedule on Web</span>
                     <ArrowUpRightIcon size={15} weight="bold" />
                   </a>
                   <a
@@ -266,8 +289,8 @@ export const Navbar = () => {
         </AnimatePresence>
       </header>
 
-      {/* Fixed header spacer (hidden on mobile <md homepage so full-bleed Hero starts at y=0) */}
-      <div className={isHome ? "hidden md:block md:h-20 lg:h-22" : "h-[68px] sm:h-20 lg:h-22"} />
+      {/* Fixed header spacer (hidden on homepage so full-bleed dark Hero starts at y=0 across Mobile, iPad & Desktop) */}
+      {!isHome && <div className="h-[68px] sm:h-20 lg:h-22" />}
     </>
   );
 };

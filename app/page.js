@@ -184,7 +184,7 @@ export default function Home() {
         <HowItWorks />
         <WhySpinzo />
         <Testimonials />
-        <FAQ limit={5} />
+        <FAQ />
         <ServiceAreasSection />
         <FinalCTA />
       </main>
