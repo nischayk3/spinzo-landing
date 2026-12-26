@@ -28,7 +28,7 @@ export default function PrivacyPage() {
             <li>Contact details: name, phone number, and email address for pickup coordination and order updates.</li>
             <li>Pickup &amp; delivery address: building/society name, flat/room number, and location coordinates.</li>
             <li>Order details: selected services, garment weight/count, special care notes, and transaction history.</li>
-            <li>Technical &amp; attribution analytics: device type, browser cookies, Google Analytics (GA4), Google Ads, Meta Pixel, and AppsFlyer deep-link referral parameters.</li>
+            <li>Technical &amp; attribution analytics: device type, browser cookies, Google Analytics (GA4), Microsoft Clarity (anonymized session heatmaps), Google Ads, Meta Pixel, and AppsFlyer deep-link referral parameters.</li>
           </ul>
 
           <h2 className="text-xl font-bold text-zinc-900 pt-2">2. How We Use Your Information</h2>
