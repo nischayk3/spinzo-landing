@@ -4,11 +4,11 @@ import { FinalCTA } from "@/components/FinalCTA";
 import { BookingCTA } from "@/components/BookingCTA";
 
 export const metadata = {
-  title: 'Laundry Charges Bangalore: Complete 2026 Price Comparison',
-  description: 'Compare laundry charges across Bangalore: Spinzo ₹85/kg vs Tumbledry ₹25-40/pc vs LaundroKart ₹23/pc vs Washho ₹89/kg vs LaundryMate ₹140/kg. Transparent rate card.',
+  title: 'Laundry Charges Bangalore (2027): Complete Price Comparison',
+  description: '2027 Bangalore laundry charges compared: Spinzo ₹85/kg vs Tumbledry ₹25-40/pc vs LaundroKart ₹23/pc vs Washho ₹89/kg vs LaundryMate ₹140/kg. 30-min pickup.',
   alternates: { canonical: 'https://spinzonow.com/laundry-charges-bangalore' },
   openGraph: {
-    title: 'Laundry Charges Bangalore: Price Comparison Guide 2026',
+    title: 'Laundry Charges Bangalore: Price Comparison Guide (2027)',
     description: 'Compare Spinzo, Tumbledry, LaundroKart, Washho & LaundryMate pricing side by side. Transparent per-kg and per-piece rates for Bangalore.',
     url: 'https://spinzonow.com/laundry-charges-bangalore',
     siteName: 'Spinzo',
@@ -67,7 +67,7 @@ export default function PriceComparisonPage() {
         <section className="pt-10 pb-12 sm:pt-14 sm:pb-16 text-center">
           <div className="max-w-5xl mx-auto px-5 md:px-8">
             <span className="inline-block font-spec text-[11px] font-bold uppercase tracking-[0.08em] text-[#7C3AED] bg-[#F3EEFF] px-3.5 py-1.5 rounded-full mb-4">
-              2026 BANGALORE RATE COMPARISON
+              2027 BANGALORE RATE COMPARISON
             </span>
             <h1 className="text-4xl sm:text-5xl lg:text-[56px] font-extrabold tracking-[-0.035em] leading-[1.03] text-[#160C28] mb-5 font-display">
               Laundry charges in Bangalore:{" "}

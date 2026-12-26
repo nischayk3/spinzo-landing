@@ -331,6 +331,49 @@
   status = 301
   force = true
 
+# Pruned off-brand / cannibalizing thin blog posts → canonical money pages
+[[redirects]]
+  from = "/blog/sofa-cleaning-bangalore-complete-guide"
+  to = "/services"
+  status = 301
+  force = true
+
+[[redirects]]
+  from = "/blog/premium-saree-dry-cleaning-bangalore"
+  to = "/services/saree-dry-cleaning"
+  status = 301
+  force = true
+
+[[redirects]]
+  from = "/blog/saree-wedding-season-dry-cleaning-bangalore"
+  to = "/services/saree-dry-cleaning"
+  status = 301
+  force = true
+
+[[redirects]]
+  from = "/blog/saree-dry-cleaning-bangalore-complete-care-guide"
+  to = "/services/saree-dry-cleaning"
+  status = 301
+  force = true
+
+[[redirects]]
+  from = "/blog/btm-layout-2nd-stage-laundry-guide"
+  to = "/locations/btm-layout"
+  status = 301
+  force = true
+
+[[redirects]]
+  from = "/blog/comforter-quilt-wash-bangalore-guide"
+  to = "/services/blanket-wash"
+  status = 301
+  force = true
+
+[[redirects]]
+  from = "/blog/diwali-home-refresh-curtain-blanket-cleaning"
+  to = "/services/blanket-wash"
+  status = 301
+  force = true
+
 # Removed locations — 301 to service-areas (no direct replacement area)
 [[redirects]]
   from = "/locations/whitefield"

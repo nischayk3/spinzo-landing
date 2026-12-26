@@ -1,5 +1,6 @@
 import { Navbar } from "@/components/Navbar";
 import { Footer } from "@/components/Footer";
+import { BookingCTA } from "@/components/BookingCTA";
 import { FinalCTA } from "@/components/FinalCTA";
 
 export const metadata = {
@@ -95,7 +96,7 @@ export default function AboutPage() {
               </div>
               <p className="text-zinc-500 text-sm">
                 Our app: <strong>Spinzo &mdash; Get Laundry in Hours</strong> on the App Store and Google Play.
-                Our web app: <a href="https://spinzo.in" className="text-[#994BFF] hover:underline">spinzo.in</a>.
+                Our web app: <BookingCTA href="https://spinzo.in/?coupon=SPINZO100" planName="About Page Web App Link" className="text-[#994BFF] hover:underline">spinzo.in</BookingCTA>.
               </p>
             </div>
           </div>

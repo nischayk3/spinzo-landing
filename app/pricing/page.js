@@ -7,8 +7,8 @@ import { BookingCTA } from "@/components/BookingCTA";
 import { Clock, ShieldCheck, Sparkles, Truck } from "lucide-react";
 
 export const metadata = {
-  title: 'Laundry Prices Bangalore | Wash & Fold ₹85/kg, Iron ₹10/pc | Spinzo',
-  description: 'Transparent Bangalore laundry pricing: Wash & Fold ₹85/kg, Wash & Iron ₹140/kg, Steam Ironing ₹10/pc, Shoe Clean ₹150+, Blanket Wash ₹299. Free 30-min pickup.',
+  title: 'Laundry Prices Bangalore (2027) | Wash & Fold ₹85/kg | Spinzo',
+  description: '2027 Bangalore laundry rate card: Wash & Fold ₹85/kg, Wash & Iron ₹140/kg, Steam Ironing ₹10/pc, Shoe Clean ₹150+, Blanket ₹299. 30-min free pickup + ₹300 off.',
   keywords: [
     'laundry cost Bangalore',
     'laundry charges per kg Bangalore',
