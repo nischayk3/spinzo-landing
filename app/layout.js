@@ -28,12 +28,14 @@ const instrumentSerif = Instrument_Serif({
   weight: "400",
   style: ["normal", "italic"],
   display: "swap",
+  preload: false,
 });
 
 const jetbrainsMono = JetBrains_Mono({
   variable: "--font-jb-mono",
   subsets: ["latin"],
   display: "swap",
+  preload: false,
 });
 
 export const metadata = {
@@ -167,10 +169,21 @@ export default function RootLayout({ children }) {
       className={`${jakartaSans.variable} ${bricolage.variable} ${instrumentSerif.variable} ${jetbrainsMono.variable} h-full antialiased`}
     >
       <head>
-        <script
-          defer
-          src="https://signal.webotapp.com/tracker.js"
-          data-site-id="spinzonow.com"
+        <link
+          rel="preload"
+          as="image"
+          href="/images/spinzo-hero-flagship-namaste-bangalore-768w.webp"
+          type="image/webp"
+          media="(max-width: 767px)"
+          fetchPriority="high"
+        />
+        <link
+          rel="preload"
+          as="image"
+          href="/images/spinzo-hero-flagship-namaste-bangalore-1344w.webp"
+          type="image/webp"
+          media="(min-width: 768px)"
+          fetchPriority="high"
         />
         <script
           type="application/ld+json"

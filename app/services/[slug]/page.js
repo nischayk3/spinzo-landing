@@ -122,6 +122,25 @@ const SAME_AS = [
   'https://www.linkedin.com/company/spinzoofficial/'
 ];
 
+const SERVICE_CTR_META = {
+  'blanket-wash': {
+    title: 'Blanket & Quilt Wash in Bangalore from ₹299 | 6-Hr Express Pickup',
+    description: 'Deep RO-water blanket, quilt & comforter wash in Bangalore from ₹299 (Double ₹399). Solo-drum fluff dry & free 30-min pickup. ₹300 off: SPINZO100.',
+  },
+  'express-laundry': {
+    title: '6-Hr Express Same-Day Laundry Bangalore (2027) | 30-Min Pickup',
+    description: 'Urgent 6-hour same-day laundry in Bangalore: 30-min pickup, solo-drum RO wash & 6–8 hr return at ₹149/kg. ₹300 off first 3 orders with code SPINZO100.',
+  },
+  'shoe-cleaning': {
+    title: 'Sneaker & Shoe Cleaning Spa Bangalore from ₹150 | 30-Min Pickup',
+    description: 'Hand-brushed sneaker & shoe spa in Bangalore: Crocs/sandals ₹150, sneakers/canvas ₹300. Midsole brightening, anti-odor care & free pickup. Code SPINZO100.',
+  },
+  'steam-ironing': {
+    title: 'Steam Ironing Service Near Me in Bangalore: ₹10/Shirt | SpinZo',
+    description: 'Commercial vacuum steam ironing (istri) at ₹10/shirt with 30-min doorstep pickup in South Bangalore. Zero coal-iron shine marks. ₹300 off: SPINZO100.',
+  },
+};
+
 export async function generateStaticParams() {
   return SERVICES.map((s) => ({ slug: s.slug }));
 }
@@ -131,15 +150,17 @@ export async function generateMetadata({ params }) {
   const service = getServiceBySlug(slug);
   if (!service) return { title: 'Service Not Found' };
 
+  const ctrOverride = SERVICE_CTR_META[slug];
   const titleSuffix = service.price ? ` • ${service.price}` : '';
   const longTitle = `${service.name} Bangalore${titleSuffix} | Spinzo`;
   const shortTitle = `${service.shortName} Bangalore${titleSuffix} | Spinzo`;
-  const title = service.metaTitle || (longTitle.length <= 60 ? longTitle : shortTitle);
+  const title = ctrOverride?.title || service.metaTitle || (longTitle.length <= 60 ? longTitle : shortTitle);
   const suffix = service.price ? ` ${service.price} — free 30-min pickup.` : ' Free 30-min pickup.';
   const maxDescLen = 155 - suffix.length;
-  const description = service.description.length <= maxDescLen
+  const fallbackDescription = service.description.length <= maxDescLen
     ? service.description + suffix
     : service.description.slice(0, maxDescLen).replace(/\s+\S*$/, '') + suffix;
+  const description = ctrOverride?.description || fallbackDescription;
 
   return {
     title,
@@ -147,7 +168,7 @@ export async function generateMetadata({ params }) {
     alternates: { canonical: `${BASE}/services/${slug}` },
     keywords: service.keywords,
     openGraph: {
-      title: `${service.name} Bangalore | Spinzo`,
+      title: ctrOverride?.title || `${service.name} Bangalore | Spinzo`,
       description,
       url: `${BASE}/services/${slug}`,
       siteName: 'Spinzo',
@@ -435,21 +456,36 @@ export default async function ServicePage({ params }) {
               Select your South Bangalore neighborhood for local pickup times and doorstep delivery.
             </p>
 
-            <div className="max-w-4xl mx-auto space-y-6">
+            <div className="max-w-5xl mx-auto space-y-8">
               <div>
-                <p className="font-spec text-[11px] font-bold uppercase tracking-[0.08em] text-[#7C3AED] text-center mb-3">
+                <p className="font-spec text-[11px] font-bold uppercase tracking-[0.08em] text-[#7C3AED] text-center mb-4">
                   DEDICATED {service.shortName.toUpperCase()} EXPRESS HUBS (30-MIN PICKUP)
                 </p>
-                <div className="flex flex-wrap justify-center gap-2.5">
-                  {SERVICE_LOCATIONS.filter(l => CORE_SERVICE_AREAS.includes(l.slug)).map((l) => (
-                    <Link
-                      key={l.slug}
-                      href={hasIntersectionPage(l.slug, service.slug) ? `/locations/${l.slug}/${service.slug}` : `/locations/${l.slug}`}
-                      className="px-4 py-2 rounded-full bg-[#F3EEFF] text-sm font-bold text-[#7C3AED] hover:bg-[#7C3AED] hover:text-white transition-all"
-                    >
-                      {service.shortName} in {l.name} →
-                    </Link>
-                  ))}
+                <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-3.5">
+                  {SERVICE_LOCATIONS.filter(l => CORE_SERVICE_AREAS.includes(l.slug)).map((l) => {
+                    const isIntersection = hasIntersectionPage(l.slug, service.slug);
+                    const href = isIntersection ? `/locations/${l.slug}/${service.slug}` : `/locations/${l.slug}`;
+                    return (
+                      <Link
+                        key={l.slug}
+                        href={href}
+                        className="group p-4 rounded-2xl bg-[#FAF8F3] border border-[#E4E8F0] hover:border-[#7C3AED] hover:bg-[#F3EEFF]/60 transition-all text-left block"
+                      >
+                        <div className="flex items-center justify-between gap-2 mb-1">
+                          <span className="font-spec text-[10.5px] font-bold uppercase tracking-[0.06em] text-[#7C3AED]">
+                            {l.pickupTime || '30 mins'} pickup · {l.pincode}
+                          </span>
+                          <span className="text-xs font-bold text-[#7C3AED] group-hover:translate-x-0.5 transition-transform">→</span>
+                        </div>
+                        <h3 className="font-bold text-[#160C28] group-hover:text-[#7C3AED] transition-colors font-display text-sm sm:text-base">
+                          {service.shortName} in {l.name}
+                        </h3>
+                        <p className="text-xs text-[#64748B] mt-1 line-clamp-1">
+                          Near {(l.landmarks || []).slice(0, 2).join(', ')}
+                        </p>
+                      </Link>
+                    );
+                  })}
                 </div>
               </div>
 

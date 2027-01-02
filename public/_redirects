@@ -49,7 +49,7 @@
 /blog/laundry-service-electronic-city-guide /locations/electronic-city 301!
 /blog/laundry-service-wilson-garden-guide /locations/wilson-garden 301!
 /blog/laundry-service-shanti-nagar-guide /locations/shanti-nagar 301!
-/blog/blanket-wash-bangalore-professional-cleaning /services/blanket-wash 301!
+/blog/blanket-wash-bangalore-professional-cleaning /blog/blanket-quilt-wash-bangalore-2027-winter-guide 301!
 /blog/blanket-wash-koramangala-bangalore /locations/koramangala/blanket-wash 301!
 /blog/blanket-wash-hsr-layout-bangalore /locations/hsr-layout/blanket-wash 301!
 /blog/blanket-wash-btm-layout-bangalore /locations/btm-layout/blanket-wash 301!
@@ -60,6 +60,15 @@
 /blog/tumbledry-vs-spinzo-bangalore-comparison /compare/spinzo-vs-tumbledry 301!
 /blog/laundrokart-vs-spinzo-bangalore-comparison /compare/spinzo-vs-laundrokart 301!
 /blog/washho-vs-spinzo-bangalore-comparison /compare/spinzo-vs-washho 301!
+
+# Pruned off-brand / cannibalizing thin blog posts -> canonical money pages
+/blog/sofa-cleaning-bangalore-complete-guide /services 301!
+/blog/premium-saree-dry-cleaning-bangalore /services/saree-dry-cleaning 301!
+/blog/saree-wedding-season-dry-cleaning-bangalore /services/saree-dry-cleaning 301!
+/blog/saree-dry-cleaning-bangalore-complete-care-guide /services/saree-dry-cleaning 301!
+/blog/btm-layout-2nd-stage-laundry-guide /locations/btm-layout 301!
+/blog/comforter-quilt-wash-bangalore-guide /services/blanket-wash 301!
+/blog/diwali-home-refresh-curtain-blanket-cleaning /services/blanket-wash 301!
 
 # Section index fallbacks
 /locations  /service-areas  301!

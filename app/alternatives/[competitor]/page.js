@@ -1,10 +1,11 @@
 import { notFound } from 'next/navigation';
+import Link from 'next/link';
 import { Navbar } from "@/components/Navbar";
 import { Services } from "@/components/Services";
 import { FinalCTA } from "@/components/FinalCTA";
 import { Footer } from "@/components/Footer";
 import { BookingCTA } from "@/components/BookingCTA";
-import { getCompetitor } from "@/lib/competitors";
+import { getCompetitor, COMPETITORS, COMPETITOR_SLUGS } from "@/lib/competitors";
 
 // Only these competitors get alternative pages — the ones with the most
 // review complaints and switch-intent search volume.
@@ -316,6 +317,55 @@ export default async function AlternativePage({ params }) {
             </div>
           </section>
         )}
+
+        {/* Cross-Link Hub: Compare SpinZo vs Bangalore Laundry Brands */}
+        <section className="py-14 bg-[#FAF8F3] border-b border-zinc-200">
+          <div className="max-w-5xl mx-auto px-6 md:px-8">
+            <h2 className="text-2xl font-bold text-[#160C28] mb-2 text-center font-display">
+              Compare SpinZo vs Bangalore Laundry Brands
+            </h2>
+            <p className="text-sm text-zinc-600 text-center mb-8 max-w-2xl mx-auto">
+              See full head-to-head rate cards and turnaround benchmarks or visit our{' '}
+              <Link href="/laundry-charges-bangalore" className="text-[#7C3AED] font-semibold hover:underline">
+                2027 Bangalore Laundry Rate Comparison
+              </Link>.
+            </p>
+            <div className="space-y-6">
+              <div>
+                <p className="text-xs font-bold uppercase tracking-wider text-[#7C3AED] mb-3 text-center">
+                  Head-to-Head Comparisons
+                </p>
+                <div className="flex flex-wrap justify-center gap-2">
+                  {COMPETITOR_SLUGS.map((slug) => (
+                    <Link
+                      key={`cmp-${slug}`}
+                      href={`/compare/spinzo-vs-${slug}`}
+                      className="px-3.5 py-1.5 rounded-full bg-white border border-[#E4E8F0] text-xs sm:text-sm font-semibold text-[#160C28] hover:bg-[#7C3AED] hover:text-white hover:border-[#7C3AED] transition-all"
+                    >
+                      SpinZo vs {COMPETITORS[slug].name}
+                    </Link>
+                  ))}
+                </div>
+              </div>
+              <div>
+                <p className="text-xs font-bold uppercase tracking-wider text-[#7C3AED] mb-3 text-center">
+                  More Bangalore Laundry Alternatives
+                </p>
+                <div className="flex flex-wrap justify-center gap-2">
+                  {ALTERNATIVE_SLUGS.filter((s) => s !== competitor).map((slug) => (
+                    <Link
+                      key={`alt-${slug}`}
+                      href={`/alternatives/${slug}`}
+                      className="px-3.5 py-1.5 rounded-full bg-[#F3EEFF] text-xs sm:text-sm font-semibold text-[#7C3AED] hover:bg-[#7C3AED] hover:text-white transition-all"
+                    >
+                      {COMPETITORS[slug].name} Alternative
+                    </Link>
+                  ))}
+                </div>
+              </div>
+            </div>
+          </div>
+        </section>
 
         <Services />
         <FinalCTA />

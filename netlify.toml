@@ -12,6 +12,12 @@
   for = "/_next/static/*"
   [headers.values]
     Cache-Control = "public, max-age=31536000, immutable"
+    X-Robots-Tag = "noindex, nofollow"
+
+[[headers]]
+  for = "/images/*"
+  [headers.values]
+    Cache-Control = "public, max-age=31536000, immutable"
 
 [[headers]]
   for = "/SpinZo.png"
@@ -267,7 +273,7 @@
 
 [[redirects]]
   from = "/blog/blanket-wash-bangalore-professional-cleaning"
-  to = "/services/blanket-wash"
+  to = "/blog/blanket-quilt-wash-bangalore-2027-winter-guide"
   status = 301
   force = true
 
@@ -371,6 +377,13 @@
 [[redirects]]
   from = "/blog/diwali-home-refresh-curtain-blanket-cleaning"
   to = "/services/blanket-wash"
+  status = 301
+  force = true
+
+# Section index fallbacks
+[[redirects]]
+  from = "/locations"
+  to = "/service-areas"
   status = 301
   force = true
 

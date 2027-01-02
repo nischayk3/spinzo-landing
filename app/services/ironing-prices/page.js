@@ -5,14 +5,14 @@ import { FinalCTA } from "@/components/FinalCTA";
 import { BookingCTA } from "@/components/BookingCTA";
 
 export const metadata = {
-  title: "Steam Ironing Prices Bangalore: ₹10/Piece, Doorstep Pickup | Spinzo",
+  title: "₹10/Shirt Steam Ironing in Bangalore (2027 Prices) | 30-Min Pickup",
   description:
-    "Steam ironing (istri) charges in Bangalore: ₹10 per shirt/trouser, ₹30 long kurti, ₹50 saree or blazer steam press. Min 10 pieces, free 30-min pickup on 20+ pieces.",
+    "Commercial vacuum steam ironing (istri) near you from ₹10/shirt, ₹30 kurti, ₹50 saree. Zero coal-iron shine, 30-min doorstep pickup. ₹300 off (SPINZO100).",
   alternates: { canonical: "https://spinzonow.com/services/ironing-prices" },
   openGraph: {
-    title: "Steam Ironing Prices in Bangalore — ₹10/Piece | Spinzo",
+    title: "₹10/Shirt Steam Ironing in Bangalore (2027 Prices) | 30-Min Pickup",
     description:
-      "Complete steam ironing rate card for South Bangalore: ₹10/piece for shirts & trousers, zero coal-iron shine marks, and doorstep pickup.",
+      "Commercial vacuum steam ironing (istri) near you from ₹10/shirt, ₹30 kurti, ₹50 saree. Zero coal-iron shine, 30-min doorstep pickup. ₹300 off (SPINZO100).",
     url: "https://spinzonow.com/services/ironing-prices",
     siteName: "Spinzo",
     locale: "en_IN",

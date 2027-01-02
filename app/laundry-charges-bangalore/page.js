@@ -1,15 +1,19 @@
+import Link from "next/link";
 import { Navbar } from "@/components/Navbar";
 import { Footer } from "@/components/Footer";
 import { FinalCTA } from "@/components/FinalCTA";
 import { BookingCTA } from "@/components/BookingCTA";
+import { COMPETITORS, COMPETITOR_SLUGS } from "@/lib/competitors";
+
+const ALTERNATIVE_SLUGS = COMPETITOR_SLUGS.filter((s) => !['iztri', 'local-dhobi'].includes(s));
 
 export const metadata = {
-  title: 'Laundry Charges Bangalore (2027): Complete Price Comparison',
-  description: '2027 Bangalore laundry charges compared: Spinzo ₹85/kg vs Tumbledry ₹25-40/pc vs LaundroKart ₹23/pc vs Washho ₹89/kg vs LaundryMate ₹140/kg. 30-min pickup.',
+  title: 'Laundry Charges in Bangalore (2027 Rate Card): ₹85/kg & ₹10 Iron | SpinZo',
+  description: '2027 Bangalore laundry rate card: ₹85/kg Wash & Fold, ₹10/pc Steam Iron, 30-min pickup & 6-hr express vs Tumbledry & LaundryMate. ₹300 off (SPINZO100).',
   alternates: { canonical: 'https://spinzonow.com/laundry-charges-bangalore' },
   openGraph: {
-    title: 'Laundry Charges Bangalore: Price Comparison Guide (2027)',
-    description: 'Compare Spinzo, Tumbledry, LaundroKart, Washho & LaundryMate pricing side by side. Transparent per-kg and per-piece rates for Bangalore.',
+    title: 'Laundry Charges in Bangalore (2027 Rate Card): ₹85/kg & ₹10 Iron | SpinZo',
+    description: '2027 Bangalore laundry rate card: ₹85/kg Wash & Fold, ₹10/pc Steam Iron, 30-min pickup & 6-hr express vs Tumbledry & LaundryMate. ₹300 off (SPINZO100).',
     url: 'https://spinzonow.com/laundry-charges-bangalore',
     siteName: 'Spinzo',
     locale: 'en_IN',
@@ -143,13 +147,56 @@ export default function PriceComparisonPage() {
                   { name: 'vs BumbleDry', advantage: 'Same-day vs 2–3 days', detail: 'Faster turnaround and transparent doorstep digital weighing.', link: '/alternatives/bumbledry' },
                   { name: 'vs UClean', advantage: '1 Hub · Consistent Quality', detail: 'Single dedicated South Bangalore hub instead of variable franchises.', link: '/alternatives/uclean' },
                 ].map((item, i) => (
-                  <a key={i} href={item.link} className="spinzo-card spinzo-card-hover rounded-[24px] p-6 block group">
+                  <Link key={i} href={item.link} className="spinzo-card spinzo-card-hover rounded-[24px] p-6 block group">
                     <h3 className="font-extrabold text-[#160C28] font-display text-lg mb-1 group-hover:text-[#7C3AED] transition-colors">{item.name}</h3>
                     <p className="font-spec text-xs font-bold text-[#7C3AED] bg-[#F3EEFF] inline-block px-2.5 py-1 rounded-full mb-3">{item.advantage}</p>
                     <p className="text-[#3F4E6B] text-sm leading-relaxed">{item.detail}</p>
                     <span className="inline-block mt-4 text-xs font-bold text-[#160C28] group-hover:text-[#7C3AED]">Full breakdown →</span>
-                  </a>
+                  </Link>
                 ))}
+              </div>
+            </div>
+
+            <div className="mt-14 p-7 sm:p-9 rounded-[28px] bg-white border border-[#E4E8F0]">
+              <h2 className="text-xl sm:text-2xl font-extrabold text-[#160C28] mb-2 font-display">
+                Compare SpinZo vs Bangalore Laundry Brands
+              </h2>
+              <p className="text-sm text-[#3F4E6B] mb-6">
+                Explore every head-to-head rate breakdown and switching guide across South Bangalore laundry services.
+              </p>
+              <div className="space-y-5">
+                <div>
+                  <p className="font-spec text-[11px] font-bold uppercase tracking-[0.08em] text-[#7C3AED] mb-2.5">
+                    HEAD-TO-HEAD COMPARISONS
+                  </p>
+                  <div className="flex flex-wrap gap-2">
+                    {COMPETITOR_SLUGS.map((slug) => (
+                      <Link
+                        key={`cmp-${slug}`}
+                        href={`/compare/spinzo-vs-${slug}`}
+                        className="px-3.5 py-2 rounded-full bg-[#FAF8F3] border border-[#E4E8F0] text-xs sm:text-sm font-semibold text-[#160C28] hover:bg-[#7C3AED] hover:text-white hover:border-[#7C3AED] transition-all"
+                      >
+                        SpinZo vs {COMPETITORS[slug].name}
+                      </Link>
+                    ))}
+                  </div>
+                </div>
+                <div>
+                  <p className="font-spec text-[11px] font-bold uppercase tracking-[0.08em] text-[#7C3AED] mb-2.5">
+                    BEST ALTERNATIVES IN BANGALORE
+                  </p>
+                  <div className="flex flex-wrap gap-2">
+                    {ALTERNATIVE_SLUGS.map((slug) => (
+                      <Link
+                        key={`alt-${slug}`}
+                        href={`/alternatives/${slug}`}
+                        className="px-3.5 py-2 rounded-full bg-[#F3EEFF] text-xs sm:text-sm font-semibold text-[#7C3AED] hover:bg-[#7C3AED] hover:text-white transition-all"
+                      >
+                        {COMPETITORS[slug].name} Alternative
+                      </Link>
+                    ))}
+                  </div>
+                </div>
               </div>
             </div>
           </div>

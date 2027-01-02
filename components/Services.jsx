@@ -1,5 +1,4 @@
 "use client";
-import Image from "next/image";
 import { LightningIcon, ClockIcon } from "@phosphor-icons/react";
 import { ScrollRevealGroup } from "./MotionPrimitives";
 
@@ -13,7 +12,7 @@ const ALL_SIX_DISCIPLINES = [
     objectPos: "object-top",
     description:
       "Daily tees, jeans, bedsheets & towels washed alone, dried soft, and neatly folded.",
-    image: "/images/services/spinzo-wash-and-fold-laundry-bangalore.jpg",
+    image: "/images/services/spinzo-wash-and-fold-laundry-bangalore.webp",
     alt: "Uniformed SpinZo laundry specialist neatly folding everyday cotton t-shirts and jeans into crisp stacks",
   },
   {
@@ -25,7 +24,7 @@ const ALL_SIX_DISCIPLINES = [
     objectPos: "object-top",
     description:
       "Office shirts, pants & kurtas washed alone in soft water and steam-pressed crisp.",
-    image: "/images/services/spinzo-wash-and-steam-iron-bangalore.jpg",
+    image: "/images/services/spinzo-wash-and-steam-iron-bangalore.webp",
     alt: "Uniformed SpinZo specialist hanging freshly washed and steam-ironed formal shirts on wooden hangers",
   },
   {
@@ -37,7 +36,7 @@ const ALL_SIX_DISCIPLINES = [
     objectPos: "object-top",
     description:
       "Ironing only — gentle steam press with zero burn marks or shiny patches.",
-    image: "/images/services/spinzo-steam-ironing-istri-bangalore.jpg",
+    image: "/images/services/spinzo-steam-ironing-istri-bangalore.webp",
     alt: "Uniformed SpinZo garment specialist steam-ironing a crisp white shirt on a professional ironing table",
   },
   {
@@ -49,7 +48,7 @@ const ALL_SIX_DISCIPLINES = [
     objectPos: "object-top",
     description:
       "Heavy quilts, blankets & duvets deep-washed in large machines and returned fluffy.",
-    image: "/images/services/spinzo-blanket-quilt-wash-bangalore.jpg",
+    image: "/images/services/spinzo-blanket-quilt-wash-bangalore.webp",
     alt: "Uniformed SpinZo specialist lifting a freshly washed fluffy cream quilt from a commercial washing machine",
   },
   {
@@ -61,7 +60,7 @@ const ALL_SIX_DISCIPLINES = [
     objectPos: "object-top",
     description:
       "Gentle wet-wash & stain care for blazers, silks & festive wear — zero chemical smell.",
-    image: "/images/services/spinzo-gentle-wet-wash-dry-clean-alternative-bangalore.jpg",
+    image: "/images/services/spinzo-gentle-wet-wash-dry-clean-alternative-bangalore.webp",
     alt: "Uniformed SpinZo garment care specialist vertical-steaming a tailored blazer and silk kurta on hangers",
   },
   {
@@ -73,7 +72,7 @@ const ALL_SIX_DISCIPLINES = [
     objectPos: "object-top",
     description:
       "Hand-cleaned inside and out for white sneakers, sports shoes, canvas & suede.",
-    image: "/images/services/spinzo-sneaker-shoe-cleaning-bangalore.jpg",
+    image: "/images/services/spinzo-sneaker-shoe-cleaning-bangalore.webp",
     alt: "Uniformed SpinZo shoe-care specialist hand-cleaning a crisp white leather sneaker with a soft brush",
   },
 ];
@@ -108,12 +107,14 @@ export const Services = () => {
               className="group spinzo-card rounded-[24px] lg:rounded-[28px] p-2 lg:p-2.5 flex flex-col w-[78vw] sm:w-[54vw] lg:w-auto shrink-0 snap-start"
             >
               <div className="relative aspect-[16/10] lg:aspect-[4/3.1] rounded-[18px] lg:rounded-[20px] overflow-hidden bg-[#F3EEFF]">
-                <Image
+                <img
                   src={item.image}
                   alt={item.alt}
-                  fill
-                  sizes="(max-width: 768px) 80vw, (max-width: 1200px) 50vw, 33vw"
-                  className={`object-cover ${item.objectPos || "object-center"} transition-transform duration-700 ease-out group-hover:scale-[1.04]`}
+                  width={800}
+                  height={600}
+                  loading="lazy"
+                  decoding="async"
+                  className={`absolute inset-0 w-full h-full object-cover ${item.objectPos || "object-center"} transition-transform duration-700 ease-out group-hover:scale-[1.04]`}
                 />
                 {item.badge && (
                   <div className="absolute top-3 left-3">

@@ -75,6 +75,7 @@ export const Footer = () => {
                 <li><Link href="/services/express-laundry" className="text-[#94A3B8] hover:text-white transition-colors">Express 6–8 Hr Same-Day</Link></li>
                 <li><Link href="/services/curtain-cleaning" className="text-[#94A3B8] hover:text-white transition-colors">Curtain &amp; Drape Wash</Link></li>
                 <li><Link href="/services/ironing-prices" className="text-[#94A3B8] hover:text-white transition-colors">Steam Ironing Rate Card</Link></li>
+                <li><Link href="/services" className="text-white font-bold hover:text-[#10E5B2] transition-colors">All Laundry Services →</Link></li>
                 <li><Link href="/pricing" className="text-[#10E5B2] font-bold hover:underline">Full Service Rate Card →</Link></li>
               </ul>
             </div>

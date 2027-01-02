@@ -181,14 +181,6 @@ export default async function LocationServicePage({ params }) {
               )}
 
               <LocationHeroCTA slug={location} name={name} />
-              
-              <div className="mt-8 flex flex-wrap gap-2">
-                {srv.keywords.slice(0, 4).map((kw) => (
-                  <span key={kw} className="text-xs text-zinc-500 bg-white px-2.5 py-1 rounded-md border border-zinc-200">
-                    {kw} {name}
-                  </span>
-                ))}
-              </div>
             </div>
           </div>
         </section>

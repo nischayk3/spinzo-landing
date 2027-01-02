@@ -16,17 +16,26 @@ function LenisWindowExpose() {
 }
 
 export default function LenisProvider({ children }) {
-  const [reducedMotion, setReducedMotion] = useState(false);
+  const [enableLenis, setEnableLenis] = useState(false);
 
   useEffect(() => {
-    const mq = window.matchMedia("(prefers-reduced-motion: reduce)");
-    setReducedMotion(mq.matches);
-    const onChange = (e) => setReducedMotion(e.matches);
-    mq.addEventListener?.("change", onChange);
-    return () => mq.removeEventListener?.("change", onChange);
+    const reducedMq = window.matchMedia("(prefers-reduced-motion: reduce)");
+    const coarseMq = window.matchMedia("(pointer: coarse)");
+
+    const update = () => {
+      setEnableLenis(!reducedMq.matches && !coarseMq.matches);
+    };
+
+    update();
+    reducedMq.addEventListener?.("change", update);
+    coarseMq.addEventListener?.("change", update);
+    return () => {
+      reducedMq.removeEventListener?.("change", update);
+      coarseMq.removeEventListener?.("change", update);
+    };
   }, []);
 
-  if (reducedMotion) {
+  if (!enableLenis) {
     return <>{children}</>;
   }
 

@@ -97,7 +97,7 @@ export const TrackingScripts = () => {
       {/* --- Meta Pixel (888781886883366) --- */}
       <Script
         id="meta-pixel"
-        strategy="afterInteractive"
+        strategy="lazyOnload"
         dangerouslySetInnerHTML={{
           __html: `
             !function(f,b,e,v,n,t,s)
@@ -126,7 +126,7 @@ export const TrackingScripts = () => {
       {/* --- Microsoft Clarity (zz0cby72go) --- */}
       <Script
         id="microsoft-clarity"
-        strategy="afterInteractive"
+        strategy="lazyOnload"
         dangerouslySetInnerHTML={{
           __html: `
             (function(c,l,a,r,i,t,y){
@@ -136,6 +136,14 @@ export const TrackingScripts = () => {
             })(window, document, "clarity", "script", "zz0cby72go");
           `,
         }}
+      />
+
+      {/* --- Webotapp Signal Tracker --- */}
+      <Script
+        id="webotapp-tracker"
+        src="https://signal.webotapp.com/tracker.js"
+        data-site-id="spinzonow.com"
+        strategy="lazyOnload"
       />
 
       {/* --- AppsFlyer OneLink Smart Script v2 --- */}

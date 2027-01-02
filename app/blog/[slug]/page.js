@@ -15,8 +15,10 @@ export async function generateMetadata({ params }) {
   const post = blogPosts.find((p) => p.slug === slug);
   if (!post) return { title: 'Post Not Found' };
 
-  const title = post.title.length <= 57 ? post.title : post.title.slice(0, 57).replace(/\s+\S*$/, '');
-  const description = post.excerpt.length <= 155 ? post.excerpt : post.excerpt.slice(0, 155).replace(/\s+\S*$/, '');
+  const rawTitle = post.metaTitle || post.title;
+  const title = rawTitle.length <= 75 ? rawTitle : rawTitle.slice(0, 75).replace(/\s+\S*$/, '');
+  const rawDesc = post.metaDescription || post.excerpt;
+  const description = rawDesc.length <= 160 ? rawDesc : rawDesc.slice(0, 160).replace(/\s+\S*$/, '');
 
   return {
     title,
@@ -113,6 +115,25 @@ export default async function BlogPostPage({ params }) {
           })
         }}
       />
+      {post.faqs && post.faqs.length > 0 && (
+        <script
+          type="application/ld+json"
+          dangerouslySetInnerHTML={{
+            __html: JSON.stringify({
+              '@context': 'https://schema.org',
+              '@type': 'FAQPage',
+              mainEntity: post.faqs.map((faq) => ({
+                '@type': 'Question',
+                name: faq.q,
+                acceptedAnswer: {
+                  '@type': 'Answer',
+                  text: faq.a,
+                },
+              })),
+            }),
+          }}
+        />
+      )}
       <Navbar />
       <main className="flex-1">
         {/* Article Header */}

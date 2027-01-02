@@ -1,4 +1,5 @@
 import { notFound } from 'next/navigation';
+import Link from 'next/link';
 import { Navbar } from "@/components/Navbar";
 import { Services } from "@/components/Services";
 import { HowItWorks } from "@/components/HowItWorks";
@@ -66,9 +67,9 @@ const locationSpecificContent = {
     nearbyDesc: 'serving Kudlu Main Road, Kudlu Gate, HSR Extension, Singasandra, Haralur & Hosa Road',
   },
   'bommanahalli': {
-    subtitle: 'Bommanahalli and the Hosur Road corridor connect South Bangalore directly to Electronic City. Spinzo delivers 28-minute doorstep pickup, individual-drum RO-water washing, and same-day turnaround for apartments and PGs.',
-    highlights: ['RO-water wash & hygienic commercial tumble drying (zero monsoon musty odor)', 'Scheduled outside 8–10 AM Hosur Road rush for reliable 30-min pickups', 'Covers Bommanahalli Metro, Mangammanapalya, Garvebhavipalya & Chowdeshwari Layout'],
-    nearbyDesc: 'serving Bommanahalli Main Road, Bommanahalli Metro, Mangammanapalya & Garvebhavipalya',
+    subtitle: 'Bommanahalli, Hongasandra, and Garvebhavipalya sit right along the Hosur Road Yellow Line corridor — where 550–850 PPM borewell water and heavy commute traffic make weekly laundry a chore. SpinZo dispatches from our nearby Silk Board hub in ~28 minutes with RO-softened solo-drum washing, crisp ₹10/pc steam ironing, and 6–8 hr Express turnaround.',
+    highlights: ['<35 PPM RO-softened wash eliminates Bommanahalli & Hongasandra borewell white mineral marks', 'MyGate & NoBrokerHood pickups at Salarpuria Greenage, SNN Raj Serenity, ND Passion & local PGs', 'Same-day 6–8 hr Express cutoff at 3:00 PM; peak-buffered routing around Hosur Road rush'],
+    nearbyDesc: 'serving Bommanahalli Metro, Hongasandra, Mangammanapalya, Garvebhavipalya & Chowdeshwari Layout',
   },
   'wilson-garden': {
     subtitle: 'Wilson Garden is a well-established neighborhood in South Bangalore known for its leafy streets and tight-knit community. Spinzo provides reliable laundry service to every home here.',
@@ -76,9 +77,9 @@ const locationSpecificContent = {
     nearbyDesc: 'serving Wilson Garden 1st & 2nd Stage, Lakkasandra, Saidulu Layout, and surroundings',
   },
   'shanti-nagar': {
-    subtitle: 'Shanti Nagar is centrally located in South Bangalore, making it a prime spot for our rapid laundry pickup and delivery service.',
-    highlights: ['Central South Bangalore location near major bus routes', 'Mix of residential and commercial establishments', 'Easy access to surrounding neighborhoods like Wilson Garden and Ashok Nagar'],
-    nearbyDesc: 'serving Shanti Nagar Main Road, Lakshmi Road, and the area around Shanti Nagar Bus Stand',
+    subtitle: 'Shanti Nagar — spanning KH Road (Double Road), Lakshmi Road, Langford Gardens, and the BMTC TTMC hub — is packed with corporate commuters and heritage family homes. SpinZo delivers 30-minute doorstep pickup, <35 PPM RO-water washing, and crisp vacuum-table steam ironing that keeps dark office trousers free of coal-iron shine.',
+    highlights: ['Pressurized vacuum steam ironing (₹10/shirt) for KH Road, Richmond Circle & Langford Town commuters', 'RO-softened solo-drum wash protects whites from older overhead tank & summer borewell TDS spikes', 'Same-day 6–8 hr Express cutoff at 2:30 PM with doorstep pickups from 8:00 AM to 9:30 PM'],
+    nearbyDesc: 'serving KH Road (Double Road), Lakshmi Road, Langford Gardens, Hockey Stadium & Shanti Nagar BMTC TTMC',
   },
   'adugodi': {
     subtitle: 'Adugodi is a strategically located South Bangalore hub on Hosur Road right next to Koramangala. Spinzo brings its 30-minute pickup and express laundry service to every apartment and office here.',
@@ -86,9 +87,9 @@ const locationSpecificContent = {
     nearbyDesc: 'serving Adugodi Main Road, Hosur Road, Koramangala 8th Block border, and the Dairy Circle vicinity',
   },
   'sg-palya': {
-    subtitle: 'SG Palya is a residential area in South Bangalore that we are proud to serve. Whether you need regular wash & fold or deep blanket cleaning, we handle it all.',
-    highlights: ['Quiet residential area with family-centric community', 'Close to Madiwala, Tavarekere, and BTM Layout', 'Growing demand for professional laundry services'],
-    nearbyDesc: 'serving SG Palya Main Road, Vishnu Garden, Muneshwara Layout, and Devarachikkanna Layout',
+    subtitle: 'SG Palya is the vibrant student and coliving hub bordering Christ University Central Campus, Nexus (Forum) Mall, and Dairy Circle. Instead of queuing for shared hostel washing machines or dealing with 500+ PPM borewell water, SG Palya students and professionals get 27-minute pickup, solo-drum RO washing at ₹85/kg, and late-evening slots until 10 PM.',
+    highlights: ['Zero shared-machine hygiene risks — 1 order = 1 dedicated RO drum for Christ University & coliving PGs', 'Doorstep & reception pickups across Stanza Living, Zolo, Venkateshwara Layout & Bhavani Nagar', 'Same-day 6–8 hr Express cutoff at 3:30 PM with late-night delivery slots until 10:00 PM'],
+    nearbyDesc: 'serving SG Palya Main Road, Christ University Back Gate, Venkateshwara Layout, Bhavani Nagar & Vishnu Garden',
   },
   'tavarekere': {
     subtitle: 'Tavarekere is a well-connected locality in South Bangalore, conveniently situated between Madiwala and BTM Layout. Spinzo makes laundry effortless here.',
@@ -101,9 +102,9 @@ const locationSpecificContent = {
     nearbyDesc: 'serving Madiwala Main Road, Bishop Cotton School Road, and the area around Madiwala Bus Stand',
   },
   's-r-layout': {
-    subtitle: 'S R Layout is a peaceful residential locality in South Bangalore near Puttanna Garden. Spinzo brings its laundry service to this growing neighborhood.',
-    highlights: ['Calm residential layout near Puttanna Garden', 'Close to Gurappanapalya and Roopena Agrahara', 'Growing area with increasing demand for doorstep services'],
-    nearbyDesc: 'serving S R Layout, Puttanna Garden, Gurappanapalya, and Roopena Agrahara',
+    subtitle: 'S R Layout, Roopena Agrahara, and Virat Nagar sit just minutes from our BTM 1st Stage / Silk Board processing hub — giving residents rapid ~28-minute doorstep pickup, <35 PPM RO-water washing that beats local deep-borewell hardness, and reliable 6–8 hour Express delivery.',
+    highlights: ['Just 10 minutes from our Silk Board hub for rapid 28-min pickups & zero monsoon drying delays', '<35 PPM RO-softened solo-drum wash eliminates 500–800 PPM Virat Nagar & NGR Layout borewell stiffness', 'Same-day 6–8 hr Express cutoff at 3:30 PM across S R Layout, Puttanna Garden & Roopena Agrahara'],
+    nearbyDesc: 'serving S R Layout Main Road, Puttanna Garden, Roopena Agrahara, Virat Nagar & NGR Layout',
   },
   'harlur': {
     subtitle: 'Harlur is a rapidly growing residential belt off Sarjapur Road and HSR Layout. Busy professionals and families here count on Spinzo for 30-minute laundry pickup and delivery within hours.',
@@ -295,19 +296,10 @@ export async function generateMetadata({ params }) {
   const abbr = areaAbbrs[loc.slug] || `${(loc.nearby || [''])[0]}`;
   const pickup = loc.pickupTime || '30-min';
 
-  // Titles are truncated around 57 characters in the SERP, so anything longer
-  // loses its tail. Build up to that budget and never cut mid-word: prefer the
-  // price plus as many landmark segments as fit, and fall back to the landmark
-  // alone when it will not fit alongside the price — the landmark is what
-  // distinguishes one area page from another.
-  // Koramangala's GSC data shows queries with "laundry service in koramangala"
-  // not matching the "Koramangala Laundry" title — use "Service" pattern there.
-  const base = `Laundry Service in ${locationName}: ${pickup} Pickup, ₹85/kg`;
-  const compact = `${locationName} Laundry Service: ${pickup}, ₹85/kg | Spinzo`;
-  const title = base.length <= 60 ? base : compact.slice(0, 60).replace(/\s+\S*$/, '');
+  const title = `Laundry Service in ${locationName}, Bangalore | 30-Min Pickup · 6-Hr Express · ₹85/kg`;
 
-  const rawDesc = `Laundry Service in ${locationName}: ${pickup} doorstep pickup from ${abbr}. Wash & Fold ₹85/kg, Steam Ironing ₹10/pc, Express 6–8 hrs. Free pickup.`;
-  const description = rawDesc.length <= 155 ? rawDesc : rawDesc.slice(0, 155).replace(/\s+\S*$/, '');
+  const rawDesc = `Laundry service in ${locationName} (${abbr}): ${pickup} doorstep pickup, 6-hr express, ₹85/kg Wash & Fold, ₹10/pc Steam Iron. ₹300 off first 3 orders (SPINZO100).`;
+  const description = rawDesc.length <= 160 ? rawDesc : rawDesc.slice(0, 160).replace(/\s+\S*$/, '');
 
   return {
     title,
@@ -316,8 +308,8 @@ export async function generateMetadata({ params }) {
       canonical: `https://spinzonow.com/locations/${location}`
     },
     openGraph: {
-      title: `Laundry Service in ${locationName} | Spinzo`,
-      description: `Get laundry picked up in ${pickup} in ${locationName}. Wash & Fold ₹85/kg, Wash & Iron ₹140/kg & Steam Ironing ₹10/pc delivered to your door.`,
+      title,
+      description,
       url: `https://spinzonow.com/locations/${location}`,
       siteName: 'Spinzo',
       locale: 'en_IN',
@@ -342,7 +334,7 @@ export default async function LocationPage({ params }) {
     notFound();
   }
 
-  const { name, nearby, keywords, landmarks, pickupTime, localReview, pincode, hubNote, accessNote } = loc;
+  const { name, nearby, keywords, landmarks, pickupTime, localReview, pincode, hubNote, accessNote, apartments, waterNote, pickupCutoff } = loc;
   const content = locationSpecificContent[loc.slug] || {
     subtitle: `${name} is a vibrant neighborhood in South Bangalore that Spinzo proudly serves with premium laundry pickup and delivery.`,
     highlights: ['Residential area with busy professionals', 'Growing demand for convenient doorstep services', 'Part of Spinzo\'s expanding South Bangalore coverage'],
@@ -535,6 +527,38 @@ export default async function LocationPage({ params }) {
                 </p>
               </div>
             )}
+            {(waterNote || apartments?.length > 0 || pickupCutoff) && (
+              <div className="mt-6 grid grid-cols-1 md:grid-cols-3 gap-5">
+                {waterNote && (
+                  <div className="p-6 bg-[#FAF8F3] rounded-[22px] border border-[#E4E8F0]">
+                    <p className="font-spec text-[11px] font-bold uppercase tracking-[0.08em] text-[#7C3AED] mb-2">
+                      LOCAL WATER HARDNESS &amp; RO CARE
+                    </p>
+                    <p className="text-sm text-[#3F4E6B] leading-relaxed">{waterNote}</p>
+                  </div>
+                )}
+                {apartments?.length > 0 && (
+                  <div className="p-6 bg-[#FAF8F3] rounded-[22px] border border-[#E4E8F0]">
+                    <p className="font-spec text-[11px] font-bold uppercase tracking-[0.08em] text-[#7C3AED] mb-2">
+                      APARTMENTS, SOCIETIES &amp; PGS SERVED
+                    </p>
+                    <ul className="space-y-1.5 text-sm text-[#3F4E6B]">
+                      {apartments.map((apt) => (
+                        <li key={apt}>• {apt}</li>
+                      ))}
+                    </ul>
+                  </div>
+                )}
+                {pickupCutoff && (
+                  <div className="p-6 bg-[#FAF8F3] rounded-[22px] border border-[#E4E8F0]">
+                    <p className="font-spec text-[11px] font-bold uppercase tracking-[0.08em] text-[#7C3AED] mb-2">
+                      {name.toUpperCase()} PICKUP CUTOFFS
+                    </p>
+                    <p className="text-sm text-[#3F4E6B] leading-relaxed">{pickupCutoff}</p>
+                  </div>
+                )}
+              </div>
+            )}
           </div>
         </section>
 
@@ -559,7 +583,7 @@ export default async function LocationPage({ params }) {
                   ? `/locations/${loc.slug}/${item.slug}`
                   : `/services/${item.slug}`;
                 return (
-                  <a
+                  <Link
                     key={item.slug}
                     href={targetUrl}
                     className="group spinzo-card spinzo-card-hover rounded-[24px] p-5 text-center block"
@@ -576,14 +600,14 @@ export default async function LocationPage({ params }) {
                     <span className="inline-flex items-center gap-1 text-xs font-bold text-[#7C3AED]">
                       {hasIntersectionPage(loc.slug, item.slug) ? `${item.shortName} in ${name} →` : `View details →`}
                     </span>
-                  </a>
+                  </Link>
                 );
               })}
             </div>
             <div className="text-center mt-8">
-              <a href="/pricing" className="inline-flex items-center gap-1.5 text-sm font-bold text-[#7C3AED] hover:underline">
+              <Link href="/pricing" className="inline-flex items-center gap-1.5 text-sm font-bold text-[#7C3AED] hover:underline">
                 View Full Rate Card · Wash &amp; Fold ₹85/kg · Steam Ironing ₹10/pc →
-              </a>
+              </Link>
             </div>
           </div>
         </section>
@@ -616,13 +640,13 @@ export default async function LocationPage({ params }) {
               </h2>
               <div className="flex flex-wrap justify-center gap-2.5">
                 {nearbyLocations.map((n) => (
-                  <a
+                  <Link
                     key={n.slug}
                     href={`/locations/${n.slug}`}
                     className="px-4 py-2 bg-white rounded-full border border-[#E4E8F0] text-[#160C28] hover:bg-[#7C3AED] hover:text-white hover:border-[#7C3AED] transition-all text-xs sm:text-sm font-bold"
                   >
                     Laundry Service in {n.name} →
-                  </a>
+                  </Link>
                 ))}
               </div>
             </div>

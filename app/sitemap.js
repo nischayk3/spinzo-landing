@@ -7,7 +7,8 @@ import blogPosts from "@/lib/blog-posts";
 
 export default function sitemap() {
   const baseUrl = 'https://spinzonow.com';
-  const siteUpdateDate = new Date('2026-12-26T00:00:00.000Z');
+  const siteUpdateDate = new Date('2027-01-02T00:00:00.000Z');
+  const legalUpdateDate = new Date('2026-12-20T00:00:00.000Z');
 
   const locationUrls = SERVICE_LOCATIONS.map((loc) => ({
     url: `${baseUrl}/locations/${loc.slug}`,
@@ -127,19 +128,19 @@ export default function sitemap() {
     },
     {
       url: `${baseUrl}/privacy`,
-      lastModified: new Date('2026-12-20T00:00:00.000Z'),
+      lastModified: legalUpdateDate,
       changeFrequency: 'yearly',
       priority: 0.3,
     },
     {
       url: `${baseUrl}/terms`,
-      lastModified: new Date('2026-12-20T00:00:00.000Z'),
+      lastModified: legalUpdateDate,
       changeFrequency: 'yearly',
       priority: 0.3,
     },
     {
       url: `${baseUrl}/refund`,
-      lastModified: new Date('2026-12-20T00:00:00.000Z'),
+      lastModified: legalUpdateDate,
       changeFrequency: 'yearly',
       priority: 0.3,
     },
